@@ -7,7 +7,7 @@
  "public": 1,
  "is_hidden": 0,
  "icon": "users",
- "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">HR</span>\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Checkin\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Comp Off\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"On Duty\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Holiday List\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Expense Claim\", \"col\": 4}}, {\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Payroll</span>\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payroll Entry\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Slip\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Structure Assignment\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Additional Salary\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Withholding\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Register\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee CTC Break-up\", \"col\": 4}}, {\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Hire</span>\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Opening\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Applicant\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Interview\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Offer\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Appointment Letter\", \"col\": 4}}]",
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">HR</span>\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Checkin\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Comp Off\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"On Duty\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Holiday List\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Expense Claim\", \"col\": 4}}, {\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Payroll</span>\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payroll Entry\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Slip\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Structure Assignment\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Additional Salary\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Withholding\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Register\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee CTC Break-up\", \"col\": 4}}, {\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Hire</span>\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Opening\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Applicant\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Interview\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Offer\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Appointment Letter\", \"col\": 4}}, {\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">HO PMS</span>\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"HO Dashboard\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"HO Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Team Rating\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Monthly KPI Entry\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"HO PTS Entry\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Internal Feedback\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Manager Rating Employee\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Rating Manager\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"KPI Master\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"HO PTS Master\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rating Score Master\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Internal Feedback Settings\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"HO Traffic Light Settings\", \"col\": 4}}, {\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Sales PMS</span>\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Dashboard\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Traffic Light Report\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"BDE Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"ASM Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Home Care Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Inshop Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gallery Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Traffic Light Rules\", \"col\": 4}}]",
  "shortcuts": [
   {
    "label": "Employee Checkin",
@@ -95,6 +95,114 @@
    "label": "Appointment Letter",
    "type": "DocType",
    "link_to": "Appointment Letter"
+  },
+  {
+   "label": "HO Dashboard",
+   "type": "URL",
+   "url": "/ho-pms"
+  },
+  {
+   "label": "HO Traffic Light",
+   "type": "Report",
+   "link_to": "HO Traffic Light",
+   "report_ref_doctype": "Employee"
+  },
+  {
+   "label": "Team Rating",
+   "type": "Report",
+   "link_to": "Team Rating",
+   "report_ref_doctype": "Employee"
+  },
+  {
+   "label": "Monthly KPI Entry",
+   "type": "DocType",
+   "link_to": "Monthly KPI Entry"
+  },
+  {
+   "label": "HO PTS Entry",
+   "type": "DocType",
+   "link_to": "HO PTS Entry"
+  },
+  {
+   "label": "Internal Feedback",
+   "type": "DocType",
+   "link_to": "Internal Feedback"
+  },
+  {
+   "label": "Manager Rating Employee",
+   "type": "DocType",
+   "link_to": "Manager Rating Employee"
+  },
+  {
+   "label": "Employee Rating Manager",
+   "type": "DocType",
+   "link_to": "Employee Rating Manager"
+  },
+  {
+   "label": "KPI Master",
+   "type": "DocType",
+   "link_to": "KPI Master"
+  },
+  {
+   "label": "HO PTS Master",
+   "type": "DocType",
+   "link_to": "HO PTS Master"
+  },
+  {
+   "label": "Rating Score Master",
+   "type": "DocType",
+   "link_to": "Rating Score Master"
+  },
+  {
+   "label": "Internal Feedback Settings",
+   "type": "DocType",
+   "link_to": "Internal Feedback Settings"
+  },
+  {
+   "label": "HO Traffic Light Settings",
+   "type": "DocType",
+   "link_to": "HO Traffic Light Settings"
+  },
+  {
+   "label": "Sales Dashboard",
+   "type": "URL",
+   "url": "/sales-pms"
+  },
+  {
+   "label": "Sales Traffic Light Report",
+   "type": "Report",
+   "link_to": "Sales Traffic Light Report",
+   "report_ref_doctype": "Employee"
+  },
+  {
+   "label": "BDE Traffic Light",
+   "type": "DocType",
+   "link_to": "BDE Traffic Light"
+  },
+  {
+   "label": "ASM Traffic Light",
+   "type": "DocType",
+   "link_to": "ASM Traffic Light"
+  },
+  {
+   "label": "Home Care Traffic Light",
+   "type": "DocType",
+   "link_to": "Home Care Traffic Light"
+  },
+  {
+   "label": "Inshop Traffic Light",
+   "type": "DocType",
+   "link_to": "Inshop Traffic Light"
+  },
+  {
+   "label": "Gallery Traffic Light",
+   "type": "DocType",
+   "link_to": "Gallery Traffic Light"
+  },
+  {
+   "label": "Traffic Light Rules",
+   "type": "DocType",
+   "link_to": "Traffic Light Rules"
   }
  ],
  "links": [
@@ -260,6 +368,201 @@
    "type": "Link",
    "link_type": "DocType",
    "link_to": "Appointment Letter",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "HO PMS",
+   "type": "Card Break",
+   "hidden": 0,
+   "link_count": 13,
+   "onboard": 0
+  },
+  {
+   "label": "HO Dashboard",
+   "type": "URL",
+   "url": "/ho-pms"
+  },
+  {
+   "label": "HO Traffic Light",
+   "type": "Link",
+   "link_type": "Report",
+   "link_to": "HO Traffic Light",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 1
+  },
+  {
+   "label": "Team Rating",
+   "type": "Link",
+   "link_type": "Report",
+   "link_to": "Team Rating",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 1
+  },
+  {
+   "label": "Monthly KPI Entry",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Monthly KPI Entry",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "HO PTS Entry",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "HO PTS Entry",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Internal Feedback",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Internal Feedback",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Manager Rating Employee",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Manager Rating Employee",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Employee Rating Manager",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Employee Rating Manager",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "KPI Master",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "KPI Master",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "HO PTS Master",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "HO PTS Master",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Rating Score Master",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Rating Score Master",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Internal Feedback Settings",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Internal Feedback Settings",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "HO Traffic Light Settings",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "HO Traffic Light Settings",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Sales PMS",
+   "type": "Card Break",
+   "hidden": 0,
+   "link_count": 8,
+   "onboard": 0
+  },
+  {
+   "label": "Sales Dashboard",
+   "type": "URL",
+   "url": "/sales-pms"
+  },
+  {
+   "label": "Sales Traffic Light Report",
+   "type": "Link",
+   "link_type": "Report",
+   "link_to": "Sales Traffic Light Report",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 1
+  },
+  {
+   "label": "BDE Traffic Light",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "BDE Traffic Light",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "ASM Traffic Light",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "ASM Traffic Light",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Home Care Traffic Light",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Home Care Traffic Light",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Inshop Traffic Light",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Inshop Traffic Light",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Gallery Traffic Light",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Gallery Traffic Light",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Traffic Light Rules",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Traffic Light Rules",
    "hidden": 0,
    "onboard": 0,
    "is_query_report": 0

@@ -48,11 +48,13 @@
 	<a class="home" href="/app">Desk home</a>
 </header>
 <div class="wrap">
-	<h1>Choose a section</h1>
+	<h1>Pupa HR</h1>
 	<div class="tabs">
 		<button class="on" data-pane="hr">HR</button>
-		<button data-pane="pay">Payroll</button>
-		<button data-pane="hire">Hire</button>
+		<button  data-pane="pay">Payroll</button>
+		<button  data-pane="hire">Hire</button>
+		<button  data-pane="ho">HO PMS</button>
+		<button  data-pane="sales">Sales PMS</button>
 	</div>
 	<div id="hr" class="pane on"><div class="grid">
 		<a class="card primary" href="/app/employee-checkin"><div class="t">Employee check-in</div><div class="d">Selfie and location check-ins</div></a>
@@ -76,6 +78,24 @@
 		<a class="card green" href="/app/interview"><div class="t">Interview</div><div class="d">Interview schedule</div></a>
 		<a class="card green" href="/app/job-offer"><div class="t">Job Offer</div><div class="d">Offers made</div></a>
 		<a class="card green" href="/app/appointment-letter"><div class="t">Appointment Letter</div><div class="d">Appointment letters</div></a>
+	</div></div>
+	<div id="ho" class="pane"><div class="grid">
+		<a class="card primary" href="/ho-pms"><div class="t">HO Dashboard</div><div class="d">Head Office scores and charts</div></a>
+		<a class="card primary" href="/app/query-report/HO Traffic Light"><div class="t">HO Traffic Light</div><div class="d">Head Office traffic light report</div></a>
+		<a class="card primary" href="/app/monthly-kpi-entry"><div class="t">Monthly KPI Entry</div><div class="d">Monthly KPI actual values</div></a>
+		<a class="card primary" href="/app/ho-pts-entry"><div class="t">HO PTS Entry</div><div class="d">Daily, weekly and monthly checklist</div></a>
+		<a class="card primary" href="/app/internal-feedback"><div class="t">Internal Feedback</div><div class="d">Feedback scores for the month</div></a>
+		<a class="card primary" href="/app/manager-rating-employee"><div class="t">Manager Rating Employee</div><div class="d">Manager's rating of each employee</div></a>
+		<a class="card primary" href="/app/employee-rating-manager"><div class="t">Employee Rating Manager</div><div class="d">Team's rating of their manager</div></a>
+	</div></div>
+	<div id="sales" class="pane"><div class="grid">
+		<a class="card blue" href="/sales-pms"><div class="t">Sales Dashboard</div><div class="d">Sales traffic light charts</div></a>
+		<a class="card blue" href="/app/query-report/Sales Traffic Light Report"><div class="t">Sales Traffic Light Report</div><div class="d">Sales traffic light report</div></a>
+		<a class="card blue" href="/app/bde-traffic-light"><div class="t">BDE</div><div class="d">Business development sheet</div></a>
+		<a class="card blue" href="/app/asm-traffic-light"><div class="t">ASM</div><div class="d">Area sales manager sheet</div></a>
+		<a class="card blue" href="/app/home-care-traffic-light"><div class="t">Home Care</div><div class="d">Home care sheet</div></a>
+		<a class="card blue" href="/app/inshop-traffic-light"><div class="t">Inshop</div><div class="d">Inshop sheet</div></a>
+		<a class="card blue" href="/app/gallery-traffic-light"><div class="t">Gallery</div><div class="d">Gallery sheet</div></a>
 	</div></div>
 </div>
 <script>

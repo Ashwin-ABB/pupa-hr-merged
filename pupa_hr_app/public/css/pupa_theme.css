@@ -1,0 +1,47 @@
+/* Pupa red theme. Applies only when <body> has class "pupa-theme" (set by pupa_theme.js). */
+body.pupa-theme {
+	--primary-color: #dc2626;
+	--primary: #dc2626;
+	--bs-primary: #dc2626;
+}
+body.pupa-theme .btn-primary,
+body.pupa-theme .primary-action {
+	background: #dc2626 !important;
+	border-color: #dc2626 !important;
+	color: #fff !important;
+}
+body.pupa-theme .layout-side-section,
+body.pupa-theme .body-sidebar {
+	background: #ffffff;
+	border-right: 1px solid #f1d5d5;
+}
+/* sidebar: active item in soft red with red text, like the Project App */
+body.pupa-theme .sidebar-item-container.active-sidebar > .item-anchor,
+body.pupa-theme .sidebar-item-container .item-anchor.active,
+body.pupa-theme .sidebar-item-container.selected > .item-anchor,
+body.pupa-theme .standard-sidebar-item.selected {
+	background: #fef2f2 !important;
+	color: #dc2626 !important;
+	font-weight: 600;
+	border-radius: 10px;
+}
+body.pupa-theme .sidebar-item-container .item-anchor:hover,
+body.pupa-theme .standard-sidebar-item:hover {
+	background: #fff5f5 !important;
+	color: #b91c1c !important;
+}
+body.pupa-theme .sidebar-item-container .sidebar-item-icon,
+body.pupa-theme .sidebar-item-container.active-sidebar .sidebar-item-icon {
+	color: #dc2626;
+}
+body.pupa-theme .sidebar-label,
+body.pupa-theme .sidebar-group-title {
+	color: #64748b;
+}
+body.pupa-theme .page-head .title-text {
+	color: #0f172a;
+}
+body.pupa-theme a.text-muted:hover,
+body.pupa-theme a:hover {
+	color: #b91c1c;
+}

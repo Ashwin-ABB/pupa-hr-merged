@@ -11,20 +11,20 @@
 		"Gallery Traffic Light", "Traffic Light Rules"
 	];
 	var REPORTS = ["HO Traffic Light", "Team Rating", "Sales Traffic Light Report", "Salary Register", "Employee CTC Break-up"];
+	var on = false;
 
-	function currentPath() {
-		try { return decodeURIComponent(window.location.pathname).replace(/\/+$/, ""); } catch (e) { return window.location.pathname; }
+	function clean(text) {
+		try { return decodeURIComponent(text).split("?")[0].replace(/\/+$/, ""); } catch (e) { return text; }
 	}
 
 	function markActive() {
-		var here = currentPath();
-		var anchors = document.querySelectorAll(".body-sidebar a");
+		if (!on) { return; }
+		var here = clean(window.location.pathname);
 		document.querySelectorAll(".pupa-active").forEach(function (el) { el.classList.remove("pupa-active"); });
-		Array.prototype.forEach.call(anchors, function (a) {
-			var href = a.getAttribute("href") || "";
-			var target;
-			try { target = decodeURIComponent(href.split("?")[0]).replace(/\/+$/, ""); } catch (e) { return; }
-			if (target && target === here) {
+		document.querySelectorAll(".body-sidebar a").forEach(function (a) {
+			var href = a.getAttribute("href");
+			if (!href) { return; }
+			if (clean(href) === here) {
 				var row = a.closest(".standard-sidebar-item") || a.parentElement;
 				if (row) { row.classList.add("pupa-active"); }
 			}
@@ -32,24 +32,25 @@
 	}
 
 	function apply() {
-		var on = false;
-		if (window.frappe && frappe.get_route) {
-			var r = frappe.get_route() || [];
-			var name = r[1] || "";
-			on = (r[0] === "Workspaces" && WORKSPACES.indexOf(name) !== -1) ||
-				DOCTYPES.indexOf(name) !== -1 || REPORTS.indexOf(name) !== -1;
-		}
+		var r = (window.frappe && frappe.get_route) ? (frappe.get_route() || []) : [];
+		var name = r[1] || "";
+		on = (r[0] === "Workspaces" && WORKSPACES.indexOf(name) !== -1) ||
+			DOCTYPES.indexOf(name) !== -1 || REPORTS.indexOf(name) !== -1;
 		document.body.classList.toggle("pupa-theme", on);
-		if (on) {
-			markActive();
-			setTimeout(markActive, 300);
-			setTimeout(markActive, 1000);
-		}
+		markActive();
 	}
 
+	// The sidebar is drawn after the page changes, so re-check whenever it changes
+	var pending = null;
+	var observer = new MutationObserver(function () {
+		clearTimeout(pending);
+		pending = setTimeout(markActive, 50);
+	});
+	observer.observe(document.body, { childList: true, subtree: true });
+
 	if (window.frappe && frappe.router && frappe.router.on) {
-		frappe.router.on("change", apply);
+		frappe.router.on("change", function () { setTimeout(apply, 0); });
 	}
 	document.addEventListener("DOMContentLoaded", apply);
-	setTimeout(apply, 500);
+	setInterval(apply, 1000);
 })();

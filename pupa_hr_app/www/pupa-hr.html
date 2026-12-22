@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pupa HR</title>
+<style>
+	* { box-sizing: border-box; }
+	body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #eef1f4; color: #0f172a; }
+	header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 12px 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+	.logo { background: #dc2626; color: #fff; font-weight: 700; font-style: italic; padding: 6px 10px; border-radius: 4px; }
+	.ttl { flex: 0 0 auto; }
+	.search { flex: 1 1 280px; position: relative; max-width: 520px; margin: 0 auto; }
+	.search input { width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; }
+	.results { position: absolute; left: 0; right: 0; top: 44px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.12); max-height: 360px; overflow: auto; z-index: 10; display: none; }
+	.results a { display: block; padding: 10px 12px; text-decoration: none; color: inherit; border-bottom: 1px solid #f1f5f9; }
+	.results a:hover { background: #fef2f2; }
+	.results .dt { color: #64748b; font-size: 12px; }
+	.results .msg { padding: 12px; color: #64748b; font-size: 13px; }
+	.home { background: #dc2626; color: #fff; text-decoration: none; padding: 9px 14px; border-radius: 10px; font-weight: 600; font-size: 14px; white-space: nowrap; }
+	.wrap { max-width: 960px; margin: 0 auto; padding: 20px; }
+	h1 { font-size: 22px; margin: 4px 0 14px; }
+	h2 { font-size: 15px; margin: 22px 0 10px; color: #475569; }
+	.tabs { display: inline-flex; background: #e2e8f0; border-radius: 10px; padding: 4px; margin-bottom: 16px; }
+	.tabs button { border: 0; background: transparent; padding: 8px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; color: #475569; cursor: pointer; }
+	.tabs button.on { background: #fff; color: #dc2626; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+	.pane { display: none; }
+	.pane.on { display: block; }
+	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+	.card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 1px 2px rgba(0,0,0,.06); text-decoration: none; color: inherit; display: block; }
+	.card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+	.card .t { font-weight: 700; font-size: 16px; }
+	.card .d { color: #64748b; font-size: 13px; margin-top: 6px; }
+	.card.primary { border-top: 4px solid #dc2626; }
+
+	.card.blue { border-top: 4px solid #1d4ed8; }
+	.card.green { border-top: 4px solid #15803d; }
+</style>
+</head>
+<body>
+<header>
+	<div class="logo">pupa</div>
+	<div class="ttl"><b>Pupa HR</b><div style="color:#64748b;font-size:12px">HR, Payroll and Hire</div></div>
+	<div class="search">
+		<input id="q" type="search" placeholder="Search employees, forms, reports..." autocomplete="off">
+		<div id="results" class="results"></div>
+	</div>
+	<a class="home" href="/app">Desk home</a>
+</header>
+<div class="wrap">
+	<h1>Choose a section</h1>
+	<div class="tabs">
+		<button class="on" data-pane="hr">HR</button>
+		<button data-pane="pay">Payroll</button>
+		<button data-pane="hire">Hire</button>
+	</div>
+	<div id="hr" class="pane on"><div class="grid">
+		<a class="card primary" href="/app/employee-checkin"><div class="t">Employee check-in</div><div class="d">Selfie and location check-ins</div></a>
+		<a class="card primary" href="/app/leave-application?leave_type=Comp%20Off"><div class="t">Comp Off</div><div class="d">Compensatory leave requests</div></a>
+		<a class="card primary" href="/app/attendance-request?reason=On%20Duty"><div class="t">On Duty</div><div class="d">On duty requests</div></a>
+		<a class="card primary" href="/app/holiday-list"><div class="t">Holiday List</div><div class="d">Company holidays</div></a>
+		<a class="card primary" href="/app/expense-claim"><div class="t">Expense Claim</div><div class="d">Expense claims</div></a>
+	</div></div>
+	<div id="pay" class="pane"><div class="grid">
+		<a class="card blue" href="/app/payroll-entry"><div class="t">Payroll Entry</div><div class="d">Create and process payroll</div></a>
+		<a class="card blue" href="/app/salary-slip"><div class="t">Salary Slip</div><div class="d">Payslips for employees</div></a>
+		<a class="card blue" href="/app/salary-structure-assignment"><div class="t">Salary Structure Assignment</div><div class="d">Assign salary structures</div></a>
+		<a class="card blue" href="/app/additional-salary"><div class="t">Additional Salary</div><div class="d">One-off payments and deductions</div></a>
+		<a class="card blue" href="/app/salary-withholding"><div class="t">Salary Withholding</div><div class="d">Withheld salaries</div></a>
+		<a class="card blue" href="/app/query-report/Salary Register"><div class="t">Salary Register</div><div class="d">Salary register report</div></a>
+		<a class="card blue" href="/app/query-report/Employee CTC Break-up"><div class="t">Employee CTC Break-up</div><div class="d">CTC break-up report</div></a>
+	</div></div>
+	<div id="hire" class="pane"><div class="grid">
+		<a class="card green" href="/app/job-opening"><div class="t">Job Opening</div><div class="d">Open positions</div></a>
+		<a class="card green" href="/app/job-applicant"><div class="t">Job Applicant</div><div class="d">Candidates who applied</div></a>
+		<a class="card green" href="/app/interview"><div class="t">Interview</div><div class="d">Interview schedule</div></a>
+		<a class="card green" href="/app/job-offer"><div class="t">Job Offer</div><div class="d">Offers made</div></a>
+		<a class="card green" href="/app/appointment-letter"><div class="t">Appointment Letter</div><div class="d">Appointment letters</div></a>
+	</div></div>
+</div>
+<script>
+document.querySelectorAll(".tabs button").forEach(function (b) {
+	b.onclick = function () {
+		document.querySelectorAll(".tabs button").forEach(function (x) { x.classList.remove("on"); });
+		document.querySelectorAll(".pane").forEach(function (p) { p.classList.remove("on"); });
+		b.classList.add("on");
+		document.getElementById(b.getAttribute("data-pane")).classList.add("on");
+	};
+});
+
+(function () {
+	var input = document.getElementById("q");
+	var box = document.getElementById("results");
+	var timer = null;
+
+	function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; }
+	function show(html) { box.innerHTML = html; box.style.display = "block"; }
+	function hide() { box.style.display = "none"; }
+
+	function routeOf(r) {
+		if (r.route) { return r.route; }
+		var slug = (r.doctype || "").toLowerCase().replace(/ /g, "-");
+		return "/app/" + slug + "/" + encodeURIComponent(r.name || "");
+	}
+
+	function search(text) {
+		fetch("/api/method/frappe.utils.global_search.search?text=" + encodeURIComponent(text) + "&limit=12",
+			{ credentials: "same-origin", headers: { Accept: "application/json" } })
+			.then(function (r) { return r.json(); })
+			.then(function (d) {
+				var rows = d.message || [];
+				if (!rows.length) { show('<div class="msg">No matches for "' + esc(text) + '"</div>'); return; }
+				show(rows.map(function (r) {
+					return '<a href="' + esc(routeOf(r)) + '"><div>' + esc(r.title || r.name) + '</div><div class="dt">' + esc(r.doctype || "") + "</div></a>";
+				}).join(""));
+			})
+			.catch(function () { show('<div class="msg">Search is not available right now. Use Desk home instead.</div>'); });
+	}
+
+	input.addEventListener("input", function () {
+		clearTimeout(timer);
+		var text = input.value.trim();
+		if (text.length < 2) { hide(); return; }
+		timer = setTimeout(function () { search(text); }, 300);
+	});
+	input.addEventListener("keydown", function (e) {
+		if (e.key === "Enter") {
+			var first = box.querySelector("a");
+			if (first) { window.location.href = first.getAttribute("href"); }
+		}
+		if (e.key === "Escape") { hide(); }
+	});
+	document.addEventListener("click", function (e) { if (!e.target.closest(".search")) { hide(); } });
+})();
+</script>
+</body>
+</html>

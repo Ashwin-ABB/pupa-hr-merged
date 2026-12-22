@@ -1,0 +1,284 @@
+{
+ "doctype": "Workspace",
+ "name": "Pupa HR",
+ "label": "Pupa HR",
+ "title": "Pupa HR",
+ "module": "Pupa HR",
+ "public": 1,
+ "is_hidden": 0,
+ "icon": "users",
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">HR</span>\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Checkin\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Comp Off\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"On Duty\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Holiday List\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Expense Claim\", \"col\": 4}}, {\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Payroll</span>\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Payroll Entry\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Slip\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Structure Assignment\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Additional Salary\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Withholding\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Salary Register\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee CTC Break-up\", \"col\": 4}}, {\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Hire</span>\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Opening\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Applicant\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Interview\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Offer\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Appointment Letter\", \"col\": 4}}]",
+ "shortcuts": [
+  {
+   "label": "Employee Checkin",
+   "type": "DocType",
+   "link_to": "Employee Checkin"
+  },
+  {
+   "label": "Comp Off",
+   "type": "URL",
+   "url": "/app/leave-application?leave_type=Comp%20Off"
+  },
+  {
+   "label": "On Duty",
+   "type": "URL",
+   "url": "/app/attendance-request?reason=On%20Duty"
+  },
+  {
+   "label": "Holiday List",
+   "type": "DocType",
+   "link_to": "Holiday List"
+  },
+  {
+   "label": "Expense Claim",
+   "type": "DocType",
+   "link_to": "Expense Claim"
+  },
+  {
+   "label": "Payroll Entry",
+   "type": "DocType",
+   "link_to": "Payroll Entry"
+  },
+  {
+   "label": "Salary Slip",
+   "type": "DocType",
+   "link_to": "Salary Slip"
+  },
+  {
+   "label": "Salary Structure Assignment",
+   "type": "DocType",
+   "link_to": "Salary Structure Assignment"
+  },
+  {
+   "label": "Additional Salary",
+   "type": "DocType",
+   "link_to": "Additional Salary"
+  },
+  {
+   "label": "Salary Withholding",
+   "type": "DocType",
+   "link_to": "Salary Withholding"
+  },
+  {
+   "label": "Salary Register",
+   "type": "Report",
+   "link_to": "Salary Register",
+   "report_ref_doctype": "Employee"
+  },
+  {
+   "label": "Employee CTC Break-up",
+   "type": "Report",
+   "link_to": "Employee CTC Break-up",
+   "report_ref_doctype": "Employee"
+  },
+  {
+   "label": "Job Opening",
+   "type": "DocType",
+   "link_to": "Job Opening"
+  },
+  {
+   "label": "Job Applicant",
+   "type": "DocType",
+   "link_to": "Job Applicant"
+  },
+  {
+   "label": "Interview",
+   "type": "DocType",
+   "link_to": "Interview"
+  },
+  {
+   "label": "Job Offer",
+   "type": "DocType",
+   "link_to": "Job Offer"
+  },
+  {
+   "label": "Appointment Letter",
+   "type": "DocType",
+   "link_to": "Appointment Letter"
+  }
+ ],
+ "links": [
+  {
+   "label": "HR",
+   "type": "Card Break",
+   "hidden": 0,
+   "link_count": 5,
+   "onboard": 0
+  },
+  {
+   "label": "Employee Checkin",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Employee Checkin",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Comp Off",
+   "type": "URL",
+   "url": "/app/leave-application?leave_type=Comp%20Off"
+  },
+  {
+   "label": "On Duty",
+   "type": "URL",
+   "url": "/app/attendance-request?reason=On%20Duty"
+  },
+  {
+   "label": "Holiday List",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Holiday List",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Expense Claim",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Expense Claim",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Payroll",
+   "type": "Card Break",
+   "hidden": 0,
+   "link_count": 7,
+   "onboard": 0
+  },
+  {
+   "label": "Payroll Entry",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Payroll Entry",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Salary Slip",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Salary Slip",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Salary Structure Assignment",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Salary Structure Assignment",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Additional Salary",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Additional Salary",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Salary Withholding",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Salary Withholding",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Salary Register",
+   "type": "Link",
+   "link_type": "Report",
+   "link_to": "Salary Register",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 1
+  },
+  {
+   "label": "Employee CTC Break-up",
+   "type": "Link",
+   "link_type": "Report",
+   "link_to": "Employee CTC Break-up",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 1
+  },
+  {
+   "label": "Hire",
+   "type": "Card Break",
+   "hidden": 0,
+   "link_count": 5,
+   "onboard": 0
+  },
+  {
+   "label": "Job Opening",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Job Opening",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Job Applicant",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Job Applicant",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Interview",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Interview",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Job Offer",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Job Offer",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Appointment Letter",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Appointment Letter",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  }
+ ],
+ "roles": [
+  {
+   "role": "Pupa HR Access"
+  },
+  {
+   "role": "HR Manager"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "charts": [],
+ "number_cards": [],
+ "docstatus": 0,
+ "owner": "Administrator",
+ "modified_by": "Administrator"
+}

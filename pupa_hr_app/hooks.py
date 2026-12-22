@@ -1,0 +1,44 @@
+app_name = "pupa_hr_app"
+app_title = "Pupa HR"
+app_publisher = "Pupa"
+app_description = "HR, Payroll, Hire, HO PMS, Sales PMS and face check-in in one Pupa HR app"
+app_email = "admin@example.com"
+app_license = "mit"
+required_apps = ["frappe", "hrms"]
+
+# Face check-in front end on the Employee Checkin form and list
+doctype_js = {"Employee Checkin": "public/js/employee_checkin.js"}
+doctype_list_js = {"Employee Checkin": "public/js/employee_checkin_list.js"}
+
+before_migrate = ["pupa_hr_app.install.setup_modules"]
+after_install = "pupa_hr_app.install.after_install"
+after_migrate = ["pupa_hr_app.install.after_migrate"]
+
+# makes get_print_data() available to the coloured Sales Traffic Light print formats
+jinja = {"methods": ["pupa_hr_app.sales_traffic_light.traffic_light.get_print_data"]}
+
+# Employee Checkin: no check-in until policies are accepted, and the face must match
+doc_events = {
+	"Employee Checkin": {
+		"validate": [
+			"pupa_hr_app.policies.checkin.validate_policies_accepted",
+			"pupa_hr_app.face_checkin.verify.validate_checkin_face",
+		],
+	},
+}
+
+# Employee Checkin: each employee sees only their own; System Manager and HR Manager see all
+permission_query_conditions = {
+	"Employee Checkin": "pupa_hr_app.permissions.employee_checkin_condition",
+}
+
+# One home-grid tile for everything. Shown to HR and the Pupa HR Access role.
+add_to_apps_screen = [
+	{
+		"name": "pupa_hr_app",
+		"logo": "/assets/pupa_hr_app/images/logo.png",
+		"title": "Pupa HR",
+		"route": "/pupa-hr",
+		"has_permission": "pupa_hr_app.apps_screen.has_access",
+	},
+]

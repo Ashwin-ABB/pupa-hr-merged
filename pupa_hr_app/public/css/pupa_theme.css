@@ -91,3 +91,12 @@ body.pupa-theme .pupa-active .item-anchor {
 body.pupa-theme .pupa-active .sidebar-item-icon {
 	color: #dc2626 !important;
 }
+
+/* Stronger pill for the current sidebar item, like "Today" in the Project App */
+body.pupa-theme .pupa-active > .item-anchor,
+body.pupa-theme .pupa-active > a,
+body.pupa-theme .pupa-active .item-anchor {
+	background: #fde4e4 !important;
+	color: #dc2626 !important;
+	font-weight: 600 !important;
+}

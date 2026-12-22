@@ -1,4 +1,4 @@
-// Turns on the Pupa red theme for the Pupa HR workspaces and their DocTypes.
+// Pupa red theme: turns on for Pupa HR pages and marks the current sidebar item.
 (function () {
 	var WORKSPACES = ["Pupa HR", "HO PMS", "Sales PMS"];
 	var DOCTYPES = [
@@ -12,13 +12,39 @@
 	];
 	var REPORTS = ["HO Traffic Light", "Team Rating", "Sales Traffic Light Report", "Salary Register", "Employee CTC Break-up"];
 
+	function currentPath() {
+		try { return decodeURIComponent(window.location.pathname).replace(/\/+$/, ""); } catch (e) { return window.location.pathname; }
+	}
+
+	function markActive() {
+		var here = currentPath();
+		var anchors = document.querySelectorAll(".body-sidebar a");
+		document.querySelectorAll(".pupa-active").forEach(function (el) { el.classList.remove("pupa-active"); });
+		Array.prototype.forEach.call(anchors, function (a) {
+			var href = a.getAttribute("href") || "";
+			var target;
+			try { target = decodeURIComponent(href.split("?")[0]).replace(/\/+$/, ""); } catch (e) { return; }
+			if (target && target === here) {
+				var row = a.closest(".standard-sidebar-item") || a.parentElement;
+				if (row) { row.classList.add("pupa-active"); }
+			}
+		});
+	}
+
 	function apply() {
-		if (!window.frappe || !frappe.get_route) { return; }
-		var r = frappe.get_route() || [];
-		var name = r[1] || "";
-		var on = (r[0] === "Workspaces" && WORKSPACES.indexOf(name) !== -1) ||
-			DOCTYPES.indexOf(name) !== -1 || REPORTS.indexOf(name) !== -1;
+		var on = false;
+		if (window.frappe && frappe.get_route) {
+			var r = frappe.get_route() || [];
+			var name = r[1] || "";
+			on = (r[0] === "Workspaces" && WORKSPACES.indexOf(name) !== -1) ||
+				DOCTYPES.indexOf(name) !== -1 || REPORTS.indexOf(name) !== -1;
+		}
 		document.body.classList.toggle("pupa-theme", on);
+		if (on) {
+			markActive();
+			setTimeout(markActive, 300);
+			setTimeout(markActive, 1000);
+		}
 	}
 
 	if (window.frappe && frappe.router && frappe.router.on) {

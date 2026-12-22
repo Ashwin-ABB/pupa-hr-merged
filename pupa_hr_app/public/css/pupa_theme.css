@@ -79,3 +79,15 @@ body.pupa-theme .page-head .title-text {
 body.pupa-theme a:hover {
 	color: #b91c1c;
 }
+
+/* Current page in the sidebar, marked by pupa_theme.js */
+body.pupa-theme .pupa-active > .item-anchor,
+body.pupa-theme .pupa-active > a,
+body.pupa-theme .pupa-active .item-anchor {
+	background: #fef2f2 !important;
+	color: #dc2626 !important;
+	font-weight: 600 !important;
+}
+body.pupa-theme .pupa-active .sidebar-item-icon {
+	color: #dc2626 !important;
+}

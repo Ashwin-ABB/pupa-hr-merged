@@ -1,102 +1,143 @@
-/* Pupa red theme. Applies only when <body> has class "pupa-theme" (set by pupa_theme.js). */
+/* Pupa modern theme. Applies only when <body> has class "pupa-theme" (set by pupa_theme.js). */
+
 body.pupa-theme {
 	--primary-color: #dc2626;
 	--primary: #dc2626;
 	--bs-primary: #dc2626;
+	background: #f6f7f9;
 }
 
-body.pupa-theme .btn-primary,
-body.pupa-theme .primary-action {
-	background: #dc2626 !important;
-	border-color: #dc2626 !important;
-	color: #fff !important;
-}
-
-/* Sidebar background, like the Project App */
+/* Sidebar: light surface, soft rows, no uppercase */
 body.pupa-theme .body-sidebar,
 body.pupa-theme .layout-side-section {
 	background: #ffffff !important;
-	border-right: 1px solid #eef0f3 !important;
-	padding-top: 8px;
+	border-right: 1px solid #eceef2 !important;
+	padding: 12px 10px !important;
 }
-
-/* Sidebar items: grey text and icons, 12px rounded rows */
-body.pupa-theme .sidebar-item-container .item-anchor,
-body.pupa-theme .standard-sidebar-item .item-anchor {
-	color: #6b7280 !important;
-	font-size: 15px;
-	font-weight: 500;
-	border-radius: 12px;
-	padding: 10px 14px;
+body.pupa-theme .sidebar-header {
+	border-radius: 14px;
+	padding: 8px 10px !important;
+	margin-bottom: 10px;
+}
+body.pupa-theme .sidebar-header:hover {
+	background: #f6f7f9;
+}
+body.pupa-theme .sidebar-items .sidebar-item-container .item-anchor,
+body.pupa-theme .standard-sidebar-item .item-anchor,
+body.pupa-theme .sidebar-item-container .item-anchor {
+	color: #475467 !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	text-transform: none !important;
+	letter-spacing: 0 !important;
+	border-radius: 10px;
+	padding: 9px 12px !important;
 	text-decoration: none;
+	transition: background 120ms ease, color 120ms ease;
 }
-
-body.pupa-theme .sidebar-item-container .sidebar-item-icon,
-body.pupa-theme .standard-sidebar-item .sidebar-item-icon {
-	color: #6b7280 !important;
+body.pupa-theme .sidebar-item-label {
+	text-transform: none !important;
+	letter-spacing: 0 !important;
 }
-
+body.pupa-theme .sidebar-item-icon {
+	color: #98a2b3 !important;
+}
 body.pupa-theme .sidebar-item-container .item-anchor:hover,
 body.pupa-theme .standard-sidebar-item:hover .item-anchor {
-	background: #fff5f5 !important;
-	color: #b91c1c !important;
+	background: #f6f7f9 !important;
+	color: #101828 !important;
 }
-
-/* Selected item: light red pill with red text and icon, like "Today" in the Project App */
-body.pupa-theme .item-anchor.active,
-body.pupa-theme .item-anchor[aria-current="page"],
-body.pupa-theme .standard-sidebar-item.selected .item-anchor,
-body.pupa-theme .sidebar-item-container.active-sidebar > .item-anchor,
-body.pupa-theme .standard-sidebar-item:has(.item-anchor.active) .item-anchor,
-body.pupa-theme .sidebar-item-container.selected > .item-anchor,
-body.pupa-theme .standard-sidebar-item.selected {
-	background: #fef2f2 !important;
-	color: #dc2626 !important;
-	font-weight: 600;
-}
-
-body.pupa-theme .item-anchor.active .sidebar-item-icon,
-body.pupa-theme .item-anchor[aria-current="page"] .sidebar-item-icon,
-body.pupa-theme .standard-sidebar-item.selected .sidebar-item-icon,
-body.pupa-theme .standard-sidebar-item:has(.item-anchor.active) .sidebar-item-icon {
-	color: #dc2626 !important;
-}
-
-/* Section headings in the sidebar (for example "Reports") */
 body.pupa-theme .sidebar-group-title,
-body.pupa-theme .section-item .sidebar-item-label {
-	color: #9ca3af;
-	font-size: 12px;
-	font-weight: 600;
-	text-transform: uppercase;
-	letter-spacing: 0.04em;
+body.pupa-theme .section-item .sidebar-item-label,
+body.pupa-theme .section-item .item-anchor {
+	color: #98a2b3 !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	text-transform: none !important;
+	letter-spacing: 0 !important;
+	background: transparent !important;
+}
+body.pupa-theme .sidebar-items .search-button,
+body.pupa-theme .sidebar-items .notifications-button {
+	border-radius: 10px;
 }
 
-body.pupa-theme .page-head .title-text {
-	color: #0f172a;
-}
-
-body.pupa-theme a:hover {
-	color: #b91c1c;
-}
-
-/* Current page in the sidebar, marked by pupa_theme.js */
+/* Current page: soft red pill with a red accent bar (set by pupa_theme.js) */
 body.pupa-theme .pupa-active > .item-anchor,
 body.pupa-theme .pupa-active > a,
 body.pupa-theme .pupa-active .item-anchor {
-	background: #fef2f2 !important;
+	background: linear-gradient(90deg, #fee2e2 0%, #fff5f5 100%) !important;
 	color: #dc2626 !important;
 	font-weight: 600 !important;
+	box-shadow: inset 3px 0 0 #dc2626;
 }
 body.pupa-theme .pupa-active .sidebar-item-icon {
 	color: #dc2626 !important;
 }
 
-/* Stronger pill for the current sidebar item, like "Today" in the Project App */
-body.pupa-theme .pupa-active > .item-anchor,
-body.pupa-theme .pupa-active > a,
-body.pupa-theme .pupa-active .item-anchor {
-	background: #fde4e4 !important;
-	color: #dc2626 !important;
+/* Page header and buttons */
+body.pupa-theme .page-head {
+	background: #ffffff;
+	border-bottom: 1px solid #eceef2;
+}
+body.pupa-theme .page-head .title-text {
+	color: #101828 !important;
 	font-weight: 600 !important;
+	letter-spacing: -0.01em;
+}
+body.pupa-theme .btn-primary,
+body.pupa-theme .primary-action {
+	background: #dc2626 !important;
+	border-color: #dc2626 !important;
+	color: #ffffff !important;
+	border-radius: 999px !important;
+	padding: 7px 18px !important;
+	font-weight: 600 !important;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
+}
+body.pupa-theme .btn-primary:hover,
+body.pupa-theme .primary-action:hover {
+	background: #b91c1c !important;
+	border-color: #b91c1c !important;
+}
+body.pupa-theme .btn-default,
+body.pupa-theme .btn-secondary {
+	border-radius: 999px !important;
+	border-color: #e4e7ec !important;
+	color: #344054 !important;
+	background: #ffffff !important;
+}
+
+/* Filters and form fields */
+body.pupa-theme .form-control,
+body.pupa-theme .frappe-control input,
+body.pupa-theme .frappe-control select {
+	border-radius: 10px !important;
+	border-color: #e4e7ec !important;
+}
+body.pupa-theme .form-control:focus {
+	border-color: #dc2626 !important;
+	box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
+}
+
+/* Cards, dashboards and report tables */
+body.pupa-theme .widget,
+body.pupa-theme .number-card-widget-box,
+body.pupa-theme .report-wrapper {
+	border-radius: 16px !important;
+	border: 1px solid #eceef2 !important;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+}
+body.pupa-theme .datatable .dt-header .dt-cell__content {
+	color: #667085 !important;
+	font-weight: 600 !important;
+	text-transform: none !important;
+}
+body.pupa-theme .datatable .dt-row:hover .dt-cell {
+	background: #fff7f7 !important;
+}
+
+/* Links */
+body.pupa-theme a:hover {
+	color: #b91c1c;
 }

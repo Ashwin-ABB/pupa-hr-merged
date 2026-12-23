@@ -67,6 +67,25 @@
 .side { padding-top: 14px; }
 .brand { padding: 0 8px 12px; }
 .side-label:first-of-type { padding-top: 6px; }
+
+/* Collapsible HR group and sub-links */
+.side .tabs .group > button { display: flex !important; justify-content: space-between; align-items: center; width: 100%; }
+.side .tabs .caret { font-size: 12px; color: #98a2b3; transition: transform 150ms ease; }
+.side .tabs .group.open .caret { transform: rotate(180deg); }
+.side .tabs .sublist { display: none; flex-direction: column; gap: 2px; padding: 4px 0 6px 14px; }
+.side .tabs .group.open .sublist { display: flex; }
+.sub-link { display: block; padding: 8px 12px; border-radius: 8px; color: #475467; font-size: 13px; font-weight: 500; text-decoration: none; border-left: 2px solid #eceef2; }
+.sub-link:hover { background: #f6f7f9; color: #101828; }
+.sub-link.on { color: #dc2626; background: #fff5f5; border-left-color: #dc2626; font-weight: 600; }
+/* Right-hand panel: a form opens here, and the page header and cards step aside */
+.frame-wrap { display: none; flex-direction: column; height: calc(100vh - 80px); }
+.main.framed .frame-wrap { display: flex; }
+.main.framed .hdr, .main.framed .pane { display: none !important; }
+.frame-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.frame-back { border: 1px solid #e4e7ec; background: #fff; color: #344054; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.frame-back:hover { background: #f6f7f9; }
+#frame-title { font-size: 15px; font-weight: 600; color: #101828; }
+#frame { flex: 1; width: 100%; border: 1px solid #eceef2; border-radius: 16px; background: #fff; }
 </style>
 </head>
 <body>
@@ -75,7 +94,18 @@
 	<div class="brand"><div class="logo">pupa</div><div><b>Pupa HR</b><small>HR App</small></div></div>
 	<div class="side-label">Workspace</div>
 	<div class="tabs">
-		<button class="on" data-pane="hr">HR</button>
+		<div class="group open" id="grp-hr">
+			<button class="on" data-pane="hr"><span>HR</span><span class="caret">&#9662;</span></button>
+			<div class="sublist">
+			<a class="sub-link" href="#" data-src="/app/employee-checkin" data-title="Employee check-in">Employee check-in</a>
+			<a class="sub-link" href="#" data-src="/app/leave-application?leave_type=Comp%20Off" data-title="Comp Off">Comp Off</a>
+			<a class="sub-link" href="#" data-src="/app/attendance-request?reason=On%20Duty" data-title="On Duty">On Duty</a>
+			<a class="sub-link" href="#" data-src="/app/holiday-list" data-title="Holiday List">Holiday List</a>
+			<a class="sub-link" href="#" data-src="/app/expense-claim" data-title="Expense Claim">Expense Claim</a>
+			<a class="sub-link" href="#" data-src="/app/policy" data-title="Policy">Policy</a>
+			<a class="sub-link" href="#" data-src="/app/query-report/Policy Acknowledgement Status" data-title="Policy Status">Policy Status</a>
+			</div>
+		</div>
 		<button  data-pane="pay">Payroll</button>
 		<button  data-pane="hire">Hire</button>
 		<button data-pane="svc">Service Request</button>
@@ -100,6 +130,10 @@
 		<div class="sub" id="meta">Loading your details...</div>
 	</div>
 
+	<div id="frame-wrap" class="frame-wrap">
+		<div class="frame-bar"><button id="frame-back" class="frame-back">&larr; Back</button><span id="frame-title"></span></div>
+		<iframe id="frame" src="about:blank"></iframe>
+	</div>
 	<div id="hr" class="pane on"><div class="grid">
 		<a class="card primary" href="/app/employee-checkin"><div class="t">Employee check-in</div><div class="d">Selfie and location check-ins</div></a>
 		<a class="card primary" href="/app/leave-application?leave_type=Comp%20Off"><div class="t">Comp Off</div><div class="d">Compensatory leave requests</div></a>
@@ -226,6 +260,42 @@ document.querySelectorAll(".tabs button").forEach(function (b) {
 			document.getElementById("meta").textContent = parts.join(" \u00b7 ") || "No branch or shift assigned yet";
 		})
 		.catch(function () { document.getElementById("meta").textContent = "Could not load your details"; });
+})();
+</script>
+
+<script>
+(function () {
+	var main = document.querySelector(".main");
+	var frame = document.getElementById("frame");
+	var title = document.getElementById("frame-title");
+	var grp = document.getElementById("grp-hr");
+	function showPanes() {
+		main.classList.remove("framed");
+		frame.src = "about:blank";
+		document.querySelectorAll(".sub-link").forEach(function (a) { a.classList.remove("on"); });
+	}
+	function openForm(src, label) {
+		main.classList.add("framed");
+		title.textContent = label;
+		frame.src = src;
+		document.querySelectorAll(".sub-link").forEach(function (a) {
+			a.classList.toggle("on", a.getAttribute("data-src") === src);
+		});
+	}
+	document.querySelectorAll(".sub-link").forEach(function (a) {
+		a.addEventListener("click", function (e) {
+			e.preventDefault();
+			openForm(a.getAttribute("data-src"), a.getAttribute("data-title"));
+		});
+	});
+	document.getElementById("frame-back").addEventListener("click", showPanes);
+	document.querySelectorAll(".tabs button[data-pane]").forEach(function (b) {
+		b.addEventListener("click", function () {
+			showPanes();
+			if (b.getAttribute("data-pane") === "hr") { grp.classList.toggle("open", true); }
+		});
+	});
+	grp.querySelector(".group > button").addEventListener("dblclick", function () {});
 })();
 </script>
 </body>

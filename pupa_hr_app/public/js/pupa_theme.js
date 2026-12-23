@@ -24,7 +24,8 @@
 		document.querySelectorAll(".body-sidebar a").forEach(function (a) {
 			var href = a.getAttribute("href");
 			if (!href) { return; }
-			if (clean(href) === here) {
+			var target = clean(href);
+			if (target.split("/").length > 2 && (here === target || here.indexOf(target + "/") === 0)) {
 				var row = a.closest(".standard-sidebar-item") || a.parentElement;
 				if (row) { row.classList.add("pupa-active"); }
 			}

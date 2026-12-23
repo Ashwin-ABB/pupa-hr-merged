@@ -118,6 +118,19 @@ html, body { margin: 0; }
 .topbar .home-btn { flex: 0 0 auto; height: 42px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 12px; background: #dc2626; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08); }
 .topbar .home-btn:hover { background: #b91c1c; }
 @media (max-width: 800px) { .topbar { flex-direction: column; align-items: stretch; } .topbar .actions { flex: none; } }
+
+/* Search results */
+.topbar .actions { position: relative; }
+.search-wrap { position: relative; flex: 1; min-width: 0; }
+.search-wrap .search { width: 100%; }
+.results { position: absolute; top: 50px; left: 0; right: 0; background: #fff; border: 1px solid #eceef2; border-radius: 14px; box-shadow: 0 12px 32px rgba(16, 24, 40, 0.12); max-height: 420px; overflow-y: auto; z-index: 50; display: none; }
+.results.show { display: block; }
+.results .r { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 10px 14px; cursor: pointer; border-bottom: 1px solid #f2f4f7; }
+.results .r:last-child { border-bottom: 0; }
+.results .r:hover, .results .r.act { background: #fff5f5; }
+.results .r .t { display: block; font-size: 14px; font-weight: 600; color: #101828; }
+.results .r .d { display: block; font-size: 12px; color: #667085; margin-top: 2px; }
+.results .none { padding: 14px; color: #667085; font-size: 13px; }
 </style>
 </head>
 <body>
@@ -211,7 +224,10 @@ html, body { margin: 0; }
 		<div class="sub" id="meta">Loading your details...</div>
 	</div>
 	<div class="actions">
-		<input type="search" class="search" placeholder="Search employees, forms, reports...">
+		<div class="search-wrap">
+			<input type="search" id="q" class="search" placeholder="Search employees, forms, reports..." autocomplete="off">
+			<div id="results" class="results"></div>
+		</div>
 		<a class="home-btn" href="/app">Desk home</a>
 	</div>
 </div>
@@ -384,6 +400,110 @@ document.querySelectorAll(".tabs button").forEach(function (b) {
 	document.querySelector(".home-link").addEventListener("click", function (e) { e.preventDefault(); showHome(); });
 	document.getElementById("frame-back").addEventListener("click", showHome);
 	showHome();
+})();
+</script>
+
+<script>
+(function () {
+	var input = document.getElementById("q");
+	var box = document.getElementById("results");
+	var main = document.querySelector(".main");
+	var frame = document.getElementById("frame");
+	var title = document.getElementById("frame-title");
+	var timer = null, seq = 0, items = [], active = -1;
+
+	function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : t; return d.innerHTML; }
+
+	function openRoute(route, label) {
+		main.classList.add("framed");
+		title.textContent = label || "";
+		frame.src = route;
+		box.classList.remove("show");
+	}
+
+	function openLocal(a) {
+		var grp = a.closest(".group");
+		if (grp) { grp.classList.add("open"); }
+		a.click();
+		box.classList.remove("show");
+	}
+
+	function localMatches(q) {
+		var out = [];
+		document.querySelectorAll(".sub-link").forEach(function (a) {
+			var label = a.getAttribute("data-title") || a.textContent;
+			var grp = a.closest(".group");
+			var gname = grp ? grp.querySelector(".group-head").textContent.replace(/[\u25BE\u25B8]/g, "").trim() : "";
+			if ((label + " " + gname).toLowerCase().indexOf(q) !== -1) {
+				out.push({ kind: "local", el: a, title: label, sub: gname });
+			}
+		});
+		return out;
+	}
+
+	function remoteMatches(q, mySeq) {
+		var url = "/api/method/frappe.utils.global_search.search?text=" + encodeURIComponent(q) + "&limit=10";
+		return fetch(url, { credentials: "same-origin", headers: { Accept: "application/json" } })
+			.then(function (r) { return r.json(); })
+			.then(function (d) {
+				if (mySeq !== seq) { return; }
+				var rows = (d.message || []).map(function (r) {
+					var route = r.route && r.route.indexOf("/app") === 0 ? r.route
+						: "/app/" + (r.doctype || "").toLowerCase().replace(/ /g, "-") + "/" + encodeURIComponent(r.name || "");
+					return { kind: "remote", route: route, title: r.title || r.name, sub: r.doctype || "" };
+				});
+				items = items.concat(rows);
+				render();
+			})
+			.catch(function () {
+				if (mySeq !== seq) { return; }
+				if (!items.length) { box.innerHTML = '<div class="none">Search is not available right now.</div>'; box.classList.add("show"); }
+			});
+	}
+
+	function render() {
+		if (!items.length) {
+			box.innerHTML = '<div class="none">No matches. Try a different word.</div>';
+		} else {
+			box.innerHTML = items.map(function (it, i) {
+				return '<button class="r' + (i === active ? ' act' : '') + '" data-i="' + i + '">' +
+					'<span class="t">' + esc(it.title) + '</span><span class="d">' + esc(it.sub) + '</span></button>';
+			}).join("");
+			box.querySelectorAll(".r").forEach(function (b) {
+				b.addEventListener("mousedown", function (e) { e.preventDefault(); pick(parseInt(b.getAttribute("data-i"), 10)); });
+			});
+		}
+		box.classList.add("show");
+	}
+
+	function pick(i) {
+		var it = items[i];
+		if (!it) { return; }
+		if (it.kind === "local") { openLocal(it.el); } else { openRoute(it.route, it.title); }
+	}
+
+	function run() {
+		var q = input.value.trim();
+		var mySeq = ++seq;
+		if (q.length < 2) { box.classList.remove("show"); items = []; return; }
+		items = localMatches(q);
+		active = -1;
+		render();
+		remoteMatches(q, mySeq);
+	}
+
+	input.addEventListener("input", function () {
+		clearTimeout(timer);
+		timer = setTimeout(run, 180);
+	});
+	input.addEventListener("keydown", function (e) {
+		if (e.key === "ArrowDown") { active = Math.min(active + 1, items.length - 1); render(); e.preventDefault(); }
+		else if (e.key === "ArrowUp") { active = Math.max(active - 1, 0); render(); e.preventDefault(); }
+		else if (e.key === "Enter") { pick(active >= 0 ? active : 0); e.preventDefault(); }
+		else if (e.key === "Escape") { box.classList.remove("show"); input.blur(); }
+	});
+	input.addEventListener("focus", function () { if (items.length) { box.classList.add("show"); } });
+	input.addEventListener("blur", function () { setTimeout(function () { box.classList.remove("show"); }, 150); });
 })();
 </script>
 </body>

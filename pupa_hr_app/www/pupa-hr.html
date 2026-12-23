@@ -35,6 +35,32 @@
 
 	.card.blue { border-top: 4px solid #1d4ed8; }
 	.card.green { border-top: 4px solid #15803d; }
+
+/* App layout: sidebar navigation like the HR App */
+.layout { display: flex; min-height: 100vh; }
+.side { width: 240px; flex: 0 0 240px; background: #fff; border-right: 1px solid #eceef2; padding: 22px 14px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 22px; }
+.brand b { font-size: 16px; color: #101828; }
+.brand small { display: block; color: #667085; font-size: 12px; }
+.side-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: #98a2b3; padding: 14px 10px 6px; text-transform: uppercase; }
+.side .tabs { display: flex; flex-direction: column; gap: 2px; background: none; padding: 0; margin: 0; }
+.side .tabs button { display: block; width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px; border: 0; background: transparent; color: #475467; font-size: 14px; font-weight: 500; cursor: pointer; box-shadow: none; }
+.side .tabs button:hover { background: #f6f7f9; color: #101828; }
+.side .tabs button.on { background: linear-gradient(90deg,#fee2e2,#fff5f5); color: #dc2626; font-weight: 600; box-shadow: inset 3px 0 0 #dc2626; }
+.side-link { display: block; padding: 10px 12px; border-radius: 10px; color: #475467; font-size: 14px; font-weight: 500; text-decoration: none; }
+.side-link:hover { background: #f6f7f9; color: #101828; }
+.main { flex: 1; min-width: 0; padding: 28px 36px; }
+.hdr { margin-bottom: 22px; }
+.hdr .date { font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #667085; text-transform: uppercase; }
+.hdr h1 { font-size: 38px; margin: 8px 0 6px; letter-spacing: -0.02em; color: #101828; }
+.hdr .sub { color: #667085; font-size: 15px; }
+@media (max-width: 800px) {
+	.layout { flex-direction: column; }
+	.side { width: 100%; flex: none; height: auto; position: static; }
+	.side .tabs { flex-direction: row; overflow-x: auto; }
+	.side .tabs button { width: auto; white-space: nowrap; }
+	.main { padding: 20px 16px; }
+}
 </style>
 </head>
 <body>
@@ -47,8 +73,10 @@
 	</div>
 	<a class="home" href="/app">Desk home</a>
 </header>
-<div class="wrap">
-	<h1>Pupa HR</h1>
+<div class="layout">
+<aside class="side">
+	<div class="brand"><div class="logo">pupa</div><div><b>Pupa HR</b><small>HR App</small></div></div>
+	<div class="side-label">Workspace</div>
 	<div class="tabs">
 		<button class="on" data-pane="hr">HR</button>
 		<button  data-pane="pay">Payroll</button>
@@ -57,6 +85,16 @@
 		<button  data-pane="ho">HO PMS</button>
 		<button  data-pane="sales">Sales PMS</button>
 	</div>
+	<div class="side-label">Shortcuts</div>
+	<a class="side-link" href="/app">Desk home</a>
+</aside>
+<main class="main">
+	<div class="hdr">
+		<div class="date" id="today"></div>
+		<h1 id="greet">Hello.</h1>
+		<div class="sub" id="meta">Loading your details...</div>
+	</div>
+
 	<div id="hr" class="pane on"><div class="grid">
 		<a class="card primary" href="/app/employee-checkin"><div class="t">Employee check-in</div><div class="d">Selfie and location check-ins</div></a>
 		<a class="card primary" href="/app/leave-application?leave_type=Comp%20Off"><div class="t">Comp Off</div><div class="d">Compensatory leave requests</div></a>
@@ -110,7 +148,9 @@
 		<a class="card blue" href="/app/inshop-traffic-light"><div class="t">Inshop</div><div class="d">Inshop sheet</div></a>
 		<a class="card blue" href="/app/gallery-traffic-light"><div class="t">Gallery</div><div class="d">Gallery sheet</div></a>
 	</div></div>
+</main>
 </div>
+
 <script>
 document.querySelectorAll(".tabs button").forEach(function (b) {
 	b.onclick = function () {
@@ -164,6 +204,23 @@ document.querySelectorAll(".tabs button").forEach(function (b) {
 		if (e.key === "Escape") { hide(); }
 	});
 	document.addEventListener("click", function (e) { if (!e.target.closest(".search")) { hide(); } });
+})();
+</script>
+<script>
+(function () {
+	document.getElementById("today").textContent =
+		new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+	fetch("/api/method/pupa_hr_app.home.header", { credentials: "same-origin", headers: { Accept: "application/json" } })
+		.then(function (r) { return r.json(); })
+		.then(function (res) {
+			var m = res.message || {};
+			document.getElementById("greet").textContent = "Hello " + (m.name || "there").split(" ")[0] + ".";
+			var parts = [];
+			if (m.branch) { parts.push(m.branch); }
+			if (m.start && m.end) { parts.push(m.start + " to " + m.end); }
+			document.getElementById("meta").textContent = parts.join(" \u00b7 ") || "No branch or shift assigned yet";
+		})
+		.catch(function () { document.getElementById("meta").textContent = "Could not load your details"; });
 })();
 </script>
 </body>

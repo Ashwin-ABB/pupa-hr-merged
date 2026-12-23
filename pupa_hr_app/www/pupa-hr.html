@@ -86,6 +86,24 @@
 .frame-back:hover { background: #f6f7f9; }
 #frame-title { font-size: 15px; font-weight: 600; color: #101828; }
 #frame { flex: 1; width: 100%; border: 1px solid #eceef2; border-radius: 16px; background: #fff; }
+
+/* Layout fills the window; no empty strip on the right */
+html, body { margin: 0; }
+.layout { width: 100%; max-width: none; }
+.main { max-width: none; width: auto; min-width: 0; }
+/* Cards are now in the sidebar; the main area shows only the greeting or a form */
+.pane { display: none !important; }
+/* Collapsible groups */
+.group-head { display: flex; justify-content: space-between; align-items: center; width: 100%; border: 0; background: transparent; padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; color: #475467; cursor: pointer; text-align: left; }
+.group-head:hover { background: #f6f7f9; color: #101828; }
+.group .caret { font-size: 11px; color: #98a2b3; transition: transform 150ms ease; }
+.group.open > .group-head .caret { transform: rotate(180deg); }
+.group .sublist { display: none; flex-direction: column; gap: 2px; padding: 4px 0 8px 14px; }
+.group.open > .sublist { display: flex; }
+.home-link { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; color: #475467; cursor: pointer; margin-bottom: 8px; }
+.home-link:hover { background: #f6f7f9; color: #101828; }
+.home-link.on { background: linear-gradient(90deg, #fee2e2, #fff5f5); color: #dc2626; box-shadow: inset 3px 0 0 #dc2626; }
+.frame-wrap { width: 100%; }
 </style>
 </head>
 <body>
@@ -93,25 +111,83 @@
 <aside class="side">
 	<div class="brand"><div class="logo">pupa</div><div><b>Pupa HR</b><small>HR App</small></div></div>
 	<div class="side-label">Workspace</div>
-	<div class="tabs">
-		<div class="group open" id="grp-hr">
-			<button class="on" data-pane="hr"><span>HR</span><span class="caret">&#9662;</span></button>
+	<button class="home-link on">My Workspace</button>
+		<div class="group">
+			<button class="group-head">HR<span class="caret">&#9662;</span></button>
 			<div class="sublist">
-			<a class="sub-link" href="#" data-src="/app/employee-checkin" data-title="Employee check-in">Employee check-in</a>
-			<a class="sub-link" href="#" data-src="/app/leave-application?leave_type=Comp%20Off" data-title="Comp Off">Comp Off</a>
-			<a class="sub-link" href="#" data-src="/app/attendance-request?reason=On%20Duty" data-title="On Duty">On Duty</a>
-			<a class="sub-link" href="#" data-src="/app/holiday-list" data-title="Holiday List">Holiday List</a>
-			<a class="sub-link" href="#" data-src="/app/expense-claim" data-title="Expense Claim">Expense Claim</a>
-			<a class="sub-link" href="#" data-src="/app/policy" data-title="Policy">Policy</a>
-			<a class="sub-link" href="#" data-src="/app/query-report/Policy Acknowledgement Status" data-title="Policy Status">Policy Status</a>
+				<a class="sub-link" href="#" data-src="/app/employee-checkin" data-title="Employee check-in">Employee check-in</a>
+				<a class="sub-link" href="#" data-src="/app/leave-application?leave_type=Comp%20Off" data-title="Comp Off">Comp Off</a>
+				<a class="sub-link" href="#" data-src="/app/attendance-request?reason=On%20Duty" data-title="On Duty">On Duty</a>
+				<a class="sub-link" href="#" data-src="/app/holiday-list" data-title="Holiday List">Holiday List</a>
+				<a class="sub-link" href="#" data-src="/app/expense-claim" data-title="Expense Claim">Expense Claim</a>
+				<a class="sub-link" href="#" data-src="/app/policy" data-title="Policy">Policy</a>
+				<a class="sub-link" href="#" data-src="/app/query-report/Policy%20Acknowledgement%20Status" data-title="Policy Status">Policy Status</a>
 			</div>
 		</div>
-		<button  data-pane="pay">Payroll</button>
-		<button  data-pane="hire">Hire</button>
-		<button data-pane="svc">Service Request</button>
-		<button  data-pane="ho">HO PMS</button>
-		<button  data-pane="sales">Sales PMS</button>
-	</div>
+		<div class="group">
+			<button class="group-head">Payroll<span class="caret">&#9662;</span></button>
+			<div class="sublist">
+				<a class="sub-link" href="#" data-src="/app/payroll-entry" data-title="Payroll Entry">Payroll Entry</a>
+				<a class="sub-link" href="#" data-src="/app/salary-slip" data-title="Salary Slip">Salary Slip</a>
+				<a class="sub-link" href="#" data-src="/app/salary-structure-assignment" data-title="Salary Structure Assignment">Salary Structure Assignment</a>
+				<a class="sub-link" href="#" data-src="/app/additional-salary" data-title="Additional Salary">Additional Salary</a>
+				<a class="sub-link" href="#" data-src="/app/salary-withholding" data-title="Salary Withholding">Salary Withholding</a>
+				<a class="sub-link" href="#" data-src="/app/attendance" data-title="Attendance">Attendance</a>
+				<a class="sub-link" href="#" data-src="/app/query-report/Salary%20Register" data-title="Salary Register">Salary Register</a>
+				<a class="sub-link" href="#" data-src="/app/query-report/Employee%20CTC%20Break-up" data-title="Employee CTC Break-up">Employee CTC Break-up</a>
+			</div>
+		</div>
+		<div class="group">
+			<button class="group-head">Hire<span class="caret">&#9662;</span></button>
+			<div class="sublist">
+				<a class="sub-link" href="#" data-src="/app/job-opening" data-title="Job Opening">Job Opening</a>
+				<a class="sub-link" href="#" data-src="/app/job-applicant" data-title="Job Applicant">Job Applicant</a>
+				<a class="sub-link" href="#" data-src="/app/interview" data-title="Interview">Interview</a>
+				<a class="sub-link" href="#" data-src="/app/job-offer" data-title="Job Offer">Job Offer</a>
+				<a class="sub-link" href="#" data-src="/app/appointment-letter" data-title="Appointment Letter">Appointment Letter</a>
+			</div>
+		</div>
+		<div class="group">
+			<button class="group-head">Service Request<span class="caret">&#9662;</span></button>
+			<div class="sublist">
+				<a class="sub-link" href="#" data-src="/app/uniform-and-identity-card-request" data-title="Uniform and Identity Card Request">Uniform and Identity Card Request</a>
+				<a class="sub-link" href="#" data-src="/app/manpower-referral-incentive-details" data-title="Manpower Referral Incentive Details">Manpower Referral Incentive Details</a>
+				<a class="sub-link" href="#" data-src="/app/it-or-internal-service-request" data-title="IT Or Internal Service Request">IT Or Internal Service Request</a>
+				<a class="sub-link" href="#" data-src="/app/customer-service-request-form" data-title="Customer Service Request Form">Customer Service Request Form</a>
+			</div>
+		</div>
+		<div class="group">
+			<button class="group-head">HO PMS<span class="caret">&#9662;</span></button>
+			<div class="sublist">
+				<a class="sub-link" href="#" data-src="/ho-pms" data-title="HO Dashboard">HO Dashboard</a>
+				<a class="sub-link" href="#" data-src="/app/query-report/HO%20Traffic%20Light" data-title="HO Traffic Light">HO Traffic Light</a>
+				<a class="sub-link" href="#" data-src="/app/query-report/Team%20Rating" data-title="Team Rating">Team Rating</a>
+				<a class="sub-link" href="#" data-src="/app/monthly-kpi-entry" data-title="Monthly KPI Entry">Monthly KPI Entry</a>
+				<a class="sub-link" href="#" data-src="/app/ho-pts-entry" data-title="HO PTS Entry">HO PTS Entry</a>
+				<a class="sub-link" href="#" data-src="/app/internal-feedback" data-title="Internal Feedback">Internal Feedback</a>
+				<a class="sub-link" href="#" data-src="/app/manager-rating-employee" data-title="Manager Rating Employee">Manager Rating Employee</a>
+				<a class="sub-link" href="#" data-src="/app/employee-rating-manager" data-title="Employee Rating Manager">Employee Rating Manager</a>
+				<a class="sub-link" href="#" data-src="/app/makkal-kural-details" data-title="MAKKAL KURAL Details">MAKKAL KURAL Details</a>
+				<a class="sub-link" href="#" data-src="/app/employee-rating-360-degree" data-title="Employee Rating 360 Degree">Employee Rating 360 Degree</a>
+				<a class="sub-link" href="#" data-src="/app/ware-house-rating" data-title="Ware House Rating">Ware House Rating</a>
+				<a class="sub-link" href="#" data-src="/app/kpi-master" data-title="KPI Master">KPI Master</a>
+				<a class="sub-link" href="#" data-src="/app/ho-pts-master" data-title="HO PTS Master">HO PTS Master</a>
+				<a class="sub-link" href="#" data-src="/app/rating-score-master" data-title="Rating Score Master">Rating Score Master</a>
+			</div>
+		</div>
+		<div class="group">
+			<button class="group-head">Sales PMS<span class="caret">&#9662;</span></button>
+			<div class="sublist">
+				<a class="sub-link" href="#" data-src="/sales-pms" data-title="Sales Dashboard">Sales Dashboard</a>
+				<a class="sub-link" href="#" data-src="/app/query-report/Sales%20Traffic%20Light%20Report" data-title="Sales Traffic Light Report">Sales Traffic Light Report</a>
+				<a class="sub-link" href="#" data-src="/app/bde-traffic-light" data-title="BDE Traffic Light">BDE Traffic Light</a>
+				<a class="sub-link" href="#" data-src="/app/asm-traffic-light" data-title="ASM Traffic Light">ASM Traffic Light</a>
+				<a class="sub-link" href="#" data-src="/app/home-care-traffic-light" data-title="Home Care Traffic Light">Home Care Traffic Light</a>
+				<a class="sub-link" href="#" data-src="/app/inshop-traffic-light" data-title="Inshop Traffic Light">Inshop Traffic Light</a>
+				<a class="sub-link" href="#" data-src="/app/gallery-traffic-light" data-title="Gallery Traffic Light">Gallery Traffic Light</a>
+				<a class="sub-link" href="#" data-src="/app/traffic-light-rules" data-title="Traffic Light Rules">Traffic Light Rules</a>
+			</div>
+		</div>
 	<div class="side-label">Shortcuts</div>
 	<a class="side-link" href="/app">Desk home</a>
 </aside>
@@ -268,34 +344,34 @@ document.querySelectorAll(".tabs button").forEach(function (b) {
 	var main = document.querySelector(".main");
 	var frame = document.getElementById("frame");
 	var title = document.getElementById("frame-title");
-	var grp = document.getElementById("grp-hr");
-	function showPanes() {
+	function clearOn() {
+		document.querySelectorAll(".sub-link, .home-link").forEach(function (a) { a.classList.remove("on"); });
+	}
+	function showHome() {
 		main.classList.remove("framed");
 		frame.src = "about:blank";
-		document.querySelectorAll(".sub-link").forEach(function (a) { a.classList.remove("on"); });
+		clearOn();
+		document.querySelector(".home-link").classList.add("on");
 	}
-	function openForm(src, label) {
+	function openForm(src, label, el) {
 		main.classList.add("framed");
 		title.textContent = label;
 		frame.src = src;
-		document.querySelectorAll(".sub-link").forEach(function (a) {
-			a.classList.toggle("on", a.getAttribute("data-src") === src);
-		});
+		clearOn();
+		el.classList.add("on");
 	}
+	document.querySelectorAll(".group-head").forEach(function (b) {
+		b.addEventListener("click", function () { b.parentElement.classList.toggle("open"); });
+	});
 	document.querySelectorAll(".sub-link").forEach(function (a) {
 		a.addEventListener("click", function (e) {
 			e.preventDefault();
-			openForm(a.getAttribute("data-src"), a.getAttribute("data-title"));
+			openForm(a.getAttribute("data-src"), a.getAttribute("data-title"), a);
 		});
 	});
-	document.getElementById("frame-back").addEventListener("click", showPanes);
-	document.querySelectorAll(".tabs button[data-pane]").forEach(function (b) {
-		b.addEventListener("click", function () {
-			showPanes();
-			if (b.getAttribute("data-pane") === "hr") { grp.classList.toggle("open", true); }
-		});
-	});
-	grp.querySelector(".group > button").addEventListener("dblclick", function () {});
+	document.querySelector(".home-link").addEventListener("click", function (e) { e.preventDefault(); showHome(); });
+	document.getElementById("frame-back").addEventListener("click", showHome);
+	showHome();
 })();
 </script>
 </body>

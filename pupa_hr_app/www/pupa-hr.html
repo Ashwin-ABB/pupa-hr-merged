@@ -131,6 +131,10 @@ html, body { margin: 0; }
 .results .r .t { display: block; font-size: 14px; font-weight: 600; color: #101828; }
 .results .r .d { display: block; font-size: 12px; color: #667085; margin-top: 2px; }
 .results .none { padding: 14px; color: #667085; font-size: 13px; }
+
+/* Form panel: give the frame a real height so the form shows */
+.main.framed .frame-wrap { display: flex !important; flex-direction: column; height: calc(100vh - 150px) !important; min-height: 560px; }
+.main.framed #frame { display: block !important; flex: 1 1 auto; height: 100% !important; min-height: 520px; width: 100% !important; }
 </style>
 </head>
 <body>

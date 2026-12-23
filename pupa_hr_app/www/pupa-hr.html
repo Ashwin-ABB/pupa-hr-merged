@@ -104,6 +104,20 @@ html, body { margin: 0; }
 .home-link:hover { background: #f6f7f9; color: #101828; }
 .home-link.on { background: linear-gradient(90deg, #fee2e2, #fff5f5); color: #dc2626; box-shadow: inset 3px 0 0 #dc2626; }
 .frame-wrap { width: 100%; }
+
+/* Top row: greeting on the left, search and Desk home beside it. No space above. */
+.main { padding-top: 0 !important; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 0 0 28px; padding: 22px 0 18px; border-bottom: 1px solid #eceef2; }
+.topbar .greet { min-width: 0; }
+.topbar .date { font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #667085; text-transform: uppercase; }
+.topbar h1 { font-size: 34px; margin: 6px 0 4px; letter-spacing: -0.02em; color: #101828; }
+.topbar .sub { color: #667085; font-size: 14px; }
+.topbar .actions { display: flex; align-items: center; gap: 12px; flex: 0 1 560px; }
+.topbar .search { flex: 1; min-width: 0; height: 42px; padding: 0 16px; border: 1px solid #d0d5dd; border-radius: 12px; background: #fff; font-size: 14px; outline: none; }
+.topbar .search:focus { border-color: #dc2626; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12); }
+.topbar .home-btn { flex: 0 0 auto; height: 42px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 12px; background: #dc2626; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08); }
+.topbar .home-btn:hover { background: #b91c1c; }
+@media (max-width: 800px) { .topbar { flex-direction: column; align-items: stretch; } .topbar .actions { flex: none; } }
 </style>
 </head>
 <body>
@@ -190,18 +204,18 @@ html, body { margin: 0; }
 		</div>
 </aside>
 <main class="main">
-	<header>
-	
-	<div class="search">
-		<input id="q" type="search" placeholder="Search employees, forms, reports..." autocomplete="off">
-		<div id="results" class="results"></div>
-	</div>
-	<a class="home" href="/app">Desk home</a>
-</header>
-	<div class="hdr">
+<div class="topbar">
+	<div class="greet">
 		<div class="date" id="today"></div>
 		<h1 id="greet">Hello.</h1>
 		<div class="sub" id="meta">Loading your details...</div>
+	</div>
+	<div class="actions">
+		<input type="search" class="search" placeholder="Search employees, forms, reports...">
+		<a class="home-btn" href="/app">Desk home</a>
+	</div>
+</div>
+
 	</div>
 
 	<div id="frame-wrap" class="frame-wrap">

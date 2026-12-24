@@ -47,3 +47,13 @@
 		visibility: hidden !important;
 	}
 }
+
+/* Mobile: force the Desk sidebar wrapper off the page, overriding any later rule */
+@media (max-width: 768px) {
+	html body .layout-side-section,
+	html body .body-sidebar-container,
+	html body .body-sidebar,
+	html body .body-sidebar-placeholder {
+		display: none !important;
+	}
+}

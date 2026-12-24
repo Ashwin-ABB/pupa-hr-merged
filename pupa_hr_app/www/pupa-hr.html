@@ -403,7 +403,7 @@ document.querySelectorAll(".tabs button").forEach(function (b) {
 	document.querySelectorAll(".sub-link").forEach(function (a) {
 		a.addEventListener("click", function (e) {
 			e.preventDefault();
-			window.open(a.getAttribute("data-src"), "_blank"); clearOn(); a.classList.add("on");
+			openForm(a.getAttribute("data-src"), a.getAttribute("data-title"), a);
 		});
 	});
 	document.querySelector(".home-link").addEventListener("click", function (e) { e.preventDefault(); showHome(); });

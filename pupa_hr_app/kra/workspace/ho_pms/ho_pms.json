@@ -1,0 +1,199 @@
+{
+ "doctype": "Workspace",
+ "name": "HO PMS",
+ "label": "HO PMS",
+ "title": "HO PMS",
+ "module": "KRA",
+ "public": 1,
+ "is_hidden": 0,
+ "icon": "users",
+ "content": "[{\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Dashboard</span>\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"HO Dashboard\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"HO Traffic Light\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Team Rating\", \"col\": 4}}, {\"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Entry</span>\", \"col\": 12}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Monthly KPI Entry\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"HO PTS Entry\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Internal Feedback\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Manager Rating Employee\", \"col\": 4}}, {\"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Rating Manager\", \"col\": 4}}]",
+ "shortcuts": [
+  {
+   "label": "HO Dashboard",
+   "type": "URL",
+   "url": "/ho-pms"
+  },
+  {
+   "label": "HO Traffic Light",
+   "type": "Report",
+   "link_to": "HO Traffic Light",
+   "report_ref_doctype": "Employee"
+  },
+  {
+   "label": "Team Rating",
+   "type": "Report",
+   "link_to": "Team Rating",
+   "report_ref_doctype": "Employee"
+  },
+  {
+   "label": "Monthly KPI Entry",
+   "type": "DocType",
+   "link_to": "Monthly KPI Entry"
+  },
+  {
+   "label": "HO PTS Entry",
+   "type": "DocType",
+   "link_to": "HO PTS Entry"
+  },
+  {
+   "label": "Internal Feedback",
+   "type": "DocType",
+   "link_to": "Internal Feedback"
+  },
+  {
+   "label": "Manager Rating Employee",
+   "type": "DocType",
+   "link_to": "Manager Rating Employee"
+  },
+  {
+   "label": "Employee Rating Manager",
+   "type": "DocType",
+   "link_to": "Employee Rating Manager"
+  }
+ ],
+ "links": [
+  {
+   "label": "Entry",
+   "type": "Card Break",
+   "hidden": 0,
+   "link_count": 5,
+   "onboard": 0
+  },
+  {
+   "label": "Monthly KPI Entry",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Monthly KPI Entry",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "HO PTS Entry",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "HO PTS Entry",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Internal Feedback",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Internal Feedback",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Manager Rating Employee",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Manager Rating Employee",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Employee Rating Manager",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Employee Rating Manager",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Master",
+   "type": "Card Break",
+   "hidden": 0,
+   "link_count": 2,
+   "onboard": 0
+  },
+  {
+   "label": "KPI Master",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "KPI Master",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "HO PTS Master",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "HO PTS Master",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Configuration",
+   "type": "Card Break",
+   "hidden": 0,
+   "link_count": 3,
+   "onboard": 0
+  },
+  {
+   "label": "Rating Score Master",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Rating Score Master",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Internal Feedback Settings",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "Internal Feedback Settings",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "HO Traffic Light Settings",
+   "type": "Link",
+   "link_type": "DocType",
+   "link_to": "HO Traffic Light Settings",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 0
+  },
+  {
+   "label": "Reports",
+   "type": "Card Break",
+   "hidden": 0,
+   "link_count": 2,
+   "onboard": 0
+  },
+  {
+   "label": "HO Traffic Light",
+   "type": "Link",
+   "link_type": "Report",
+   "link_to": "HO Traffic Light",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 1
+  },
+  {
+   "label": "Team Rating",
+   "type": "Link",
+   "link_type": "Report",
+   "link_to": "Team Rating",
+   "hidden": 0,
+   "onboard": 0,
+   "is_query_report": 1
+  }
+ ],
+ "roles": [],
+ "charts": [],
+ "number_cards": [],
+ "docstatus": 0,
+ "owner": "Administrator",
+ "modified_by": "Administrator"
+}

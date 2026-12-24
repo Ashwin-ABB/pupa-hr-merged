@@ -21,3 +21,11 @@
 		padding: 10px 0 !important;
 	}
 }
+
+/* Mobile: hide the Desk sidebar drawer on every page, so it can't get stuck open */
+@media (max-width: 768px) {
+	.body-sidebar-container,
+	.body-sidebar-container.expanded {
+		display: none !important;
+	}
+}

@@ -29,3 +29,21 @@
 		display: none !important;
 	}
 }
+
+/* Mobile: hide every Desk sidebar wrapper, so no drawer can cover the page */
+@media (max-width: 768px) {
+	.body-sidebar-container,
+	.body-sidebar,
+	.body-sidebar-placeholder,
+	.layout-side-section,
+	.sidebar-container,
+	.sidebar-overlay,
+	.sidebar-backdrop,
+	.body-sidebar-container.expanded .body-sidebar {
+		display: none !important;
+		width: 0 !important;
+		left: -9999px !important;
+		pointer-events: none !important;
+		visibility: hidden !important;
+	}
+}

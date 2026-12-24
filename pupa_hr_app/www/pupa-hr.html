@@ -135,6 +135,11 @@ html, body { margin: 0; }
 /* Form panel: give the frame a real height so the form shows */
 .main.framed .frame-wrap { display: flex !important; flex-direction: column; height: calc(100vh - 150px) !important; min-height: 560px; }
 .main.framed #frame { display: block !important; flex: 1 1 auto; height: 100% !important; min-height: 520px; width: 100% !important; }
+
+/* Form panel: the page body carries the state, so the panel always shows when a form is open */
+body.framed #frame-wrap { display: flex !important; flex-direction: column; height: calc(100vh - 150px); min-height: 560px; width: 100%; }
+body.framed #frame { display: block !important; flex: 1 1 auto; width: 100% !important; height: 100% !important; min-height: 520px; }
+body.framed .pane, body.framed .greet { display: none !important; }
 </style>
 </head>
 <body>
@@ -380,13 +385,13 @@ document.querySelectorAll(".tabs button").forEach(function (b) {
 		document.querySelectorAll(".sub-link, .home-link").forEach(function (a) { a.classList.remove("on"); });
 	}
 	function showHome() {
-		main.classList.remove("framed");
+		main.classList.remove("framed"); document.body.classList.remove("framed");
 		frame.src = "about:blank";
 		clearOn();
 		document.querySelector(".home-link").classList.add("on");
 	}
 	function openForm(src, label, el) {
-		main.classList.add("framed");
+		main.classList.add("framed"); document.body.classList.add("framed");
 		title.textContent = label;
 		frame.src = src;
 		clearOn();
@@ -419,7 +424,7 @@ document.querySelectorAll(".tabs button").forEach(function (b) {
 	function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : t; return d.innerHTML; }
 
 	function openRoute(route, label) {
-		main.classList.add("framed");
+		main.classList.add("framed"); document.body.classList.add("framed");
 		title.textContent = label || "";
 		frame.src = route;
 		box.classList.remove("show");

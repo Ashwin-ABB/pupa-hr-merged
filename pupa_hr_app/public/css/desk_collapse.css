@@ -1,0 +1,23 @@
+/* Desk sidebar: icons only on desktop, for every doctype page. Mobile drawer is unchanged. */
+@media (min-width: 769px) {
+	.body-sidebar-container .body-sidebar {
+		width: 64px !important;
+		min-width: 64px !important;
+		overflow: hidden;
+	}
+	.body-sidebar-container .sidebar-item-label,
+	.body-sidebar-container .sidebar-group-title,
+	.body-sidebar-container .sidebar-header-text,
+	.body-sidebar-container .sidebar-header .sidebar-title,
+	.body-sidebar-container .standard-sidebar-item .item-anchor span:not(.sidebar-item-icon),
+	.body-sidebar-container .sidebar-items .item-anchor span:not(.sidebar-item-icon) {
+		display: none !important;
+	}
+	.body-sidebar-container .sidebar-item-icon {
+		margin: 0 auto;
+	}
+	.body-sidebar-container .item-anchor {
+		justify-content: center;
+		padding: 10px 0 !important;
+	}
+}

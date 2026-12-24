@@ -4,7 +4,7 @@ app_publisher = "Pupa"
 app_description = "HR, Payroll, Hire, HO PMS, Sales PMS and face check-in in one Pupa HR app"
 app_email = "admin@example.com"
 app_license = "mit"
-app_include_css = ["/assets/pupa_hr_app/css/pupa_theme.css"]
+app_include_css = ["/assets/pupa_hr_app/css/pupa_theme.css", "/assets/pupa_hr_app/css/desk_collapse.css"]
 app_include_js = ["/assets/pupa_hr_app/js/pupa_theme.js"]
 required_apps = ["frappe", "hrms"]
 

@@ -195,7 +195,7 @@ h1 { font-size:34px; letter-spacing:-.02em; margin:8px 0 6px; font-weight:700; }
 	function closeSheet() { document.body.classList.remove('sheet-open'); }
 
 	function nav(active) {
-		var h = '<button class="nav-btn' + (active === 'home' ? ' on' : '') + '" data-id="home"><span class="sq">&#8962;</span>My Workspace</button>';
+		var h = '<button class="nav-btn' + (active === 'home' ? ' on' : '') + '" data-id="home"><span class="sq">&#8962;</span>My Workspace</button>' + '<button class="nav-btn" data-href="/colleagues"><span class="sq">C</span>Colleagues</button>';
 		SECTIONS.forEach(function (s) {
 			h += '<button class="nav-btn' + (active === s.id ? ' on' : '') + '" data-id="' + s.id + '"><span class="sq">' + esc(s.ico) + '</span>' + esc(s.name) + '</button>';
 		});
@@ -210,7 +210,7 @@ h1 { font-size:34px; letter-spacing:-.02em; margin:8px 0 6px; font-weight:700; }
 		$('view').innerHTML =
 			'<div class="hdr"><div class="kicker">' + esc(d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) + '</div>' +
 			'<h1>My Workspace</h1><p class="sub">Your everyday HR actions</p></div>' +
-			'<div class="quick"><a class="btn-outline" href="/app/holiday-list">Holiday list</a><a class="btn-primary" href="/app/employee-checkin">Check in</a></div>' +
+			'<div class="quick"><a class="btn-outline" href="/app/holiday-list">Holiday list</a><a class="btn-primary" href="/app/employee-checkin">Check in</a><a class="btn-outline" href="/colleagues">Colleagues</a></div>' +
 			'<p class="sub">Choose a section on the left to see its forms and reports.</p>';
 	}
 

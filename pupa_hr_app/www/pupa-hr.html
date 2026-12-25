@@ -211,9 +211,9 @@ h1 { font-size:34px; letter-spacing:-.02em; margin:8px 0 6px; font-weight:700; }
 	function closeSheet() { document.body.classList.remove('sheet-open'); }
 
 	function nav(active) {
-		var h = '<button class="nav-btn' + (active === 'home' ? ' on' : '') + '" data-id="home"><span class="sq">&#8962;</span>My Workspace</button>';
+		var h = '<button class="nav-btn' + (active === 'home' ? ' on' : '') + '" data-id="home"><span class="sq"><img src="/assets/pupa_hr_app/images/icons/my-workspace.png" alt=""></span>My Workspace</button>';
 		SECTIONS.forEach(function (s) {
-			h += '<button class="nav-btn' + (active === s.id ? ' on' : '') + '" data-id="' + s.id + '"><span class="sq">' + esc(s.ico) + '</span>' + esc(s.name) + '</button>';
+			h += '<button class="nav-btn' + (active === s.id ? ' on' : '') + '" data-id="' + s.id + '"><span class="sq"><img src="/assets/pupa_hr_app/images/icons/' + {hr:'hr',payroll:'payroll',hire:'hire',service:'service-request',ho:'ho-pms',sales:'sales-pms'}[s.id] + '.png" alt=""></span>' + esc(s.name) + '</button>';
 		});
 		$('nav').innerHTML = h;
 		$('nav').querySelectorAll('.nav-btn').forEach(function (b) {

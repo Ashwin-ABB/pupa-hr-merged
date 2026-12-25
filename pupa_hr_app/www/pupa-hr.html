@@ -86,6 +86,18 @@ h1 { font-size:34px; letter-spacing:-.02em; margin:8px 0 6px; font-weight:700; }
 	.m-bottom .on { color:var(--red); }
 	.m-bottom .ico { font-size:18px; line-height:1; }
 }
+
+/* My Workspace tiles */
+.stats { display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; margin-top:22px; max-width:760px; }
+@media (min-width: 900px) { .stats { grid-template-columns:repeat(4, 1fr); max-width:none; } }
+.stat { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; min-height:118px; display:flex; flex-direction:column; justify-content:space-between; }
+.stat .sl { font-size:13px; font-weight:600; color:var(--muted); }
+.stat .sv { font-size:28px; font-weight:700; letter-spacing:-.01em; margin:6px 0 2px; color:var(--ink); }
+.stat .sn { font-size:12px; color:var(--muted); }
+.stat.red { background:#FEF3F2; border-color:#FECDCA; }
+.stat.red .sl, .stat.red .sv { color:#B42318; }
+.stat.green { background:#ECFDF3; border-color:#ABEFC6; }
+.stat.green .sl, .stat.green .sv { color:#067647; }
 </style>
 </head>
 <body>
@@ -211,7 +223,7 @@ h1 { font-size:34px; letter-spacing:-.02em; margin:8px 0 6px; font-weight:700; }
 			'<div class="hdr"><div class="kicker">' + esc(d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) + '</div>' +
 			'<h1>My Workspace</h1><p class="sub">Your everyday HR actions</p></div>' +
 			'<div class="quick"><a class="btn-outline" href="/app/holiday-list">Holiday list</a><a class="btn-primary" href="/app/employee-checkin">Check in</a><a class="btn-outline" href="/colleagues">Colleagues</a></div>' +
-			'<p class="sub">Choose a section on the left to see its forms and reports.</p>';
+			'<div class="stats" id="stats"></div>' + '<p class="sub">Choose a section on the left to see its forms and reports.</p>';
 	}
 
 	function sectionView(s) {
@@ -350,7 +362,30 @@ h1 { font-size:34px; letter-spacing:-.02em; margin:8px 0 6px; font-weight:700; }
 		.catch(function () { $('meta').textContent = 'Could not load your details'; });
 
 	placeSearch();
-	render(location.hash.slice(1) || 'home');
+	
+	function statTile(label, value, note, tone) {
+		return '<div class="stat ' + (tone || '') + '"><div class="sl">' + label + '</div><div class="sv">' + value + '</div><div class="sn">' + note + '</div></div>';
+	}
+	function loadStats() {
+		var el = document.getElementById('stats');
+		if (!el || el.getAttribute('data-loaded')) { return; }
+		el.setAttribute('data-loaded', '1');
+		fetch('/api/method/pupa_hr_app.home.stats', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+			.then(function (r) { return r.json(); })
+			.then(function (res) {
+				var m = res.message || {};
+				var dash = function (v) { return (v === null || v === undefined) ? '\u2014' : esc(v); };
+				var leave = (m.leave_balance === null || m.leave_balance === undefined) ? '\u2014' : esc(m.leave_balance) + ' days';
+				el.innerHTML =
+					statTile('Days present', dash(m.days_present), 'This month', '') +
+					statTile('Pending requests', dash(m.pending), 'Awaiting approval', 'red') +
+					statTile('Avg. workday', dash(m.avg_workday), 'This month', '') +
+					statTile('Leave balance', leave, 'Available now', 'green');
+			})
+			.catch(function () { el.innerHTML = ''; });
+	}
+	setInterval(loadStats, 400);
+render(location.hash.slice(1) || 'home');
 })();
 </script>
 </body>

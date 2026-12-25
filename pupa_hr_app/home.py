@@ -1,5 +1,5 @@
 import frappe
-from frappe.utils import nowdate
+from frappe.utils import add_days, flt, getdate, nowdate
 
 
 def _clock(td):
@@ -36,3 +36,64 @@ def header():
 		if row:
 			start, end = _clock(row[0].start_time), _clock(row[0].end_time)
 	return {"name": name, "branch": branch, "start": start, "end": end}
+
+
+def _safe(fn):
+	try:
+		return fn()
+	except Exception:
+		frappe.log_error(title="Pupa HR stats")
+		return None
+
+
+@frappe.whitelist()
+def stats():
+	"""Four tiles for My Workspace, for the logged-in employee. Read-only."""
+	emp = frappe.db.get_value("Employee", {"user_id": frappe.session.user}, "name")
+	if not emp:
+		return {"days_present": None, "pending": None, "avg_workday": None, "leave_balance": None}
+	today = getdate(nowdate())
+	month_start = today.replace(day=1)
+
+	def days_present():
+		return frappe.db.count("Attendance", {
+			"employee": emp, "docstatus": 1,
+			"status": ["in", ["Present", "Half Day", "Work From Home"]],
+			"attendance_date": ["between", [month_start, today]],
+		})
+
+	def pending():
+		return (frappe.db.count("Leave Application", {"employee": emp, "docstatus": 0})
+			+ frappe.db.count("Attendance Request", {"employee": emp, "docstatus": 0})
+			+ frappe.db.count("Expense Claim", {"employee": emp, "docstatus": 0}))
+
+	def avg_workday():
+		rows = frappe.get_all("Employee Checkin",
+			filters={"employee": emp, "time": ["between", [month_start, add_days(today, 1)]]},
+			fields=["time", "log_type"], order_by="time asc", limit_page_length=1000)
+		days = {}
+		for r in rows:
+			days.setdefault(getdate(r.time), []).append(r)
+		spans = []
+		for items in days.values():
+			ins = [i.time for i in items if i.log_type == "IN"]
+			outs = [i.time for i in items if i.log_type == "OUT"]
+			if ins and outs and max(outs) > min(ins):
+				spans.append((max(outs) - min(ins)).total_seconds())
+		if not spans:
+			return None
+		avg = int(sum(spans) / len(spans))
+		return "%dh %02dm" % (avg // 3600, (avg % 3600) // 60)
+
+	def leave_balance():
+		val = frappe.db.sql(
+			"select sum(leaves) from `tabLeave Ledger Entry` where employee=%s and docstatus=1 and ifnull(is_expired,0)=0",
+			emp)[0][0]
+		return flt(val, 1)
+
+	return {
+		"days_present": _safe(days_present),
+		"pending": _safe(pending),
+		"avg_workday": _safe(avg_workday),
+		"leave_balance": _safe(leave_balance),
+	}

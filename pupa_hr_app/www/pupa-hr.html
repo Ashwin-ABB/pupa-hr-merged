@@ -4,567 +4,353 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pupa HR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-	* { box-sizing: border-box; }
-	body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #eef1f4; color: #0f172a; }
-	header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 12px 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-	.logo { background: #dc2626; color: #fff; font-weight: 700; font-style: italic; padding: 6px 10px; border-radius: 4px; }
-	.ttl { flex: 0 0 auto; }
-	.search { flex: 1 1 280px; position: relative; max-width: 520px; margin: 0 auto; }
-	.search input { width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; }
-	.results { position: absolute; left: 0; right: 0; top: 44px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.12); max-height: 360px; overflow: auto; z-index: 10; display: none; }
-	.results a { display: block; padding: 10px 12px; text-decoration: none; color: inherit; border-bottom: 1px solid #f1f5f9; }
-	.results a:hover { background: #fef2f2; }
-	.results .dt { color: #64748b; font-size: 12px; }
-	.results .msg { padding: 12px; color: #64748b; font-size: 13px; }
-	.home { background: #dc2626; color: #fff; text-decoration: none; padding: 9px 14px; border-radius: 10px; font-weight: 600; font-size: 14px; white-space: nowrap; }
-	.wrap { max-width: 960px; margin: 0 auto; padding: 20px; }
-	h1 { font-size: 22px; margin: 4px 0 14px; }
-	h2 { font-size: 15px; margin: 22px 0 10px; color: #475569; }
-	.tabs { display: inline-flex; background: #e2e8f0; border-radius: 10px; padding: 4px; margin-bottom: 16px; }
-	.tabs button { border: 0; background: transparent; padding: 8px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; color: #475569; cursor: pointer; }
-	.tabs button.on { background: #fff; color: #dc2626; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
-	.pane { display: none; }
-	.pane.on { display: block; }
-	.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-	.card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 1px 2px rgba(0,0,0,.06); text-decoration: none; color: inherit; display: block; }
-	.card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.1); }
-	.card .t { font-weight: 700; font-size: 16px; }
-	.card .d { color: #64748b; font-size: 13px; margin-top: 6px; }
-	.card.primary { border-top: 4px solid #dc2626; }
+:root { --red:#E31E24; --tint:#FDECEC; --ink:#101828; --muted:#667085; --line:#EAECF0; --bg:#F5F6F8; }
+* { box-sizing: border-box; }
+body { margin:0; font-family:'DM Sans', system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+.app { display:flex; min-height:100vh; }
 
-	.card.blue { border-top: 4px solid #1d4ed8; }
-	.card.green { border-top: 4px solid #15803d; }
+/* Sidebar */
+.side { width:260px; flex:0 0 260px; background:#fff; border-right:1px solid var(--line); padding:22px 14px; display:flex; flex-direction:column; position:sticky; top:0; height:100vh; overflow-y:auto; }
+.m-close { display:none; }
+.brand { display:flex; align-items:center; gap:12px; padding:0 8px 22px; }
+.logo { height:34px; width:auto; display:block; }
+.brand b { display:block; font-size:16px; }
+.brand small { color:var(--muted); font-size:12px; }
+.side-label { font-size:11px; font-weight:700; letter-spacing:.08em; color:#98A2B3; padding:14px 10px 6px; text-transform:uppercase; }
+.nav-btn { display:flex; align-items:center; gap:12px; width:100%; padding:11px 12px; border-radius:12px; border:0; background:transparent; color:#475467; font:600 14px 'DM Sans', sans-serif; cursor:pointer; text-align:left; }
+.nav-btn:hover { background:#F9FAFB; color:var(--ink); }
+.nav-btn.on { background:var(--tint); color:var(--red); }
+.sq { width:28px; height:28px; border-radius:8px; background:#F2F4F7; color:#475467; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex:0 0 28px; }
+.nav-btn.on .sq { background:#fff; color:var(--red); }
+.side-foot { margin-top:auto; border-top:1px solid var(--line); padding-top:16px; }
+.who { display:flex; align-items:center; gap:12px; padding:0 8px; }
+.avatar { width:40px; height:40px; border-radius:999px; background:var(--tint); color:var(--red); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; flex:0 0 40px; }
+.hello { font-weight:700; font-size:15px; }
+.meta { color:var(--muted); font-size:12px; margin-top:2px; }
+.desk-link { display:block; margin-top:12px; padding:9px 12px; color:var(--muted); font-size:13px; text-decoration:none; border-radius:10px; }
+.desk-link:hover { background:#F9FAFB; color:var(--ink); }
 
-/* App layout: sidebar navigation like the HR App */
-.layout { display: flex; min-height: 100vh; }
-.side { width: 240px; flex: 0 0 240px; background: #fff; border-right: 1px solid #eceef2; padding: 22px 14px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
-.brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 22px; }
-.brand b { font-size: 16px; color: #101828; }
-.brand small { display: block; color: #667085; font-size: 12px; }
-.side-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: #98a2b3; padding: 14px 10px 6px; text-transform: uppercase; }
-.side .tabs { display: flex; flex-direction: column; gap: 2px; background: none; padding: 0; margin: 0; }
-.side .tabs button { display: block; width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px; border: 0; background: transparent; color: #475467; font-size: 14px; font-weight: 500; cursor: pointer; box-shadow: none; }
-.side .tabs button:hover { background: #f6f7f9; color: #101828; }
-.side .tabs button.on { background: linear-gradient(90deg,#fee2e2,#fff5f5); color: #dc2626; font-weight: 600; box-shadow: inset 3px 0 0 #dc2626; }
-.side-link { display: block; padding: 10px 12px; border-radius: 10px; color: #475467; font-size: 14px; font-weight: 500; text-decoration: none; }
-.side-link:hover { background: #f6f7f9; color: #101828; }
-.main { flex: 1; min-width: 0; padding: 28px 36px; }
-.hdr { margin-bottom: 22px; }
-.hdr .date { font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #667085; text-transform: uppercase; }
-.hdr h1 { font-size: 38px; margin: 8px 0 6px; letter-spacing: -0.02em; color: #101828; }
-.hdr .sub { color: #667085; font-size: 15px; }
-@media (max-width: 600px) {
-	.layout { flex-direction: column; }
-	.side { width: 100%; flex: none; height: auto; position: static; }
-	.side .tabs { flex-direction: row; overflow-x: auto; }
-	.side .tabs button { width: auto; white-space: nowrap; }
-	.main { padding: 20px 16px; }
-}
+/* Main column */
+.main { flex:1; min-width:0; padding:0 36px 36px; }
+.topbar { display:flex; align-items:center; justify-content:flex-end; padding:18px 0; }
+.search-wrap { position:relative; flex:0 1 480px; margin-left:auto; min-width:0; }
+.search { width:100%; height:44px; padding:0 16px; border:1px solid #D0D5DD; border-radius:12px; background:#fff; font:400 14px 'DM Sans', sans-serif; outline:none; }
+.search:focus { border-color:var(--red); box-shadow:0 0 0 3px rgba(227,30,36,.12); }
+.results { position:absolute; top:50px; left:0; right:0; background:#fff; border:1px solid var(--line); border-radius:14px; box-shadow:0 12px 32px rgba(16,24,40,.12); max-height:420px; overflow-y:auto; z-index:50; display:none; }
+.results.show { display:block; }
+.results .r { display:block; width:100%; text-align:left; border:0; background:transparent; padding:11px 14px; cursor:pointer; border-bottom:1px solid #F2F4F7; font-family:'DM Sans', sans-serif; }
+.results .r:last-child { border-bottom:0; }
+.results .r:hover { background:#FFF5F5; }
+.results .t { display:block; font-size:14px; font-weight:600; color:var(--ink); }
+.results .d { display:block; font-size:12px; color:var(--muted); margin-top:2px; }
+.results .none { padding:14px; color:var(--muted); font-size:13px; }
 
-/* Top bar sits inside the main column; sidebar starts at the top of the page */
-.main > header { position: static; background: transparent; border-bottom: 1px solid #eceef2; padding: 0 0 16px; margin: 0 0 22px; display: flex; align-items: center; gap: 12px; }
-.side { padding-top: 14px; }
-.brand { padding: 0 8px 12px; }
-.side-label:first-of-type { padding-top: 6px; }
+.hdr { padding:12px 0 22px; }
+.kicker { font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--muted); text-transform:uppercase; }
+h1 { font-size:34px; letter-spacing:-.02em; margin:8px 0 6px; font-weight:700; }
+.sub { color:var(--muted); font-size:15px; margin:0; }
+.quick { display:flex; gap:12px; margin:4px 0 26px; flex-wrap:wrap; }
+.btn-outline, .btn-primary { display:inline-flex; align-items:center; justify-content:center; height:46px; padding:0 22px; border-radius:12px; font-weight:600; font-size:15px; text-decoration:none; }
+.btn-outline { border:1.5px solid var(--red); color:var(--red); background:#fff; }
+.btn-primary { background:var(--red); color:#fff; border:1.5px solid var(--red); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:16px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; text-decoration:none; color:inherit; box-shadow:0 1px 2px rgba(16,24,40,.04); display:block; }
+.card:hover { box-shadow:0 8px 20px rgba(16,24,40,.08); }
+.card .ico { width:44px; height:44px; border-radius:12px; background:var(--tint); color:var(--red); display:flex; align-items:center; justify-content:center; font-weight:700; margin-bottom:14px; }
+.card .t { font-weight:700; font-size:16px; }
+.card .d { color:var(--muted); font-size:13px; margin-top:6px; line-height:1.4; }
 
-/* Collapsible HR group and sub-links */
-.side .tabs .group > button { display: flex !important; justify-content: space-between; align-items: center; width: 100%; }
-.side .tabs .caret { font-size: 12px; color: #98a2b3; transition: transform 150ms ease; }
-.side .tabs .group.open .caret { transform: rotate(180deg); }
-.side .tabs .sublist { display: none; flex-direction: column; gap: 2px; padding: 4px 0 6px 14px; }
-.side .tabs .group.open .sublist { display: flex; }
-.sub-link { display: block; padding: 8px 12px; border-radius: 8px; color: #475467; font-size: 13px; font-weight: 500; text-decoration: none; border-left: 2px solid #eceef2; }
-.sub-link:hover { background: #f6f7f9; color: #101828; }
-.sub-link.on { color: #dc2626; background: #fff5f5; border-left-color: #dc2626; font-weight: 600; }
-/* Right-hand panel: a form opens here, and the page header and cards step aside */
-.frame-wrap { display: none; flex-direction: column; height: calc(100vh - 80px); }
-.main.framed .frame-wrap { display: flex; }
-.main.framed .hdr, .main.framed .pane { display: none !important; }
-.frame-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-.frame-back { border: 1px solid #e4e7ec; background: #fff; color: #344054; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
-.frame-back:hover { background: #f6f7f9; }
-#frame-title { font-size: 15px; font-weight: 600; color: #101828; }
-#frame { flex: 1; width: 100%; border: 1px solid #eceef2; border-radius: 16px; background: #fff; }
+/* Mobile top bar and bottom bar (hidden on desktop) */
+.m-top, .m-bottom { display:none; }
 
-/* Layout fills the window; no empty strip on the right */
-html, body { margin: 0; }
-.layout { width: 100%; max-width: none; }
-.main { max-width: none; width: auto; min-width: 0; }
-/* Cards are now in the sidebar; the main area shows only the greeting or a form */
-.pane { display: none !important; }
-/* Collapsible groups */
-.group-head { display: flex; justify-content: space-between; align-items: center; width: 100%; border: 0; background: transparent; padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; color: #475467; cursor: pointer; text-align: left; }
-.group-head:hover { background: #f6f7f9; color: #101828; }
-.group .caret { font-size: 11px; color: #98a2b3; transition: transform 150ms ease; }
-.group.open > .group-head .caret { transform: rotate(180deg); }
-.group .sublist { display: none; flex-direction: column; gap: 2px; padding: 4px 0 8px 14px; }
-.group.open > .sublist { display: flex; }
-.home-link { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 10px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; color: #475467; cursor: pointer; margin-bottom: 8px; }
-.home-link:hover { background: #f6f7f9; color: #101828; }
-.home-link.on { background: linear-gradient(90deg, #fee2e2, #fff5f5); color: #dc2626; box-shadow: inset 3px 0 0 #dc2626; }
-.frame-wrap { width: 100%; }
-
-/* Top row: greeting on the left, search and Desk home beside it. No space above. */
-.main { padding-top: 0 !important; }
-.topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 0 0 28px; padding: 22px 0 18px; border-bottom: 1px solid #eceef2; }
-.topbar .greet { min-width: 0; }
-.topbar .date { font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #667085; text-transform: uppercase; }
-.topbar h1 { font-size: 34px; margin: 6px 0 4px; letter-spacing: -0.02em; color: #101828; }
-.topbar .sub { color: #667085; font-size: 14px; }
-.topbar .actions { display: flex; align-items: center; gap: 12px; flex: 0 1 560px; }
-.topbar .search { flex: 1; min-width: 0; height: 42px; padding: 0 16px; border: 1px solid #d0d5dd; border-radius: 12px; background: #fff; font-size: 14px; outline: none; }
-.topbar .search:focus { border-color: #dc2626; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12); }
-.topbar .home-btn { flex: 0 0 auto; height: 42px; display: inline-flex; align-items: center; padding: 0 20px; border-radius: 12px; background: #dc2626; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08); }
-.topbar .home-btn:hover { background: #b91c1c; }
-@media (max-width: 600px) { .topbar { flex-direction: column; align-items: stretch; } .topbar .actions { flex: none; } }
-
-/* Search results */
-.topbar .actions { position: relative; }
-.search-wrap { position: relative; flex: 1; min-width: 0; }
-.search-wrap .search { width: 100%; }
-.results { position: absolute; top: 50px; left: 0; right: 0; background: #fff; border: 1px solid #eceef2; border-radius: 14px; box-shadow: 0 12px 32px rgba(16, 24, 40, 0.12); max-height: 420px; overflow-y: auto; z-index: 50; display: none; }
-.results.show { display: block; }
-.results .r { display: block; width: 100%; text-align: left; border: 0; background: transparent; padding: 10px 14px; cursor: pointer; border-bottom: 1px solid #f2f4f7; }
-.results .r:last-child { border-bottom: 0; }
-.results .r:hover, .results .r.act { background: #fff5f5; }
-.results .r .t { display: block; font-size: 14px; font-weight: 600; color: #101828; }
-.results .r .d { display: block; font-size: 12px; color: #667085; margin-top: 2px; }
-.results .none { padding: 14px; color: #667085; font-size: 13px; }
-
-/* Form panel: give the frame a real height so the form shows */
-.main.framed .frame-wrap { display: flex !important; flex-direction: column; height: calc(100vh - 150px) !important; min-height: 560px; }
-.main.framed #frame { display: block !important; flex: 1 1 auto; height: 100% !important; min-height: 520px; width: 100% !important; }
-
-/* Form panel: the page body carries the state, so the panel always shows when a form is open */
-body.framed #frame-wrap { display: flex !important; flex-direction: column; height: calc(100vh - 150px); min-height: 560px; width: 100%; }
-body.framed #frame { display: block !important; flex: 1 1 auto; width: 100% !important; height: 100% !important; min-height: 520px; }
-body.framed .pane, body.framed .greet { display: none !important; }
-
-/* Mobile: phone layout (hidden on desktop) */
-.m-top, .m-bottom, .m-actions, .m-close { display: none; }
 @media (max-width: 768px) {
-	body { padding-bottom: 80px; }
-	.layout { flex-direction: column; }
-	.m-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: #fff; border-bottom: 1px solid #eceef2; position: sticky; top: 0; z-index: 120; }
-	.mbrand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #101828; font-size: 16px; }
-	.mbrand .logo { background: #dc2626; color: #fff; font-weight: 700; font-style: italic; padding: 6px 10px; border-radius: 6px; }
-	.m-avatar { width: 36px; height: 36px; border-radius: 999px; background: #fdeaea; color: #b42318; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
-	.side { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; max-width: 100%; z-index: 200; background: #fff; transform: translateX(100%); transition: transform 220ms ease; padding: 16px; overflow-y: auto; }
-	body.sheet-open .side { transform: translateX(0); }
-	.side .brand { display: none; }
-	.m-close { display: inline-flex; align-self: flex-end; border: 1px solid #e4e7ec; background: #fff; color: #344054; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
-	.main { padding: 16px; }
-	.topbar { flex-direction: column; align-items: stretch; padding: 4px 0 8px; margin-bottom: 0; border-bottom: 0; }
-	.topbar .home-btn { display: none; }
-	.topbar .actions { flex: none; }
-	.topbar .search-wrap { width: 100%; }
-	.topbar h1 { font-size: 28px; }
-	.m-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 20px; }
-	.m-btn { display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 12px; border: 1px solid #dc2626; color: #dc2626; background: #fff; font-weight: 600; font-size: 15px; text-decoration: none; }
-	.m-btn.red { background: #dc2626; color: #fff; }
-	.m-bottom { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #eceef2; padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); z-index: 150; }
-	.m-bottom a, .m-bottom button { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: #667085; text-decoration: none; background: none; border: 0; padding: 6px 0; cursor: pointer; }
-	.m-bottom .on { color: #dc2626; }
-	.m-bottom .ico { font-size: 18px; line-height: 1; }
+	.app { flex-direction:column; }
+	.side { position:fixed; top:0; left:0; width:100%; height:100vh; flex:none; z-index:200; transform:translateX(100%); transition:transform .22s ease; border:0; }
+	body.sheet-open .side { transform:none; }
+	.m-close { display:inline-flex; align-self:flex-end; border:1px solid #D0D5DD; background:#fff; border-radius:999px; padding:8px 16px; font:600 13px 'DM Sans', sans-serif; margin-bottom:12px; cursor:pointer; }
+	.topbar { display:none; }
+	.main { padding:16px 16px 100px; }
+	h1 { font-size:28px; }
+	.grid { grid-template-columns:1fr; }
+	.m-top { display:flex; align-items:center; gap:12px; padding:12px 16px; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:120; }
+	.mbrand { display:flex; align-items:center; gap:10px; flex:0 0 auto; }
+	.mbrand b { font-size:15px; }
+	.m-top .search-wrap { flex:1; min-width:0; margin-left:0; }
+	.m-avatar { width:36px; height:36px; border-radius:999px; background:var(--tint); color:var(--red); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; flex:0 0 36px; }
+	.m-bottom { display:grid; grid-template-columns:repeat(4, 1fr); position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line); padding:8px 6px calc(8px + env(safe-area-inset-bottom)); z-index:150; }
+	.m-bottom a, .m-bottom button { display:flex; flex-direction:column; align-items:center; gap:3px; font:600 11px 'DM Sans', sans-serif; color:var(--muted); text-decoration:none; background:none; border:0; padding:6px 0; cursor:pointer; }
+	.m-bottom .on { color:var(--red); }
+	.m-bottom .ico { font-size:18px; line-height:1; }
 }
 </style>
 </head>
 <body>
-<header class="m-top"><div class="mbrand"><div class="logo">pupa</div><b>HR App</b></div><div class="m-avatar" id="m-avatar">--</div></header>
-<div class="layout">
-<aside class="side">
-	<button class="m-close" id="m-close">Close</button>
-	<div class="brand"><div class="logo">pupa</div><div><b>Pupa HR</b><small>HR App</small></div></div>
-	<div class="side-label">Workspace</div>
-	<button class="home-link on">My Workspace</button>
-		<div class="group">
-			<button class="group-head">HR<span class="caret">&#9662;</span></button>
-			<div class="sublist">
-				<a class="sub-link" href="#" data-src="/app/employee-checkin" data-title="Employee check-in">Employee check-in</a>
-				<a class="sub-link" href="#" data-src="/app/leave-application?leave_type=Comp%20Off" data-title="Comp Off">Comp Off</a>
-				<a class="sub-link" href="#" data-src="/app/attendance-request?reason=On%20Duty" data-title="On Duty">On Duty</a>
-				<a class="sub-link" href="#" data-src="/app/holiday-list" data-title="Holiday List">Holiday List</a>
-				<a class="sub-link" href="#" data-src="/app/expense-claim" data-title="Expense Claim">Expense Claim</a>
-				<a class="sub-link" href="#" data-src="/app/policy" data-title="Policy">Policy</a>
-				<a class="sub-link" href="#" data-src="/app/query-report/Policy%20Acknowledgement%20Status" data-title="Policy Status">Policy Status</a>
+
+<header class="m-top">
+	<div class="mbrand"><img class="logo" src="/assets/pupa_hr_app/images/pupa-logo.png" alt="Pupa"><b>HR App</b></div>
+	<div class="m-avatar" id="m-av">--</div>
+</header>
+
+<div class="app">
+	<aside class="side" id="side">
+		<button class="m-close" id="m-close">Close</button>
+		<div class="brand"><img class="logo" src="/assets/pupa_hr_app/images/pupa-logo.png" alt="Pupa"><div><b>Pupa HR</b><small>HR App</small></div></div>
+		<div class="side-label">Workspace</div>
+		<nav id="nav"></nav>
+		<div class="side-foot">
+			<div class="who"><div class="avatar" id="foot-av">--</div><div><div class="hello" id="hello">Hello.</div><div class="meta" id="meta">Loading your details...</div></div></div>
+			<a class="desk-link" href="/app">Desk home</a>
+		</div>
+	</aside>
+
+	<main class="main">
+		<header class="topbar">
+			<div class="search-wrap">
+				<input type="search" id="q" class="search" placeholder="Search employees, forms, reports..." autocomplete="off">
+				<div id="results" class="results"></div>
 			</div>
-		</div>
-		<div class="group">
-			<button class="group-head">Payroll<span class="caret">&#9662;</span></button>
-			<div class="sublist">
-				<a class="sub-link" href="#" data-src="/app/payroll-entry" data-title="Payroll Entry">Payroll Entry</a>
-				<a class="sub-link" href="#" data-src="/app/salary-slip" data-title="Salary Slip">Salary Slip</a>
-				<a class="sub-link" href="#" data-src="/app/salary-structure-assignment" data-title="Salary Structure Assignment">Salary Structure Assignment</a>
-				<a class="sub-link" href="#" data-src="/app/additional-salary" data-title="Additional Salary">Additional Salary</a>
-				<a class="sub-link" href="#" data-src="/app/salary-withholding" data-title="Salary Withholding">Salary Withholding</a>
-				<a class="sub-link" href="#" data-src="/app/attendance" data-title="Attendance">Attendance</a>
-				<a class="sub-link" href="#" data-src="/app/query-report/Salary%20Register" data-title="Salary Register">Salary Register</a>
-				<a class="sub-link" href="#" data-src="/app/query-report/Employee%20CTC%20Break-up" data-title="Employee CTC Break-up">Employee CTC Break-up</a>
-			</div>
-		</div>
-		<div class="group">
-			<button class="group-head">Hire<span class="caret">&#9662;</span></button>
-			<div class="sublist">
-				<a class="sub-link" href="#" data-src="/app/job-opening" data-title="Job Opening">Job Opening</a>
-				<a class="sub-link" href="#" data-src="/app/job-applicant" data-title="Job Applicant">Job Applicant</a>
-				<a class="sub-link" href="#" data-src="/app/interview" data-title="Interview">Interview</a>
-				<a class="sub-link" href="#" data-src="/app/job-offer" data-title="Job Offer">Job Offer</a>
-				<a class="sub-link" href="#" data-src="/app/appointment-letter" data-title="Appointment Letter">Appointment Letter</a>
-			</div>
-		</div>
-		<div class="group">
-			<button class="group-head">Service Request<span class="caret">&#9662;</span></button>
-			<div class="sublist">
-				<a class="sub-link" href="#" data-src="/app/uniform-and-identity-card-request" data-title="Uniform and Identity Card Request">Uniform and Identity Card Request</a>
-				<a class="sub-link" href="#" data-src="/app/manpower-referral-incentive-details" data-title="Manpower Referral Incentive Details">Manpower Referral Incentive Details</a>
-				<a class="sub-link" href="#" data-src="/app/it-or-internal-service-request" data-title="IT Or Internal Service Request">IT Or Internal Service Request</a>
-				<a class="sub-link" href="#" data-src="/app/customer-service-request-form" data-title="Customer Service Request Form">Customer Service Request Form</a>
-			</div>
-		</div>
-		<div class="group">
-			<button class="group-head">HO PMS<span class="caret">&#9662;</span></button>
-			<div class="sublist">
-				<a class="sub-link" href="#" data-src="/ho-pms" data-title="HO Dashboard">HO Dashboard</a>
-				<a class="sub-link" href="#" data-src="/app/query-report/HO%20Traffic%20Light" data-title="HO Traffic Light">HO Traffic Light</a>
-				<a class="sub-link" href="#" data-src="/app/query-report/Team%20Rating" data-title="Team Rating">Team Rating</a>
-				<a class="sub-link" href="#" data-src="/app/monthly-kpi-entry" data-title="Monthly KPI Entry">Monthly KPI Entry</a>
-				<a class="sub-link" href="#" data-src="/app/ho-pts-entry" data-title="HO PTS Entry">HO PTS Entry</a>
-				<a class="sub-link" href="#" data-src="/app/internal-feedback" data-title="Internal Feedback">Internal Feedback</a>
-				<a class="sub-link" href="#" data-src="/app/manager-rating-employee" data-title="Manager Rating Employee">Manager Rating Employee</a>
-				<a class="sub-link" href="#" data-src="/app/employee-rating-manager" data-title="Employee Rating Manager">Employee Rating Manager</a>
-				<a class="sub-link" href="#" data-src="/app/makkal-kural-details" data-title="MAKKAL KURAL Details">MAKKAL KURAL Details</a>
-				<a class="sub-link" href="#" data-src="/app/employee-rating-360-degree" data-title="Employee Rating 360 Degree">Employee Rating 360 Degree</a>
-				<a class="sub-link" href="#" data-src="/app/ware-house-rating" data-title="Ware House Rating">Ware House Rating</a>
-				<a class="sub-link" href="#" data-src="/app/kpi-master" data-title="KPI Master">KPI Master</a>
-				<a class="sub-link" href="#" data-src="/app/ho-pts-master" data-title="HO PTS Master">HO PTS Master</a>
-				<a class="sub-link" href="#" data-src="/app/rating-score-master" data-title="Rating Score Master">Rating Score Master</a>
-			</div>
-		</div>
-		<div class="group">
-			<button class="group-head">Sales PMS<span class="caret">&#9662;</span></button>
-			<div class="sublist">
-				<a class="sub-link" href="#" data-src="/sales-pms" data-title="Sales Dashboard">Sales Dashboard</a>
-				<a class="sub-link" href="#" data-src="/app/query-report/Sales%20Traffic%20Light%20Report" data-title="Sales Traffic Light Report">Sales Traffic Light Report</a>
-				<a class="sub-link" href="#" data-src="/app/bde-traffic-light" data-title="BDE Traffic Light">BDE Traffic Light</a>
-				<a class="sub-link" href="#" data-src="/app/asm-traffic-light" data-title="ASM Traffic Light">ASM Traffic Light</a>
-				<a class="sub-link" href="#" data-src="/app/home-care-traffic-light" data-title="Home Care Traffic Light">Home Care Traffic Light</a>
-				<a class="sub-link" href="#" data-src="/app/inshop-traffic-light" data-title="Inshop Traffic Light">Inshop Traffic Light</a>
-				<a class="sub-link" href="#" data-src="/app/gallery-traffic-light" data-title="Gallery Traffic Light">Gallery Traffic Light</a>
-				<a class="sub-link" href="#" data-src="/app/traffic-light-rules" data-title="Traffic Light Rules">Traffic Light Rules</a>
-			</div>
-		</div>
-</aside>
-<main class="main">
-<div class="topbar">
-	<div class="greet">
-		<div class="date" id="today"></div>
-		<h1 id="greet">Hello.</h1>
-		<div class="sub" id="meta">Loading your details...</div>
-	</div>
-	<div class="actions">
-		<div class="search-wrap">
-			<input type="search" id="q" class="search" placeholder="Search employees, forms, reports..." autocomplete="off">
-			<div id="results" class="results"></div>
-		</div>
-		<a class="home-btn" href="/app">Desk home</a>
-	</div>
+		</header>
+		<section id="view"></section>
+	</main>
 </div>
 
-	</div>
-
-	<div class="m-actions"><a class="m-btn" href="/app/holiday-list">Holiday list</a><a class="m-btn red" href="/app/employee-checkin">Check in</a></div>
-	<div id="frame-wrap" class="frame-wrap">
-		<div class="frame-bar"><button id="frame-back" class="frame-back">&larr; Back</button><span id="frame-title"></span></div>
-		<iframe id="frame" src="about:blank"></iframe>
-	</div>
-	<div id="hr" class="pane on"><div class="grid">
-		<a class="card primary" href="/app/employee-checkin"><div class="t">Employee check-in</div><div class="d">Selfie and location check-ins</div></a>
-		<a class="card primary" href="/app/leave-application?leave_type=Comp%20Off"><div class="t">Comp Off</div><div class="d">Compensatory leave requests</div></a>
-		<a class="card primary" href="/app/attendance-request?reason=On%20Duty"><div class="t">On Duty</div><div class="d">On duty requests</div></a>
-		<a class="card primary" href="/app/holiday-list"><div class="t">Holiday List</div><div class="d">Company holidays</div></a>
-		<a class="card primary" href="/app/expense-claim"><div class="t">Expense Claim</div><div class="d">Expense claims</div></a>
-		<a class="card primary" href="/app/policy"><div class="t">Policy</div><div class="d">Company policies and acceptance</div></a>
-		<a class="card primary" href="/app/query-report/Policy Acknowledgement Status"><div class="t">Policy Status</div><div class="d">Who has accepted each policy</div></a>
-	</div></div>
-	<div id="pay" class="pane"><div class="grid">
-		<a class="card blue" href="/app/payroll-entry"><div class="t">Payroll Entry</div><div class="d">Create and process payroll</div></a>
-		<a class="card blue" href="/app/salary-slip"><div class="t">Salary Slip</div><div class="d">Payslips for employees</div></a>
-		<a class="card blue" href="/app/salary-structure-assignment"><div class="t">Salary Structure Assignment</div><div class="d">Assign salary structures</div></a>
-		<a class="card blue" href="/app/additional-salary"><div class="t">Additional Salary</div><div class="d">One-off payments and deductions</div></a>
-		<a class="card blue" href="/app/salary-withholding"><div class="t">Salary Withholding</div><div class="d">Withheld salaries</div></a>
-		<a class="card blue" href="/app/query-report/Salary Register"><div class="t">Salary Register</div><div class="d">Salary register report</div></a>
-		<a class="card blue" href="/app/query-report/Employee CTC Break-up"><div class="t">Employee CTC Break-up</div><div class="d">CTC break-up report</div></a>
-		<a class="card blue" href="/app/attendance"><div class="t">Attendance</div><div class="d">Daily attendance records</div></a>
-	</div></div>
-	<div id="hire" class="pane"><div class="grid">
-		<a class="card green" href="/app/job-opening"><div class="t">Job Opening</div><div class="d">Open positions</div></a>
-		<a class="card green" href="/app/job-applicant"><div class="t">Job Applicant</div><div class="d">Candidates who applied</div></a>
-		<a class="card green" href="/app/interview"><div class="t">Interview</div><div class="d">Interview schedule</div></a>
-		<a class="card green" href="/app/job-offer"><div class="t">Job Offer</div><div class="d">Offers made</div></a>
-		<a class="card green" href="/app/appointment-letter"><div class="t">Appointment Letter</div><div class="d">Appointment letters</div></a>
-	</div></div>
-	<div id="svc" class="pane"><div class="grid">
-		<a class="card primary" href="/app/uniform-and-identity-card-request"><div class="t">Uniform and Identity Card Request</div><div class="d">Uniform and ID card requests</div></a>
-		<a class="card primary" href="/app/manpower-referral-incentive-details"><div class="t">Manpower Referral Incentive Details</div><div class="d">Referral incentive records</div></a>
-		<a class="card primary" href="/app/it-or-internal-service-request"><div class="t">IT Or Internal Service Request</div><div class="d">IT and internal service requests</div></a>
-		<a class="card primary" href="/app/customer-service-request-form"><div class="t">Customer Service Request Form</div><div class="d">Customer service requests</div></a>
-	</div></div>
-	<div id="ho" class="pane"><div class="grid">
-		<a class="card primary" href="/ho-pms"><div class="t">HO Dashboard</div><div class="d">Head Office scores and charts</div></a>
-		<a class="card primary" href="/app/query-report/HO Traffic Light"><div class="t">HO Traffic Light</div><div class="d">Head Office traffic light report</div></a>
-		<a class="card primary" href="/app/monthly-kpi-entry"><div class="t">Monthly KPI Entry</div><div class="d">Monthly KPI actual values</div></a>
-		<a class="card primary" href="/app/ho-pts-entry"><div class="t">HO PTS Entry</div><div class="d">Daily, weekly and monthly checklist</div></a>
-		<a class="card primary" href="/app/internal-feedback"><div class="t">Internal Feedback</div><div class="d">Feedback scores for the month</div></a>
-		<a class="card primary" href="/app/manager-rating-employee"><div class="t">Manager Rating Employee</div><div class="d">Manager's rating of each employee</div></a>
-		<a class="card primary" href="/app/employee-rating-manager"><div class="t">Employee Rating Manager</div><div class="d">Team's rating of their manager</div></a>
-		<a class="card primary" href="/app/makkal-kural-details"><div class="t">MAKKAL KURAL Details</div><div class="d">Makkal Kural details</div></a>
-		<a class="card primary" href="/app/employee-rating-360-degree"><div class="t">Employee Rating 360 Degree</div><div class="d">360 degree employee ratings</div></a>
-		<a class="card primary" href="/app/ware-house-rating"><div class="t">Ware House Rating</div><div class="d">Warehouse ratings</div></a>
-	</div></div>
-	<div id="sales" class="pane"><div class="grid">
-		<a class="card blue" href="/sales-pms"><div class="t">Sales Dashboard</div><div class="d">Sales traffic light charts</div></a>
-		<a class="card blue" href="/app/query-report/Sales Traffic Light Report"><div class="t">Sales Traffic Light Report</div><div class="d">Sales traffic light report</div></a>
-		<a class="card blue" href="/app/bde-traffic-light"><div class="t">BDE</div><div class="d">Business development sheet</div></a>
-		<a class="card blue" href="/app/asm-traffic-light"><div class="t">ASM</div><div class="d">Area sales manager sheet</div></a>
-		<a class="card blue" href="/app/home-care-traffic-light"><div class="t">Home Care</div><div class="d">Home care sheet</div></a>
-		<a class="card blue" href="/app/inshop-traffic-light"><div class="t">Inshop</div><div class="d">Inshop sheet</div></a>
-		<a class="card blue" href="/app/gallery-traffic-light"><div class="t">Gallery</div><div class="d">Gallery sheet</div></a>
-	</div></div>
-</main>
-</div>
-
-<script>
-document.querySelectorAll(".tabs button").forEach(function (b) {
-	b.onclick = function () {
-		document.querySelectorAll(".tabs button").forEach(function (x) { x.classList.remove("on"); });
-		document.querySelectorAll(".pane").forEach(function (p) { p.classList.remove("on"); });
-		b.classList.add("on");
-		document.getElementById(b.getAttribute("data-pane")).classList.add("on");
-	};
-});
-
-(function () {
-	var input = document.getElementById("q");
-	var box = document.getElementById("results");
-	var timer = null;
-
-	function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; }
-	function show(html) { box.innerHTML = html; box.style.display = "block"; }
-	function hide() { box.style.display = "none"; }
-
-	function routeOf(r) {
-		if (r.route) { return r.route; }
-		var slug = (r.doctype || "").toLowerCase().replace(/ /g, "-");
-		return "/app/" + slug + "/" + encodeURIComponent(r.name || "");
-	}
-
-	function search(text) {
-		fetch("/api/method/frappe.utils.global_search.search?text=" + encodeURIComponent(text) + "&limit=12",
-			{ credentials: "same-origin", headers: { Accept: "application/json" } })
-			.then(function (r) { return r.json(); })
-			.then(function (d) {
-				var rows = d.message || [];
-				if (!rows.length) { show('<div class="msg">No matches for "' + esc(text) + '"</div>'); return; }
-				show(rows.map(function (r) {
-					return '<a href="' + esc(routeOf(r)) + '"><div>' + esc(r.title || r.name) + '</div><div class="dt">' + esc(r.doctype || "") + "</div></a>";
-				}).join(""));
-			})
-			.catch(function () { show('<div class="msg">Search is not available right now. Use Desk home instead.</div>'); });
-	}
-
-	input.addEventListener("input", function () {
-		clearTimeout(timer);
-		var text = input.value.trim();
-		if (text.length < 2) { hide(); return; }
-		timer = setTimeout(function () { search(text); }, 300);
-	});
-	input.addEventListener("keydown", function (e) {
-		if (e.key === "Enter") {
-			var first = box.querySelector("a");
-			if (first) { window.location.href = first.getAttribute("href"); }
-		}
-		if (e.key === "Escape") { hide(); }
-	});
-	document.addEventListener("click", function (e) { if (!e.target.closest(".search")) { hide(); } });
-})();
-</script>
-<script>
-(function () {
-	document.getElementById("today").textContent =
-		new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
-	fetch("/api/method/pupa_hr_app.home.header", { credentials: "same-origin", headers: { Accept: "application/json" } })
-		.then(function (r) { return r.json(); })
-		.then(function (res) {
-			var m = res.message || {};
-			document.getElementById("greet").textContent = "Hello " + (m.name || "there").split(" ")[0] + ".";
-			var parts = [];
-			if (m.branch) { parts.push(m.branch); }
-			if (m.start && m.end) { parts.push(m.start + " to " + m.end); }
-			document.getElementById("meta").textContent = parts.join(" \u00b7 ") || "No branch or shift assigned yet";
-		})
-		.catch(function () { document.getElementById("meta").textContent = "Could not load your details"; });
-})();
-</script>
+<nav class="m-bottom">
+	<button id="m-today"><span class="ico">&#9728;</span>Today</button>
+	<a href="/app/employee-checkin"><span class="ico">&#10140;</span>Check-in</a>
+	<a href="/app/attendance-request"><span class="ico">&#8801;</span>Requests</a>
+	<button id="m-more"><span class="ico">&#8943;</span>More</button>
+</nav>
 
 <script>
 (function () {
-	var main = document.querySelector(".main");
-	var frame = document.getElementById("frame");
-	var title = document.getElementById("frame-title");
-	function clearOn() {
-		document.querySelectorAll(".sub-link, .home-link").forEach(function (a) { a.classList.remove("on"); });
-	}
-	function showHome() {
-		main.classList.remove("framed"); document.body.classList.remove("framed");
-		frame.src = "about:blank";
-		clearOn();
-		document.querySelector(".home-link").classList.add("on");
-	}
-	function openForm(src, label, el) {
-		main.classList.add("framed"); document.body.classList.add("framed");
-		title.textContent = label;
-		frame.src = src;
-		clearOn();
-		el.classList.add("on");
-	}
-	document.querySelectorAll(".group-head").forEach(function (b) {
-		b.addEventListener("click", function () { b.parentElement.classList.toggle("open"); });
-	});
-	document.querySelectorAll(".sub-link").forEach(function (a) {
-		a.addEventListener("click", function (e) {
-			e.preventDefault();
-			window.location.href = a.getAttribute("data-src");
+	var SECTIONS = [
+		{ id: 'hr', name: 'HR', ico: 'H', blurb: 'Check-in, leave, on duty, holidays and expenses', items: [
+			['Employee check-in', '/app/employee-checkin', 'Selfie and location check-ins'],
+			['Comp Off', '/app/leave-application?leave_type=Comp%20Off', 'Compensatory leave requests'],
+			['On Duty', '/app/attendance-request?reason=On%20Duty', 'On duty requests'],
+			['Holiday List', '/app/holiday-list', 'Company holidays'],
+			['Expense Claim', '/app/expense-claim', 'Expense claims'],
+			['Policy', '/app/policy', 'Company policies and acceptance'],
+			['Policy Status', '/app/query-report/Policy%20Acknowledgement%20Status', 'Who has accepted each policy']
+		]},
+		{ id: 'payroll', name: 'Payroll', ico: 'P', blurb: 'Payroll entries, salary slips and reports', items: [
+			['Payroll Entry', '/app/payroll-entry', 'Create and process payroll'],
+			['Salary Slip', '/app/salary-slip', 'Payslips for employees'],
+			['Salary Structure Assignment', '/app/salary-structure-assignment', 'Assign salary structures'],
+			['Additional Salary', '/app/additional-salary', 'One-off payments and deductions'],
+			['Salary Withholding', '/app/salary-withholding', 'Withheld salaries'],
+			['Attendance', '/app/attendance', 'Daily attendance records'],
+			['Salary Register', '/app/query-report/Salary%20Register', 'Salary register report'],
+			['Employee CTC Break-up', '/app/query-report/Employee%20CTC%20Break-up', 'CTC break-up report']
+		]},
+		{ id: 'hire', name: 'Hire', ico: 'Hi', blurb: 'Openings, applicants, interviews and offers', items: [
+			['Job Opening', '/app/job-opening', 'Open positions'],
+			['Job Applicant', '/app/job-applicant', 'Candidates who applied'],
+			['Interview', '/app/interview', 'Interview schedule'],
+			['Job Offer', '/app/job-offer', 'Offers made'],
+			['Appointment Letter', '/app/appointment-letter', 'Appointment letters']
+		]},
+		{ id: 'service', name: 'Service Request', ico: 'S', blurb: 'Uniform, referral, IT and customer requests', items: [
+			['Uniform and Identity Card Request', '/app/uniform-and-identity-card-request', 'Uniform and ID card requests'],
+			['Manpower Referral Incentive Details', '/app/manpower-referral-incentive-details', 'Referral incentive records'],
+			['IT Or Internal Service Request', '/app/it-or-internal-service-request', 'IT and internal service requests'],
+			['Customer Service Request Form', '/app/customer-service-request-form', 'Customer service requests']
+		]},
+		{ id: 'ho', name: 'HO PMS', ico: 'HO', blurb: 'Head Office performance, feedback and ratings', items: [
+			['HO Dashboard', '/ho-pms', 'Head Office scores and charts'],
+			['HO Traffic Light', '/app/query-report/HO%20Traffic%20Light', 'Head Office traffic light report'],
+			['Team Rating', '/app/query-report/Team%20Rating', 'Team rating report'],
+			['Monthly KPI Entry', '/app/monthly-kpi-entry', 'Monthly KPI actual values'],
+			['HO PTS Entry', '/app/ho-pts-entry', 'Daily, weekly and monthly checklist'],
+			['Internal Feedback', '/app/internal-feedback', 'Feedback scores for the month'],
+			['Manager Rating Employee', '/app/manager-rating-employee', "Manager's rating of each employee"],
+			['Employee Rating Manager', '/app/employee-rating-manager', "Team's rating of their manager"],
+			['MAKKAL KURAL Details', '/app/makkal-kural-details', 'Makkal Kural details'],
+			['Employee Rating 360 Degree', '/app/employee-rating-360-degree', '360 degree employee ratings'],
+			['Ware House Rating', '/app/ware-house-rating', 'Warehouse ratings'],
+			['KPI Master', '/app/kpi-master', 'KPI master records'],
+			['HO PTS Master', '/app/ho-pts-master', 'PTS master records'],
+			['Rating Score Master', '/app/rating-score-master', 'Rating score settings']
+		]},
+		{ id: 'sales', name: 'Sales PMS', ico: 'SP', blurb: 'Sales traffic light sheets and reports', items: [
+			['Sales Dashboard', '/sales-pms', 'Sales traffic light charts'],
+			['Sales Traffic Light Report', '/app/query-report/Sales%20Traffic%20Light%20Report', 'Sales traffic light report'],
+			['BDE Traffic Light', '/app/bde-traffic-light', 'Business development sheet'],
+			['ASM Traffic Light', '/app/asm-traffic-light', 'Area sales manager sheet'],
+			['Home Care Traffic Light', '/app/home-care-traffic-light', 'Home care sheet'],
+			['Inshop Traffic Light', '/app/inshop-traffic-light', 'Inshop sheet'],
+			['Gallery Traffic Light', '/app/gallery-traffic-light', 'Gallery sheet'],
+			['Traffic Light Rules', '/app/traffic-light-rules', 'Scoring rules']
+		]}
+	];
+
+	var $ = function (id) { return document.getElementById(id); };
+	var esc = function (t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; };
+	var mq = window.matchMedia('(max-width: 768px)');
+
+	function closeSheet() { document.body.classList.remove('sheet-open'); }
+
+	function nav(active) {
+		var h = '<button class="nav-btn' + (active === 'home' ? ' on' : '') + '" data-id="home"><span class="sq">&#8962;</span>My Workspace</button>';
+		SECTIONS.forEach(function (s) {
+			h += '<button class="nav-btn' + (active === s.id ? ' on' : '') + '" data-id="' + s.id + '"><span class="sq">' + esc(s.ico) + '</span>' + esc(s.name) + '</button>';
 		});
-	});
-	document.querySelector(".home-link").addEventListener("click", function (e) { e.preventDefault(); showHome(); });
-	document.getElementById("frame-back").addEventListener("click", showHome);
-	showHome();
-})();
-</script>
-
-<script>
-(function () {
-	var input = document.getElementById("q");
-	var box = document.getElementById("results");
-	var main = document.querySelector(".main");
-	var frame = document.getElementById("frame");
-	var title = document.getElementById("frame-title");
-	var timer = null, seq = 0, items = [], active = -1;
-
-	function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : t; return d.innerHTML; }
-
-	function openRoute(route, label) {
-		main.classList.add("framed"); document.body.classList.add("framed");
-		title.textContent = label || "";
-		frame.src = route;
-		box.classList.remove("show");
+		$('nav').innerHTML = h;
+		$('nav').querySelectorAll('.nav-btn').forEach(function (b) {
+			b.onclick = function () { go(b.getAttribute('data-id')); };
+		});
 	}
 
-	function openLocal(a) {
-		var grp = a.closest(".group");
-		if (grp) { grp.classList.add("open"); }
-		a.click();
-		box.classList.remove("show");
+	function homeView() {
+		var d = new Date();
+		$('view').innerHTML =
+			'<div class="hdr"><div class="kicker">' + esc(d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) + '</div>' +
+			'<h1>My Workspace</h1><p class="sub">Your everyday HR actions</p></div>' +
+			'<div class="quick"><a class="btn-outline" href="/app/holiday-list">Holiday list</a><a class="btn-primary" href="/app/employee-checkin">Check in</a></div>' +
+			'<p class="sub">Choose a section on the left to see its forms and reports.</p>';
+	}
+
+	function sectionView(s) {
+		$('view').innerHTML =
+			'<div class="hdr"><div class="kicker">Section</div><h1>' + esc(s.name) + '</h1><p class="sub">' + esc(s.blurb) + '</p></div>' +
+			'<div class="grid">' + s.items.map(function (it) {
+				return '<a class="card" href="' + esc(it[1]) + '"><div class="ico">' + esc(it[0].charAt(0)) + '</div>' +
+					'<div class="t">' + esc(it[0]) + '</div><div class="d">' + esc(it[2]) + '</div></a>';
+			}).join('') + '</div>';
+	}
+
+	function render(id) {
+		nav(id);
+		if (id === 'home' || !id) { homeView(); return; }
+		var s = SECTIONS.filter(function (x) { return x.id === id; })[0];
+		if (!s) { homeView(); nav('home'); return; }
+		sectionView(s);
+	}
+
+	function go(id) {
+		if (location.hash !== '#' + id) { history.replaceState(null, '', '#' + id); }
+		render(id);
+		closeSheet();
+		window.scrollTo(0, 0);
+	}
+
+	window.addEventListener('hashchange', function () { render(location.hash.slice(1) || 'home'); });
+
+	// Search: the Pupa HR items first, then the rest of the site
+	var input = $('q'), box = $('results'), timer = null, seq = 0, items = [], active = -1;
+
+	function openTarget(it) {
+		box.classList.remove('show');
+		if (it.kind === 'local') { go(it.section); window.location.href = it.href; return; }
+		window.location.href = it.href;
 	}
 
 	function localMatches(q) {
 		var out = [];
-		document.querySelectorAll(".sub-link").forEach(function (a) {
-			var label = a.getAttribute("data-title") || a.textContent;
-			var grp = a.closest(".group");
-			var gname = grp ? grp.querySelector(".group-head").textContent.replace(/[\u25BE\u25B8]/g, "").trim() : "";
-			if ((label + " " + gname).toLowerCase().indexOf(q) !== -1) {
-				out.push({ kind: "local", el: a, title: label, sub: gname });
-			}
+		SECTIONS.forEach(function (s) {
+			s.items.forEach(function (it) {
+				if ((it[0] + ' ' + s.name).toLowerCase().indexOf(q) !== -1) {
+					out.push({ kind: 'local', title: it[0], sub: s.name, href: it[1], section: s.id });
+				}
+			});
 		});
 		return out;
 	}
 
+	function render_results() {
+		if (!items.length) { box.innerHTML = '<div class="none">No matches. Try a different word.</div>'; }
+		else {
+			box.innerHTML = items.map(function (it, i) {
+				return '<button class="r' + (i === active ? ' act' : '') + '" data-i="' + i + '"><span class="t">' + esc(it.title) + '</span><span class="d">' + esc(it.sub) + '</span></button>';
+			}).join('');
+			box.querySelectorAll('.r').forEach(function (b) {
+				b.addEventListener('mousedown', function (e) { e.preventDefault(); openTarget(items[parseInt(b.getAttribute('data-i'), 10)]); });
+			});
+		}
+		box.classList.add('show');
+	}
+
 	function remoteMatches(q, mySeq) {
-		var url = "/api/method/frappe.utils.global_search.search?text=" + encodeURIComponent(q) + "&limit=10";
-		return fetch(url, { credentials: "same-origin", headers: { Accept: "application/json" } })
+		fetch('/api/method/frappe.utils.global_search.search?text=' + encodeURIComponent(q) + '&limit=10',
+			{ credentials: 'same-origin', headers: { Accept: 'application/json' } })
 			.then(function (r) { return r.json(); })
 			.then(function (d) {
 				if (mySeq !== seq) { return; }
 				var rows = (d.message || []).map(function (r) {
-					var route = r.route && r.route.indexOf("/app") === 0 ? r.route
-						: "/app/" + (r.doctype || "").toLowerCase().replace(/ /g, "-") + "/" + encodeURIComponent(r.name || "");
-					return { kind: "remote", route: route, title: r.title || r.name, sub: r.doctype || "" };
+					var href = r.route && r.route.indexOf('/app') === 0 ? r.route
+						: '/app/' + (r.doctype || '').toLowerCase().replace(/ /g, '-') + '/' + encodeURIComponent(r.name || '');
+					return { kind: 'remote', title: r.title || r.name, sub: r.doctype || '', href: href };
 				});
 				items = items.concat(rows);
-				render();
+				render_results();
 			})
 			.catch(function () {
 				if (mySeq !== seq) { return; }
-				if (!items.length) { box.innerHTML = '<div class="none">Search is not available right now.</div>'; box.classList.add("show"); }
+				if (!items.length) { box.innerHTML = '<div class="none">Search is not available right now.</div>'; box.classList.add('show'); }
 			});
 	}
 
-	function render() {
-		if (!items.length) {
-			box.innerHTML = '<div class="none">No matches. Try a different word.</div>';
-		} else {
-			box.innerHTML = items.map(function (it, i) {
-				return '<button class="r' + (i === active ? ' act' : '') + '" data-i="' + i + '">' +
-					'<span class="t">' + esc(it.title) + '</span><span class="d">' + esc(it.sub) + '</span></button>';
-			}).join("");
-			box.querySelectorAll(".r").forEach(function (b) {
-				b.addEventListener("mousedown", function (e) { e.preventDefault(); pick(parseInt(b.getAttribute("data-i"), 10)); });
-			});
-		}
-		box.classList.add("show");
-	}
-
-	function pick(i) {
-		var it = items[i];
-		if (!it) { return; }
-		if (it.kind === "local") { openLocal(it.el); } else { openRoute(it.route, it.title); }
-	}
-
-	function run() {
-		var q = input.value.trim();
+	function runSearch() {
+		var q = input.value.trim().toLowerCase();
 		var mySeq = ++seq;
-		if (q.length < 2) { box.classList.remove("show"); items = []; return; }
+		if (q.length < 2) { box.classList.remove('show'); items = []; return; }
 		items = localMatches(q);
 		active = -1;
-		render();
+		render_results();
 		remoteMatches(q, mySeq);
 	}
 
-	input.addEventListener("input", function () {
-		clearTimeout(timer);
-		timer = setTimeout(run, 180);
+	input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(runSearch, 180); });
+	input.addEventListener('keydown', function (e) {
+		if (e.key === 'ArrowDown') { active = Math.min(active + 1, items.length - 1); render_results(); e.preventDefault(); }
+		else if (e.key === 'ArrowUp') { active = Math.max(active - 1, 0); render_results(); e.preventDefault(); }
+		else if (e.key === 'Enter') { if (items.length) { openTarget(items[active >= 0 ? active : 0]); } e.preventDefault(); }
+		else if (e.key === 'Escape') { box.classList.remove('show'); input.blur(); }
 	});
-	input.addEventListener("keydown", function (e) {
-		if (e.key === "ArrowDown") { active = Math.min(active + 1, items.length - 1); render(); e.preventDefault(); }
-		else if (e.key === "ArrowUp") { active = Math.max(active - 1, 0); render(); e.preventDefault(); }
-		else if (e.key === "Enter") { pick(active >= 0 ? active : 0); e.preventDefault(); }
-		else if (e.key === "Escape") { box.classList.remove("show"); input.blur(); }
-	});
-	input.addEventListener("focus", function () { if (items.length) { box.classList.add("show"); } });
-	input.addEventListener("blur", function () { setTimeout(function () { box.classList.remove("show"); }, 150); });
-})();
-</script>
-<nav class="m-bottom"><a href="/pupa-hr" class="on"><span class="ico">&#9728;</span>Today</a><a href="/app/employee-checkin"><span class="ico">&#10140;</span>Check-in</a><a href="/app/attendance-request"><span class="ico">&#8801;</span>Requests</a><button id="m-more"><span class="ico">&#8943;</span>More</button></nav>
-<script>
-(function () {
-	var more = document.getElementById("m-more");
-	var close = document.getElementById("m-close");
-	more.addEventListener("click", function () { document.body.classList.add("sheet-open"); });
-	close.addEventListener("click", function () { document.body.classList.remove("sheet-open"); });
-	document.querySelectorAll(".sub-link").forEach(function (a) {
-		a.addEventListener("click", function () { document.body.classList.remove("sheet-open"); });
-	});
-	fetch("/api/method/pupa_hr_app.home.header", { credentials: "same-origin", headers: { Accept: "application/json" } })
+	input.addEventListener('focus', function () { if (items.length) { box.classList.add('show'); } });
+	input.addEventListener('blur', function () { setTimeout(function () { box.classList.remove('show'); }, 150); });
+
+	// On phones the search bar sits in the top bar, right after "HR App"
+	function placeSearch() {
+		var sw = document.querySelector('.search-wrap');
+		if (mq.matches) { document.querySelector('.mbrand').insertAdjacentElement('afterend', sw); }
+		else { var top = document.querySelector('.topbar'); top.insertBefore(sw, top.firstChild); }
+	}
+	if (mq.addEventListener) { mq.addEventListener('change', placeSearch); } else { mq.addListener(placeSearch); }
+
+	// Phone: More opens the sidebar as a sheet
+	$('m-more').onclick = function () { document.body.classList.add('sheet-open'); };
+	$('m-close').onclick = closeSheet;
+	$('m-today').onclick = function () { go('home'); };
+
+	// Greeting and name at the bottom of the sidebar
+	function initials(name) {
+		var p = (name || '').trim().split(/\s+/);
+		return ((p[0] || '')[0] || '') + ((p[1] || '')[0] || '');
+	}
+	fetch('/api/method/pupa_hr_app.home.header', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
 		.then(function (r) { return r.json(); })
 		.then(function (res) {
-			var name = (res.message && res.message.name) || "";
-			var parts = name.trim().split(/\s+/);
-			var initials = ((parts[0] || "")[0] || "") + ((parts[1] || "")[0] || "");
-			document.getElementById("m-avatar").textContent = (initials || "?").toUpperCase();
+			var m = res.message || {};
+			var name = m.name || 'there';
+			var first = name.split(' ')[0];
+			var ini = (initials(name) || '?').toUpperCase();
+			$('hello').textContent = 'Hello ' + first + '.';
+			$('foot-av').textContent = ini;
+			$('m-av').textContent = ini;
+			var parts = [];
+			if (m.branch) { parts.push(m.branch); }
+			if (m.start && m.end) { parts.push(m.start + ' to ' + m.end); }
+			$('meta').textContent = parts.join(' \u00b7 ') || 'No branch or shift assigned yet';
 		})
-		.catch(function () {});
+		.catch(function () { $('meta').textContent = 'Could not load your details'; });
+
+	placeSearch();
+	render(location.hash.slice(1) || 'home');
 })();
 </script>
 </body>

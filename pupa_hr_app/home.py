@@ -113,5 +113,10 @@ SECTION_ROLES = {
 @frappe.whitelist()
 def sections():
 	"""Sidebar sections the logged-in user may see. Display only; data access is set by the permissions."""
-	roles = set(frappe.get_roles())
-	return [sid for sid, need in SECTION_ROLES.items() if roles & need]
+	all_ids = list(SECTION_ROLES.keys())
+	try:
+		roles = set(frappe.get_roles())
+		return [sid for sid in all_ids if roles & SECTION_ROLES[sid]]
+	except Exception:
+		frappe.log_error(title="Pupa HR sections")
+		return all_ids

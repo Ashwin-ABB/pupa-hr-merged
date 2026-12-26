@@ -422,7 +422,7 @@ render(location.hash.slice(1) || 'home');
 	setInterval(function () {
 		if (!allowed) { return; }
 		document.querySelectorAll('.nav-btn[data-id]').forEach(function (b) {
-			b.style.display = allowed.indexOf(b.getAttribute('data-id')) === -1 ? 'none' : '';
+			b.style.display = b.getAttribute('data-id') !== 'home' && allowed.indexOf(b.getAttribute('data-id')) === -1 ? 'none' : '';
 		});
 	}, 300);
 })();

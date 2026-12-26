@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Colleagues</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --red:#E31E24; --ink:#101828; --muted:#667085; --line:#EAECF0; --bg:#F5F6F8; --tint:#FDECEC; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:'DM Sans', system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+header.top { position:sticky; top:0; z-index:50; background:#fff; border-bottom:1px solid var(--line); padding:12px 16px; display:flex; align-items:center; gap:14px; }
+.brand { display:flex; align-items:center; gap:10px; flex:0 0 auto; }
+.logo { height:30px; width:auto; }
+.brand b { font-size:16px; }
+.search { flex:1; min-width:0; }
+.search input { width:100%; height:44px; border:1px solid #D0D5DD; border-radius:12px; padding:0 14px; font:400 15px 'DM Sans', sans-serif; outline:none; }
+.search input:focus { border-color:var(--red); box-shadow:0 0 0 3px rgba(227,30,36,.12); }
+.back { background:var(--red); color:#fff; text-decoration:none; padding:10px 14px; border-radius:10px; font-weight:600; font-size:14px; white-space:nowrap; }
+nav.tabs { display:flex; gap:24px; padding:0 16px; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:72px; z-index:40; }
+nav.tabs button { background:none; border:0; padding:14px 0 12px; font:600 15px 'DM Sans', sans-serif; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; }
+nav.tabs button.on { color:var(--red); border-bottom-color:var(--red); }
+.wrap { padding:16px; max-width:1200px; margin:0 auto; }
+.letter { font-weight:700; color:var(--muted); font-size:13px; margin:18px 4px 10px; }
+.grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; }
+@media (min-width:720px) { .grid { grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px; } }
+.person { position:relative; aspect-ratio:1/1.05; border-radius:6px; overflow:hidden; background:#E4E7EC; cursor:pointer; border:0; padding:0; text-align:left; }
+.person img, .person .ph { width:100%; height:100%; object-fit:cover; display:block; }
+.ph { display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:700; color:var(--red); background:var(--tint); }
+.person .cap { position:absolute; left:0; right:0; bottom:0; padding:22px 8px 8px; background:linear-gradient(transparent, rgba(0,0,0,.72)); color:#fff; }
+.person .nm { font-weight:700; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.person .ds { font-size:11px; opacity:.9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dept-row { display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:10px; cursor:pointer; font:inherit; width:100%; text-align:left; color:inherit; }
+.dept-row b { font-size:15px; }
+.dept-row span { color:var(--muted); font-size:13px; background:#F2F4F7; border-radius:999px; padding:4px 12px; }
+.empty { color:var(--muted); padding:32px 8px; text-align:center; }
+#err { display:none; background:#FEE4E2; color:#B42318; padding:10px 14px; border-radius:10px; margin:12px 0; }
+.sheet { position:fixed; inset:0; background:rgba(16,24,40,.45); z-index:100; display:none; }
+.sheet.show { display:block; }
+.sheet-card { position:absolute; inset:0; background:#fff; overflow-y:auto; }
+@media (min-width:720px) { .sheet-card { top:6%; bottom:6%; left:50%; transform:translateX(-50%); width:560px; border-radius:20px; inset:auto; } }
+.sheet-close { position:absolute; top:14px; left:14px; width:40px; height:40px; border-radius:999px; border:1px solid var(--line); background:#fff; font-size:20px; cursor:pointer; z-index:2; }
+.pf-head { text-align:center; padding:64px 20px 18px; }
+.pf-photo { width:150px; height:150px; border-radius:22px; object-fit:cover; display:inline-flex; align-items:center; justify-content:center; font-size:48px; }
+img.pf-photo { display:block; margin:0 auto; }
+.pf-name { font-size:24px; font-weight:700; margin:14px 0 4px; }
+.pf-sub { color:var(--muted); font-size:14px; }
+.actions { display:flex; justify-content:center; gap:14px; margin:18px 0 6px; }
+.actions a, .actions button { width:56px; height:56px; border-radius:16px; display:flex; align-items:center; justify-content:center; background:var(--tint); color:var(--red); text-decoration:none; border:0; cursor:pointer; font-size:20px; }
+.actions .wa { background:#E7F8EE; color:#15803D; }
+.actions .fav.on { background:#FEF0C7; color:#B54708; }
+.pf-tabs { display:flex; justify-content:center; gap:26px; border-bottom:1px solid var(--line); margin-top:10px; }
+.pf-tabs button { background:none; border:0; padding:12px 0; font:600 15px 'DM Sans', sans-serif; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; }
+.pf-tabs button.on { color:var(--red); border-bottom-color:var(--red); }
+.pf-body { padding:14px 20px 40px; max-width:620px; margin:0 auto; }
+.pf-h { font-size:16px; font-weight:700; margin:18px 0 10px; }
+.row { display:flex; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid #F2F4F7; font-size:14px; }
+.row .k { color:var(--muted); }
+.row .v { font-weight:600; text-align:right; word-break:break-word; }
+.row .v a { color:var(--ink); }
+.mgr { display:flex; align-items:center; gap:14px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px; margin-top:8px; cursor:pointer; }
+.mgr img, .mgr .ph { width:52px; height:52px; border-radius:12px; object-fit:cover; flex:0 0 52px; font-size:18px; }
+.mgr .n { font-weight:700; font-size:15px; }
+.mgr .d { color:var(--muted); font-size:13px; margin-top:2px; }
+</style>
+</head>
+<body>
+<header class="top">
+	<div class="brand"><img class="logo" src="/assets/pupa_hr_app/images/logo.png" alt="Pupa"><b>Colleagues</b></div>
+	<div class="search"><input type="search" id="q" placeholder="Search Colleagues" autocomplete="off"></div>
+	<a class="back" href="/pupa-hr">Pupa HR</a>
+</header>
+<nav class="tabs">
+	<button data-tab="favourites">Favourites</button>
+	<button data-tab="colleagues" class="on">Colleagues</button>
+	<button data-tab="departments">Departments</button>
+</nav>
+<main class="wrap">
+	<div id="err"></div>
+	<div id="view"></div>
+</main>
+<div class="sheet" id="sheet">
+	<div class="sheet-card">
+		<button class="sheet-close" id="sheet-close" aria-label="Close">&times;</button>
+		<div id="profile"></div>
+	</div>
+</div>
+<script>
+(function () {
+	var API = "/api/method/pupa_hr_app.colleagues_api.";
+	var state = { tab: "colleagues", q: "", dept: "", seq: 0, timer: null };
+	var FAV_KEY = "colleagues_favourites";
+	var favs = [];
+	try { favs = JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch (e) { favs = []; }
+
+	function $(id) { return document.getElementById(id); }
+	function esc(t) { var d = document.createElement("div"); d.textContent = t == null ? "" : t; return d.innerHTML; }
+	function initials(n) { var p = (n || "").trim().split(/\s+/); return ((((p[0] || "")[0]) || "") + (((p[1] || "")[0]) || "")).toUpperCase() || "?"; }
+	function photo(img, name, cls) {
+		if (img) { return '<img class="' + (cls || "") + '" src="' + esc(img) + '" alt="">'; }
+		return '<div class="ph ' + (cls || "") + '">' + esc(initials(name)) + "</div>";
+	}
+	function call(method, params) {
+		var qs = new URLSearchParams(params || {}).toString();
+		return fetch(API + method + (qs ? "?" + qs : ""), { credentials: "same-origin", headers: { Accept: "application/json" } })
+			.then(function (r) { return r.json().then(function (d) { if (!r.ok) { throw new Error("Could not load. Please try again."); } return d.message; }); });
+	}
+	function fail(e) { $("err").textContent = (e && e.message) || "Could not load."; $("err").style.display = "block"; }
+	function clearErr() { $("err").style.display = "none"; }
+
+	function card(p) {
+		return '<button class="person" data-name="' + esc(p.name) + '">' + photo(p.image, p.employee_name, "") +
+			'<div class="cap"><div class="nm">' + esc(p.employee_name) + '</div><div class="ds">' + esc(p.designation || p.department || "") + "</div></div></button>";
+	}
+	function grid(list) {
+		if (!list || !list.length) { return '<div class="empty">No colleagues found.</div>'; }
+		var by = {};
+		list.forEach(function (p) { var L = (p.employee_name || "?").charAt(0).toUpperCase(); (by[L] = by[L] || []).push(p); });
+		return Object.keys(by).sort().map(function (L) {
+			return '<div class="letter">' + esc(L) + '</div><div class="grid">' + by[L].map(card).join("") + "</div>";
+		}).join("");
+	}
+
+	function setTab(t) {
+		state.tab = t;
+		document.querySelectorAll("nav.tabs button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === t); });
+		clearErr();
+		if (t === "favourites") { $("view").innerHTML = favs.length ? grid(favs) : '<div class="empty">Star a colleague to keep them here.</div>'; }
+		else if (t === "departments") { renderDepartments(); }
+		else { renderColleagues(); }
+	}
+
+	function renderColleagues() {
+		var seq = ++state.seq;
+		$("view").innerHTML = '<div class="empty">Loading colleagues...</div>';
+		call("search", { q: state.q, department: state.dept, limit: 200 })
+			.then(function (rows) {
+				if (seq !== state.seq) { return; }
+				var head = state.dept ? '<button class="dept-row" data-clear="1"><b>' + esc(state.dept) + '</b><span>Clear</span></button>' : "";
+				$("view").innerHTML = head + grid(rows);
+			})
+			.catch(fail);
+	}
+
+	function renderDepartments() {
+		$("view").innerHTML = '<div class="empty">Loading departments...</div>';
+		call("departments")
+			.then(function (rows) {
+				$("view").innerHTML = (rows || []).map(function (d) {
+					return '<button class="dept-row" data-dept="' + esc(d.department) + '"><b>' + esc(d.department) + '</b><span>' + d.count + "</span></button>";
+				}).join("") || '<div class="empty">No departments yet.</div>';
+			})
+			.catch(fail);
+	}
+
+	function openProfile(name) {
+		$("sheet").classList.add("show");
+		$("profile").innerHTML = '<div class="empty">Loading...</div>';
+		call("profile", { employee: name })
+			.then(renderProfile)
+			.catch(function (e) { $("profile").innerHTML = '<div class="empty">' + esc(e.message) + "</div>"; });
+	}
+
+	function row(k, v) { return '<div class="row"><span class="k">' + esc(k) + '</span><span class="v">' + v + "</span></div>"; }
+
+	function renderProfile(res) {
+		var e = res.employee, m = res.manager, peers = res.peers || [];
+		var isFav = favs.some(function (f) { return f.name === e.name; });
+		var digits = (e.cell_number || "").replace(/\D/g, "");
+		if (digits.length === 10) { digits = "91" + digits; }
+		var mail = e.company_email ? '<a href="mailto:' + esc(e.company_email) + '" title="Email">&#9993;</a>' : "";
+		var tel = e.cell_number ? '<a href="tel:' + esc(e.cell_number) + '" title="Call">&#9742;</a>' : "";
+		var wa = digits ? '<a class="wa" href="https://wa.me/' + digits + '" target="_blank" title="WhatsApp">&#128172;</a>' : "";
+		var star = '<button class="fav' + (isFav ? " on" : "") + '" id="fav" title="Favourite">' + (isFav ? "&#9733;" : "&#9734;") + "</button>";
+
+		var about = row("Designation", esc(e.designation || "-")) +
+			row("Employee ID", esc(e.employee_number || e.name)) +
+			row("Department", esc(e.department || "-")) +
+			row("Branch", esc(e.branch || "-")) +
+			row("Mobile", e.cell_number ? '<a href="tel:' + esc(e.cell_number) + '">' + esc(e.cell_number) + "</a>" : "-") +
+			row("Email", e.company_email ? '<a href="mailto:' + esc(e.company_email) + '">' + esc(e.company_email) + "</a>" : "-");
+
+		var mgr = m ? '<div class="mgr" data-name="' + esc(e.reports_to) + '">' + photo(m.image, m.employee_name, "") +
+			'<div><div class="n">' + esc(m.employee_name) + '</div><div class="d">' + esc(m.designation || "") + "</div></div></div>"
+			: '<div class="empty" style="padding:10px 0">No reporting manager set.</div>';
+
+		var deptHtml = '<div class="pf-h">' + esc(e.department || "Department") + " (" + peers.length + ")</div>" +
+			(peers.length ? '<div class="grid">' + peers.map(card).join("") + "</div>" : '<div class="empty">No other colleagues in this department.</div>');
+		var aboutHtml = '<div class="pf-h">Reporting to</div>' + mgr + '<div class="pf-h">About</div>' + about;
+
+		$("profile").innerHTML =
+			'<div class="pf-head">' + photo(e.image, e.employee_name, "pf-photo") +
+			'<div class="pf-name">' + esc(e.employee_name) + '</div><div class="pf-sub">' + esc(e.designation || "") + (e.department ? " \u00b7 " + esc(e.department) : "") + "</div>" +
+			'<div class="actions">' + mail + tel + wa + star + "</div></div>" +
+			'<div class="pf-tabs"><button class="on" data-pt="about">Profile</button><button data-pt="dept">Department</button></div>' +
+			'<div class="pf-body" id="pf-body">' + aboutHtml + "</div>";
+
+		$("profile").querySelectorAll("[data-pt]").forEach(function (b) {
+			b.onclick = function () {
+				$("profile").querySelectorAll("[data-pt]").forEach(function (x) { x.classList.toggle("on", x === b); });
+				$("pf-body").innerHTML = b.getAttribute("data-pt") === "dept" ? deptHtml : aboutHtml;
+			};
+		});
+		$("fav").onclick = function () { toggleFav(e); };
+	}
+
+	function toggleFav(e) {
+		var i = favs.findIndex(function (f) { return f.name === e.name; });
+		if (i >= 0) { favs.splice(i, 1); } else { favs.push({ name: e.name, employee_name: e.employee_name, designation: e.designation, department: e.department, image: e.image }); }
+		try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (err) {}
+		var on = i < 0;
+		$("fav").classList.toggle("on", on);
+		$("fav").innerHTML = on ? "&#9733;" : "&#9734;";
+	}
+
+	document.querySelectorAll("nav.tabs button").forEach(function (b) {
+		b.onclick = function () { state.dept = ""; setTab(b.getAttribute("data-tab")); };
+	});
+	$("view").addEventListener("click", function (ev) {
+		var p = ev.target.closest(".person, .mgr");
+		if (p) { openProfile(p.getAttribute("data-name")); return; }
+		var d = ev.target.closest("[data-dept]");
+		if (d) { state.dept = d.getAttribute("data-dept"); state.q = ""; $("q").value = ""; setTab("colleagues"); return; }
+		if (ev.target.closest("[data-clear]")) { state.dept = ""; renderColleagues(); }
+	});
+	$("profile").addEventListener("click", function (ev) {
+		var p = ev.target.closest(".person, .mgr");
+		if (p && p.getAttribute("data-name")) { openProfile(p.getAttribute("data-name")); }
+	});
+	$("sheet-close").onclick = function () { $("sheet").classList.remove("show"); };
+	$("sheet").addEventListener("click", function (ev) { if (ev.target === $("sheet")) { $("sheet").classList.remove("show"); } });
+	$("q").addEventListener("input", function () {
+		clearTimeout(state.timer);
+		state.timer = setTimeout(function () {
+			state.q = $("q").value.trim();
+			state.dept = "";
+			if (state.tab !== "colleagues") { setTab("colleagues"); } else { renderColleagues(); }
+		}, 250);
+	});
+
+	setTab("colleagues");
+})();
+</script>
+</body>
+</html>

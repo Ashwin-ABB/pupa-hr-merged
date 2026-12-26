@@ -37,7 +37,7 @@ def run(dry_run=True):
 				if not dry_run:
 					add_permission(dt, role, 0)
 					if role == ESS: frappe.db.set_value("Custom DocPerm", {"parent": dt, "role": role, "permlevel": 0}, "if_owner", 1)
-					for p in ("read", "write", "create"):
+					for p in (("read",) if dt == "Holiday List" and role == ESS else ("read", "write", "create")):
 						update_permission_property(dt, role, 0, p, 1)
 		for rp in cfg["reports"]:
 			if not frappe.db.exists("Report", rp):

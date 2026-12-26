@@ -64,6 +64,12 @@ img.pf-photo { display:block; margin:0 auto; }
 .mgr img, .mgr .ph { width:52px; height:52px; border-radius:12px; object-fit:cover; flex:0 0 52px; font-size:18px; }
 .mgr .n { font-weight:700; font-size:15px; }
 .mgr .d { color:var(--muted); font-size:13px; margin-top:2px; }
+
+@media (min-width: 720px) {
+	.sheet { display:none; align-items:center; justify-content:center; }
+	.sheet.show { display:flex; }
+	.sheet-card { position:relative; inset:auto; margin:0; top:auto; bottom:auto; left:auto; right:auto; transform:none; width:560px; max-width:92vw; height:88vh; border-radius:20px; overflow-y:auto; }
+}
 </style>
 </head>
 <body>

@@ -1,0 +1,3 @@
+
+[post_model_sync]
+pupa_hr_app.patches.v1_0.pms_permissions

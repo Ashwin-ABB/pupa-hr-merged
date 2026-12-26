@@ -38,7 +38,7 @@ permission_query_conditions = {
 add_to_apps_screen = [
 	{
 		"name": "pupa_hr_app",
-		"logo": "/assets/pupa_hr_app/images/logo.png",
+		"logo": "/assets/pupa_hr_app/images/hr-app.png",
 		"title": "Pupa HR",
 		"route": "/pupa-hr",
 		"has_permission": "pupa_hr_app.apps_screen.has_access",

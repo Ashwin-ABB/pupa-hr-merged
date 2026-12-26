@@ -44,3 +44,9 @@ add_to_apps_screen = [
 		"has_permission": "pupa_hr_app.apps_screen.has_access",
 	},
 ]
+
+doc_events = {
+	"Employee": {
+		"on_update": "pupa_hr_app.roles.sync_pms_roles",
+	}
+}

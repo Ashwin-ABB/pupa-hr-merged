@@ -412,5 +412,20 @@ h1 { font-size:34px; letter-spacing:-.02em; margin:8px 0 6px; font-weight:700; }
 render(location.hash.slice(1) || 'home');
 })();
 </script>
+<script>
+(function () {
+	var allowed = null;
+	fetch('/api/method/pupa_hr_app.home.sections', { credentials: 'same-origin', headers: { Accept: 'application/json' } })
+		.then(function (r) { return r.json(); })
+		.then(function (res) { allowed = res.message || []; })
+		.catch(function () { allowed = null; });
+	setInterval(function () {
+		if (!allowed) { return; }
+		document.querySelectorAll('.nav-btn[data-id]').forEach(function (b) {
+			b.style.display = allowed.indexOf(b.getAttribute('data-id')) === -1 ? 'none' : '';
+		});
+	}, 300);
+})();
+</script>
 </body>
 </html>

@@ -97,3 +97,21 @@ def stats():
 		"avg_workday": _safe(avg_workday),
 		"leave_balance": _safe(leave_balance),
 	}
+
+
+# Which roles can see each sidebar section (matches the permissions script)
+SECTION_ROLES = {
+	"hr": {"Employee Self Service", "HR Manager", "HR User"},
+	"payroll": {"HR Manager", "HR User"},
+	"hire": {"HR Manager", "HR User"},
+	"service": {"Employee Self Service", "HR Manager", "HR User"},
+	"ho": {"HO PMS User", "HR Manager", "HR User"},
+	"sales": {"Sales PMS User", "HR Manager", "MIS"},
+}
+
+
+@frappe.whitelist()
+def sections():
+	"""Sidebar sections the logged-in user may see. Display only; data access is set by the permissions."""
+	roles = set(frappe.get_roles())
+	return [sid for sid, need in SECTION_ROLES.items() if roles & need]

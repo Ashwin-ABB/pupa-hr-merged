@@ -1,4 +1,4 @@
 [pre_model_sync]
 
 [post_model_sync]
-pupa_hr_app.fixtures.excel_import_scripts.ensure_excel_import_scripts
+pupa_hr_app.patches.v1_0.hr_setup

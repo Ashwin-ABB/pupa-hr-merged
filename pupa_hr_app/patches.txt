@@ -1,4 +1,5 @@
 [pre_model_sync]
 
 [post_model_sync]
+pupa_hr_app.patches.v1_1.client_scripts_setup
 pupa_hr_app.patches.v1_0.hr_setup

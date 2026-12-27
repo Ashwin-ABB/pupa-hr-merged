@@ -137,33 +137,28 @@ def checkin_state():
 
 @frappe.whitelist(methods=["POST"])
 def checkin_submit(latitude=None, longitude=None, file_url=None):
-    """Create today's check-in or check-out for the logged-in employee. The log type is decided here."""
-    emp = frappe.db.get_value("Employee", {"user_id": frappe.session.user, "status": "Active"},
-        ["name", "employee_name"], as_dict=True)
-    if not emp:
-        frappe.throw("No active employee record is linked to your login.")
-    log_type = "OUT" if checkin_state() == "IN" else "IN"
-    meta = frappe.get_meta("Employee Checkin")
-    doc = frappe.new_doc("Employee Checkin")
-    doc.employee = emp.name
-    if meta.has_field("employee_name"):
-        doc.employee_name = emp.employee_name
-    doc.log_type = log_type
-    doc.time = now_datetime()
-    for f in meta.fields:
-        label = (f.label or "").strip().lower()
-        if label == "latitude" and latitude:
-            doc.set(f.fieldname, latitude)
-        elif label == "longitude" and longitude:
-            doc.set(f.fieldname, longitude)
-    if file_url:
-        photo = None
-        for f in meta.fields:
-            if f.fieldtype in ("Attach", "Attach Image") and (f.label or "").strip().lower() in ("selfie", "check-in photo", "take selfie"):
-                photo = f.fieldname
-                break
-        if not photo:
-            frappe.throw("No selfie field was found on Employee Checkin.")
-        doc.set(photo, file_url)
-    doc.insert(ignore_permissions=True)
-    return {"log_type": log_type, "time": str(doc.time)}
+	"""Create today's check-in or check-out for the logged-in employee. Runs the same face match as the Desk form."""
+	from pupa_hr_app.face_checkin.verify import validate_checkin_face
+
+	emp = frappe.db.get_value("Employee", {"user_id": frappe.session.user, "status": "Active"},
+		["name", "employee_name"], as_dict=True)
+	if not emp:
+		frappe.throw("No active employee record is linked to your login.")
+	if not file_url:
+		frappe.throw("Please take a selfie before checking in.")
+
+	log_type = "OUT" if checkin_state() == "IN" else "IN"
+	doc = frappe.new_doc("Employee Checkin")
+	doc.employee = emp.name
+	doc.employee_name = emp.employee_name
+	doc.log_type = log_type
+	doc.time = now_datetime()
+	doc.fc_photo = file_url
+	doc.latitude = float(latitude) if latitude else None
+	doc.longitude = float(longitude) if longitude else None
+
+	# Run the face match now, so Match Status and Match Score are always filled
+	validate_checkin_face(doc)
+	doc.insert(ignore_permissions=True)
+	return {"log_type": log_type, "time": str(doc.time), "match_status": doc.fc_match_status,
+		"match_score": doc.fc_match_score}

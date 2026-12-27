@@ -50,3 +50,15 @@ doc_events = {
 		"on_update": "pupa_hr_app.roles.sync_pms_roles",
 	}
 }
+
+# Employee personal fields, kept in code (created or updated on migrate)
+fixtures = [
+	{
+		"dt": "Custom Field",
+		"filters": [["name", "in", [
+			"Employee-custom_aadhar_number",
+			"Employee-custom_father_name",
+			"Employee-custom_religion",
+		]]],
+	},
+]

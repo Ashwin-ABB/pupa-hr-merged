@@ -226,7 +226,7 @@ h1 { font-size:34px; letter-spacing:-.02em; margin:8px 0 6px; font-weight:700; }
 		$('view').innerHTML =
 			'<div class="hdr"><div class="kicker">' + esc(d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })) + '</div>' +
 			'<h1>My Workspace</h1><p class="sub">Your everyday HR actions</p></div>' +
-			'<div class="quick"><a class="btn-outline" href="/app/holiday-list">Holiday list</a><a class="btn-primary" href="/app/employee-checkin">Check in</a><a class="btn-outline" href="/colleagues">Colleagues</a></div>' +
+			'<div class="quick"><a class="btn-outline" href="/app/holiday-list">Holiday list</a><a class="btn-primary" id="pupa-checkin" href="#">Check in</a><a class="btn-outline" href="/colleagues">Colleagues</a></div>' +
 			'<div class="stats" id="stats"></div>' + '<p class="sub">Choose a section on the left to see its forms and reports.</p>';
 	}
 
@@ -425,6 +425,21 @@ render(location.hash.slice(1) || 'home');
 			b.style.display = b.getAttribute('data-id') !== 'home' && allowed.indexOf(b.getAttribute('data-id')) === -1 ? 'none' : '';
 		});
 	}, 300);
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('pupa-checkin');
+  if (!btn) { return; }
+  function setLabel(log) { btn.textContent = log === 'IN' ? 'Check Out' : 'Check in'; }
+  fetch('/api/method/pupa_hr_app.home.checkin_state', { credentials: 'same-origin' })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { setLabel(j.message); })
+    .catch(function () {});
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.location.href = '/app/employee-checkin?pupa_checkin=1';
+  });
 })();
 </script>
 </body>

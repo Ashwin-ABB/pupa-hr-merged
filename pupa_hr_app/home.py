@@ -120,3 +120,16 @@ def sections():
 	except Exception:
 		frappe.log_error(title="Pupa HR sections")
 		return all_ids
+
+
+@frappe.whitelist()
+def checkin_state():
+	"""Today's last check-in log for the logged-in employee: 'IN', 'OUT' or None."""
+	emp = frappe.db.get_value("Employee", {"user_id": frappe.session.user}, "name")
+	if not emp:
+		return None
+	today = nowdate()
+	rows = frappe.get_all("Employee Checkin",
+		filters={"employee": emp, "time": ["between", [today + " 00:00:00", today + " 23:59:59"]]},
+		fields=["log_type"], order_by="time desc", limit_page_length=1)
+	return rows[0].log_type if rows else None

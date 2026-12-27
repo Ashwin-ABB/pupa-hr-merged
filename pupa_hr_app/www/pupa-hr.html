@@ -438,7 +438,7 @@ render(location.hash.slice(1) || 'home');
     .catch(function () {});
   btn.addEventListener('click', function (e) {
     e.preventDefault();
-    window.location.href = '/app/employee-checkin?pupa_checkin=1';
+    if (window.openPupaCheckin) { window.openPupaCheckin(); }
   });
 })();
 </script>
@@ -462,7 +462,7 @@ render(location.hash.slice(1) || 'home');
     else { el.appendChild(document.createTextNode(text)); }
   }
   function refresh() {
-    if (Date.now() - fetched > 60000) {
+    if (Date.now() - fetched > 60000 || window.__pupaCheckinDirty) { window.__pupaCheckinDirty = false;
       fetched = Date.now();
       fetch('/api/method/pupa_hr_app.home.checkin_state', { credentials: 'same-origin' })
         .then(function (r) { return r.json(); })
@@ -473,7 +473,7 @@ render(location.hash.slice(1) || 'home');
       el.dataset.pupaCheckin = '1';
       el.addEventListener('click', function (e) {
         e.preventDefault(); e.stopPropagation();
-        window.location.href = TARGET;
+        if (window.openPupaCheckin) { window.openPupaCheckin(); }
       });
     });
     var label = state === 'IN' ? 'Check Out' : 'Check in';
@@ -481,6 +481,72 @@ render(location.hash.slice(1) || 'home');
   }
   refresh();
   setInterval(refresh, 1000);
+})();
+</script>
+<script id="pupa-checkin-popup">
+(function () {
+  var RE = /^check[\s-]?(in|out)$/i;
+
+  function setLabels(text) {
+    Array.prototype.forEach.call(document.querySelectorAll('a,button,div,span,li'), function (el) {
+      if (!RE.test(el.textContent.trim())) { return; }
+      if (Array.prototype.some.call(el.children, function (c) { return RE.test(c.textContent.trim()); })) { return; }
+      var tn = Array.prototype.filter.call(el.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
+      if (tn.length) { tn[tn.length - 1].textContent = text; } else { el.appendChild(document.createTextNode(text)); }
+    });
+  }
+
+  function refreshLabel() {
+    window.__pupaCheckinDirty = true;
+    fetch('/api/method/pupa_hr_app.home.checkin_state', { credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { setLabels(j.message === 'IN' ? 'Check Out' : 'Check in'); })
+      .catch(function () {});
+  }
+
+  window.openPupaCheckin = function () {
+    if (document.getElementById('pupa-checkin-overlay')) { return; }
+    var wrap = document.createElement('div');
+    wrap.id = 'pupa-checkin-overlay';
+    wrap.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#fff;';
+
+    var frame = document.createElement('iframe');
+    frame.src = '/app/employee-checkin?pupa_checkin=1';
+    frame.style.cssText = 'width:100%;height:100%;border:0;';
+
+    var close = document.createElement('button');
+    close.textContent = '\u00d7';
+    close.setAttribute('aria-label', 'Close');
+    close.style.cssText = 'position:absolute;top:10px;right:14px;z-index:10000;width:40px;height:40px;border-radius:999px;border:1px solid #EAECF0;background:#fff;font-size:22px;cursor:pointer;';
+
+    wrap.appendChild(frame);
+    wrap.appendChild(close);
+    document.body.appendChild(wrap);
+
+    var timer = null, seenModal = false;
+    function done() {
+      if (timer) { clearInterval(timer); timer = null; }
+      if (wrap.parentNode) { wrap.parentNode.removeChild(wrap); }
+      refreshLabel();
+    }
+    close.onclick = done;
+
+    timer = setInterval(function () {
+      var d;
+      try { d = frame.contentDocument; } catch (e) { return; }
+      if (!d || !d.head || !d.body) { return; }
+      if (!d.getElementById('pupa-frame-style')) {
+        var st = d.createElement('style');
+        st.id = 'pupa-frame-style';
+        st.textContent = '.navbar,.page-head,.layout-side-section,.layout-main-section-wrapper{display:none !important;}' +
+                         'body{background:#fff !important;}';
+        d.head.appendChild(st);
+      }
+      var open = d.querySelector('.modal.show, .modal.in');
+      if (open) { seenModal = true; }
+      if (seenModal && !open) { done(); }
+    }, 300);
+  };
 })();
 </script>
 </body>

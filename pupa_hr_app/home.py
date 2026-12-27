@@ -1,5 +1,5 @@
 import frappe
-from frappe.utils import add_days, flt, getdate, nowdate
+from frappe.utils import add_days, flt, getdate, now_datetime, nowdate
 
 
 def _clock(td):
@@ -133,3 +133,37 @@ def checkin_state():
 		filters={"employee": emp, "time": ["between", [today + " 00:00:00", today + " 23:59:59"]]},
 		fields=["log_type"], order_by="time desc", limit_page_length=1)
 	return rows[0].log_type if rows else None
+
+
+@frappe.whitelist(methods=["POST"])
+def checkin_submit(latitude=None, longitude=None, file_url=None):
+    """Create today's check-in or check-out for the logged-in employee. The log type is decided here."""
+    emp = frappe.db.get_value("Employee", {"user_id": frappe.session.user, "status": "Active"},
+        ["name", "employee_name"], as_dict=True)
+    if not emp:
+        frappe.throw("No active employee record is linked to your login.")
+    log_type = "OUT" if checkin_state() == "IN" else "IN"
+    meta = frappe.get_meta("Employee Checkin")
+    doc = frappe.new_doc("Employee Checkin")
+    doc.employee = emp.name
+    if meta.has_field("employee_name"):
+        doc.employee_name = emp.employee_name
+    doc.log_type = log_type
+    doc.time = now_datetime()
+    for f in meta.fields:
+        label = (f.label or "").strip().lower()
+        if label == "latitude" and latitude:
+            doc.set(f.fieldname, latitude)
+        elif label == "longitude" and longitude:
+            doc.set(f.fieldname, longitude)
+    if file_url:
+        photo = None
+        for f in meta.fields:
+            if f.fieldtype in ("Attach", "Attach Image") and (f.label or "").strip().lower() in ("selfie", "check-in photo", "take selfie"):
+                photo = f.fieldname
+                break
+        if not photo:
+            frappe.throw("No selfie field was found on Employee Checkin.")
+        doc.set(photo, file_url)
+    doc.insert(ignore_permissions=True)
+    return {"log_type": log_type, "time": str(doc.time)}

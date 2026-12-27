@@ -62,3 +62,6 @@ fixtures = [
 		]]],
 	},
 ]
+
+# Employee: fill Reports to / L1 Manager from the selected manager emails
+doc_events.setdefault("Employee", {})["before_validate"] = "pupa_hr_app.employee_fields.fill_managers"

@@ -162,3 +162,41 @@ def checkin_submit(latitude=None, longitude=None, file_url=None):
 	doc.insert(ignore_permissions=True)
 	return {"log_type": log_type, "time": str(doc.time), "match_status": doc.fc_match_status,
 		"match_score": doc.fc_match_score}
+
+
+@frappe.whitelist()
+def excel_template(doctype):
+	"""Blank Excel import template: parent columns on the first sheet, each child table on its own sheet."""
+	import io
+	from openpyxl import Workbook
+	from openpyxl.styles import Font
+
+	if not frappe.has_permission(doctype, "create"):
+		frappe.throw("You do not have permission to import into this doctype.", frappe.PermissionError)
+
+	skip = {"Section Break", "Column Break", "Tab Break", "HTML", "Button", "Image", "Fold", "Heading"}
+
+	def columns(fields):
+		return [f for f in fields if f.fieldtype not in skip and f.fieldname and f.label]
+
+	meta = frappe.get_meta(doctype)
+	wb = Workbook()
+	ws = wb.active
+	ws.title = doctype[:31]
+	ws.append([f.label for f in columns(meta.fields)])
+	for cell in ws[1]:
+		cell.font = Font(bold=True)
+
+	for f in meta.fields:
+		if f.fieldtype == "Table" and f.options:
+			child = frappe.get_meta(f.options)
+			sheet = wb.create_sheet(title=(f.label or f.options)[:31])
+			sheet.append([c.label for c in columns(child.fields)])
+			for cell in sheet[1]:
+				cell.font = Font(bold=True)
+
+	buf = io.BytesIO()
+	wb.save(buf)
+	frappe.response["type"] = "download"
+	frappe.response["filename"] = doctype.replace(" ", "_") + "_template.xlsx"
+	frappe.response["filecontent"] = buf.getvalue()

@@ -11,9 +11,7 @@ LIST_JS = """frappe.listview_settings['DT'] = frappe.listview_settings['DT'] || 
             frappe.new_doc('Data Import', { reference_doctype: 'DT', import_type: 'Insert New Records' });
         });
         lv.page.add_inner_button(__('Download Template'), function () {
-            window.open(frappe.urllib.get_full_url(
-                '/api/method/frappe.core.doctype.data_import.data_import.download_template?doctype=' +
-                encodeURIComponent('DT') + '&file_type=Excel&export_records=blank_template'));
+            window.open('/api/method/pupa_hr_app.home.excel_template?doctype=' + encodeURIComponent('DT'));
         });
     };
 })();

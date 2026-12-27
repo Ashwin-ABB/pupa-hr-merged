@@ -442,5 +442,46 @@ render(location.hash.slice(1) || 'home');
   });
 })();
 </script>
+<script id="pupa-checkin-bottom">
+(function () {
+  var TARGET = '/app/employee-checkin?pupa_checkin=1';
+  var state = null, fetched = 0;
+  function isLabel(t) { return /^check[\s-]?(in|out)$/i.test(t); }
+  function leaves() {
+    return Array.prototype.filter.call(document.querySelectorAll('a,button,div,span,li'), function (el) {
+      if (el.id === 'pupa-checkin' || el.dataset.pupaCheckin) { return false; }
+      if (!isLabel(el.textContent.trim())) { return false; }
+      return !Array.prototype.some.call(el.children, function (c) { return isLabel(c.textContent.trim()); });
+    });
+  }
+  function setLabel(el, text) {
+    var textNodes = Array.prototype.filter.call(el.childNodes, function (n) {
+      return n.nodeType === 3 && n.textContent.trim();
+    });
+    if (textNodes.length) { textNodes[textNodes.length - 1].textContent = text; }
+    else { el.appendChild(document.createTextNode(text)); }
+  }
+  function refresh() {
+    if (Date.now() - fetched > 60000) {
+      fetched = Date.now();
+      fetch('/api/method/pupa_hr_app.home.checkin_state', { credentials: 'same-origin' })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { state = j.message; })
+        .catch(function () {});
+    }
+    leaves().forEach(function (el) {
+      el.dataset.pupaCheckin = '1';
+      el.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        window.location.href = TARGET;
+      });
+    });
+    var label = state === 'IN' ? 'Check Out' : 'Check in';
+    leaves().forEach(function (el) { setLabel(el, label); });
+  }
+  refresh();
+  setInterval(refresh, 1000);
+})();
+</script>
 </body>
 </html>

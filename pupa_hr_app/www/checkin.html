@@ -37,8 +37,6 @@ button.secondary { background:#fff; color:var(--red); border:1px solid var(--red
   <video id="cam" autoplay playsinline muted></video>
   <canvas id="snapcanvas" style="display:none"></canvas>
   <button type="button" id="snap" class="secondary" style="display:none">Take selfie</button>
-  <label class="snap" for="photo" style="font-size:13px;color:#667085;font-weight:500">Or choose a photo instead</label>
-  <input type="file" id="photo" accept="image/*" capture="user">
   <img id="preview" alt="Selfie preview">
   <button id="go" disabled>Confirm check in</button>
   <div id="msg"></div>
@@ -92,14 +90,6 @@ function errorText(d) {
   return "Could not save. Please try again.";
 }
 
-$("photo").addEventListener("change", function () {
-  photo = this.files && this.files[0] ? this.files[0] : null;
-  if (photo) {
-    $("preview").src = URL.createObjectURL(photo);
-    $("preview").style.display = "block";
-  }
-  refreshGo();
-});
 
 $("go").addEventListener("click", function () {
   var btn = this;
@@ -153,7 +143,7 @@ function startCamera() {
       $("snap").style.display = "block";
     })
     .catch(function () {
-      say("Camera not available. Choose a photo instead.", "err");
+      say("Camera not available. Allow camera access and reload this page.", "err");
     });
 }
 

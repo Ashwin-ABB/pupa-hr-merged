@@ -35,10 +35,28 @@ def fill_managers(doc, method=None):
             doc.set(target, emp)
 
 
+def _insert_before(target_label):
+    """Field just before the target in the Employee layout, so the email sits right above it."""
+    target = _fieldname(target_label)
+    prev = None
+    for f in frappe.get_meta("Employee").fields:
+        if f.fieldname == target:
+            break
+        if f.fieldtype not in ("Column Break", "Section Break", "Tab Break"):
+            prev = f.fieldname
+    return prev or "designation"
+
+
 def ensure_employee_fields():
-    """Create the email fields and the form autofill. Safe to run more than once."""
+    """Create the email fields, place them before their manager fields, and set the form autofill."""
     for fieldname, label, target_label in EMAIL_FIELDS:
-        if frappe.db.exists("Custom Field", "Employee-" + fieldname):
+        position = _insert_before(target_label)
+        name = "Employee-" + fieldname
+        if frappe.db.exists("Custom Field", name):
+            cf = frappe.get_doc("Custom Field", name)
+            if cf.insert_after != position:
+                cf.insert_after = position
+                cf.save(ignore_permissions=True)
             continue
         frappe.get_doc({
             "doctype": "Custom Field",
@@ -47,7 +65,7 @@ def ensure_employee_fields():
             "label": label,
             "fieldtype": "Link",
             "options": "User",
-            "insert_after": _fieldname(target_label) or "designation",
+            "insert_after": position,
         }).insert(ignore_permissions=True)
 
     reports_target = _fieldname("Reports to") or ""

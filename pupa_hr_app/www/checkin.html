@@ -22,6 +22,8 @@ button:disabled { background:#D0D5DD; cursor:not-allowed; }
 #msg.err { color:#B42318; }
 #msg.ok { color:#067647; }
 a.back { display:inline-block; margin-top:12px; color:var(--red); font-weight:600; text-decoration:none; }
+#cam { display:none; width:100%; border-radius:14px; margin-top:8px; background:#000; }
+button.secondary { background:#fff; color:var(--red); border:1px solid var(--red); margin-top:12px; height:44px; }
 </style>
 </head>
 <body>
@@ -31,7 +33,11 @@ a.back { display:inline-block; margin-top:12px; color:var(--red); font-weight:60
   <div class="row"><span>Employee</span><b>{{ frappe.session.user }}</b></div>
   <div class="row"><span>Latitude</span><b id="lat">Locating...</b></div>
   <div class="row"><span>Longitude</span><b id="lng">Locating...</b></div>
-  <label class="snap" for="photo">Selfie</label>
+  <label class="snap">Selfie</label>
+  <video id="cam" autoplay playsinline muted></video>
+  <canvas id="snapcanvas" style="display:none"></canvas>
+  <button type="button" id="snap" class="secondary" style="display:none">Take selfie</button>
+  <label class="snap" for="photo" style="font-size:13px;color:#667085;font-weight:500">Or choose a photo instead</label>
   <input type="file" id="photo" accept="image/*" capture="user">
   <img id="preview" alt="Selfie preview">
   <button id="go" disabled>Confirm check in</button>
@@ -134,6 +140,40 @@ $("go").addEventListener("click", function () {
   });
 });
 
+var stream = null;
+
+function startCamera() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { return; }
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false })
+    .then(function (st) {
+      stream = st;
+      var v = $("cam");
+      v.srcObject = st;
+      v.style.display = "block";
+      $("snap").style.display = "block";
+    })
+    .catch(function () {
+      say("Camera not available. Choose a photo instead.", "err");
+    });
+}
+
+$("snap").addEventListener("click", function () {
+  var v = $("cam"), c = $("snapcanvas");
+  c.width = v.videoWidth;
+  c.height = v.videoHeight;
+  c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+  c.toBlob(function (b) {
+    photo = new File([b], "selfie.jpg", { type: "image/jpeg" });
+    $("preview").src = URL.createObjectURL(b);
+    $("preview").style.display = "block";
+    v.style.display = "none";
+    this.style.display = "none";
+    if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+    refreshGo();
+  }.bind(this), "image/jpeg", 0.9);
+});
+
+startCamera();
 showTime();
 setInterval(showTime, 1000);
 refreshState();

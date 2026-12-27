@@ -538,7 +538,7 @@ render(location.hash.slice(1) || 'home');
       if (!d.getElementById('pupa-frame-style')) {
         var st = d.createElement('style');
         st.id = 'pupa-frame-style';
-        st.textContent = '.navbar,.page-head,.layout-side-section,.layout-main-section-wrapper{display:none !important;}' +
+        st.textContent = '.navbar,.layout-side-section{display:none !important;}' +
                          'body{background:#fff !important;}';
         d.head.appendChild(st);
       }

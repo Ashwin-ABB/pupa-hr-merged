@@ -156,6 +156,7 @@ def checkin_submit(latitude=None, longitude=None, file_url=None):
 	doc.fc_photo = file_url
 	doc.latitude = float(latitude) if latitude else None
 	doc.longitude = float(longitude) if longitude else None
+	doc.skip_auto_attendance = 1
 
 	# Run the face match now, so Match Status and Match Score are always filled
 	validate_checkin_face(doc)

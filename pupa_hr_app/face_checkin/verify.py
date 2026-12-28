@@ -135,7 +135,7 @@ def validate_checkin_face(doc, method=None):
 	doc.fc_match_score = score
 
 	if status == "Matched":
-		doc.skip_auto_attendance = 0
+		doc.skip_auto_attendance = 1
 		return
 
 	# Unverified check-ins stay out of auto attendance until HR approves them

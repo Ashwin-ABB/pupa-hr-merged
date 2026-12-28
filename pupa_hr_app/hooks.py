@@ -65,3 +65,12 @@ fixtures = [
 
 # Employee: fill Reports to / L1 Manager from the selected manager emails
 doc_events.setdefault("Employee", {})["before_validate"] = "pupa_hr_app.employee_fields.fill_managers"
+
+# Attendance from check-ins, ignoring shift times (runs every 30 minutes)
+scheduler_events = {
+	"cron": {
+		"*/30 * * * *": [
+			"pupa_hr_app.attendance_from_checkin.build_for_day",
+		],
+	},
+}

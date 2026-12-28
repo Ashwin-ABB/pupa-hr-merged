@@ -50,19 +50,29 @@ function recalc(frm) {
 }
 
 frappe.ui.form.on('Monthly KPI Entry', {
-        refresh: function (frm) {
-                if (frm.is_new() || frm.doc.approval_status === 'Approved') { return; }
-                var is_hr = (frappe.user_roles || []).indexOf('HR Manager') !== -1;
-                frappe.db.get_value('Employee', {user_id: frappe.session.user}, 'name').then(function (r) {
-                        var me = r.message;
-                        if (!is_hr && (!me || me !== frm.doc.reporting_manager)) { return; }
-                        frm.add_custom_button(__('Approve'), function () {
-                                frappe.call({
-                                        method: 'pupa_hr_app.kra.doctype.monthly_kpi_entry.monthly_kpi_entry.approve_entry',
-                                        args: {name: frm.doc.name},
-                                        callback: function () { frm.reload_doc(); }
-                                });
-                        }).addClass('btn-primary');
-                });
-        }
+        refresh: function (frm) { check_reviewer(frm); }
 });
+
+frappe.ui.form.on('Monthly KPI Entry Item', {
+        form_render: function (frm, cdt, cdn) { show_manager_value(frm, cdn); }
+});
+
+function check_reviewer(frm) {
+        var roles = frappe.user_roles || [];
+        var is_hr = roles.indexOf('HR Manager') !== -1 || roles.indexOf('System Manager') !== -1;
+        frappe.db.get_value('Employee', {user_id: frappe.session.user}, ['name']).then(function (r) {
+                var me = r.message && r.message.name;
+                frm._is_reviewer = is_hr || (!!me && me === frm.doc.reporting_manager);
+                var grid = frm.fields_dict.items && frm.fields_dict.items.grid;
+                if (grid) {
+                        grid.set_column_disp('manager_value', frm._is_reviewer);
+                        grid.refresh();
+                }
+        });
+}
+
+function show_manager_value(frm, cdn) {
+        var grid = frm.fields_dict.items && frm.fields_dict.items.grid;
+        var row = grid && grid.grid_rows_by_docname[cdn];
+        if (row) { row.toggle_field('manager_value', !!frm._is_reviewer); }
+}

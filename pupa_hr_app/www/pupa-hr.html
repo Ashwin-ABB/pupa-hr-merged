@@ -147,23 +147,23 @@ h1 { font-size:34px; letter-spacing:-.02em; margin:8px 0 6px; font-weight:700; }
 	var SECTIONS = [
 		{ id: 'hr', name: 'HR', ico: 'H', blurb: 'Check-in, leave, on duty, holidays and expenses', items: [
 			['Employee check-in', '/app/employee-checkin', 'Selfie and location check-ins'],
-			['Comp Off', '/app/leave-application?leave_type=Comp%20Off', 'Compensatory leave requests'],
-			['On Duty', '/app/attendance-request?reason=On%20Duty', 'On duty requests'],
+			['Leave/Comp Off', '/app/leave-application?leave_type=Comp%20Off', 'Compensatory leave requests'],
+			['Permission/OnDuty', '/app/attendance-request?reason=On%20Duty', 'On duty requests'],
 			['Holiday List', '/app/holiday-list', 'Company holidays'], ['Employees', '/app/employee', 'Employee list'],
 			['Expense Claim', '/app/expense-claim', 'Expense claims'],
 			['Policy', '/app/policy', 'Company policies and acceptance'],
 			['Policy Status', '/app/query-report/Policy%20Acknowledgement%20Status', 'Who has accepted each policy']
 		]},
 		{ id: 'payroll', name: 'Payroll', ico: 'P', blurb: 'Payroll entries, salary slips and reports', items: [
-			['Payroll Entry', '/app/payroll-entry', 'Create and process payroll'],
-			['Salary Slip', '/app/salary-slip', 'Payslips for employees'],
-			['Salary Structure Assignment', '/app/salary-structure-assignment', 'Assign salary structures'],
-			['Additional Salary', '/app/additional-salary', 'One-off payments and deductions'],
-			['Salary Withholding', '/app/salary-withholding', 'Withheld salaries'],
-			['Attendance', '/app/attendance', 'Daily attendance records'],
-			['Salary Register', '/app/query-report/Salary%20Register', 'Salary register report'],
-			['Employee CTC Break-up', '/app/query-report/Employee%20CTC%20Break-up', 'CTC break-up report']
-		]},
+                    ['Attendance', '/app/attendance', 'Daily attendance records'],
+                    ['Salary Structure Assignment', '/app/salary-structure-assignment', 'Assign salary structures'],
+                    ['Payroll Entry', '/app/payroll-entry', 'Create and process payroll'],
+                    ['Salary Slip', '/app/salary-slip', 'Payslips for employees'],
+                    ['Salary Register', '/app/query-report/Salary%20Register', 'Salary register report'],
+                    ['Additional Salary', '/app/additional-salary', 'One-off payments and deductions'],
+                    ['Salary Withholding', '/app/salary-withholding', 'Withheld salaries'],
+                    ['Employee CTC Break-up', '/app/query-report/Employee%20CTC%20Break-up', 'CTC break-up report'],
+                ]},
 		{ id: 'hire', name: 'Hire', ico: 'Hi', blurb: 'Openings, applicants, interviews and offers', items: [
 			['Job Opening', '/app/job-opening', 'Open positions'],
 			['Job Applicant', '/app/job-applicant', 'Candidates who applied'],
@@ -171,7 +171,7 @@ h1 { font-size:34px; letter-spacing:-.02em; margin:8px 0 6px; font-weight:700; }
 			['Job Offer', '/app/job-offer', 'Offers made'],
 			['Appointment Letter', '/app/appointment-letter', 'Appointment letters']
 		]},
-		{ id: 'service', name: 'Service Request', ico: 'S', blurb: 'Uniform, referral, IT and customer requests', items: [
+		{ id: 'service', name: 'Request Forms', ico: 'S', blurb: 'Uniform, referral, IT and customer requests', items: [
 			['Uniform and Identity Card Request', '/app/uniform-and-identity-card-request', 'Uniform and ID card requests'],
 			['Manpower Referral Incentive Details', '/app/manpower-referral-incentive-details', 'Referral incentive records'],
 			['IT Or Internal Service Request', '/app/it-or-internal-service-request', 'IT and internal service requests'],

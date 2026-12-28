@@ -6,6 +6,7 @@
  "field_order": [
   "employee",
   "employee_name",
+  "reporting_manager",
   "entry_date",
   "month",
   "year",
@@ -14,7 +15,11 @@
   "sb_total",
   "total_weightage",
   "total_score",
-  "remarks"
+  "remarks",
+  "sb_approval",
+  "approval_status",
+  "approved_by",
+  "approved_on"
  ],
  "fields": [
   {
@@ -33,6 +38,13 @@
    "fetch_from": "employee.employee_name",
    "read_only": 1,
    "in_list_view": 1
+  },
+  {
+   "fieldname": "reporting_manager",
+   "fieldtype": "Link",
+   "label": "Reporting Manager",
+   "options": "Employee",
+   "read_only": 1
   },
   {
    "fieldname": "entry_date",
@@ -93,11 +105,39 @@
    "fieldname": "remarks",
    "fieldtype": "Small Text",
    "label": "Remarks"
+  },
+  {
+   "fieldname": "sb_approval",
+   "fieldtype": "Section Break",
+   "label": "Approval"
+  },
+  {
+   "fieldname": "approval_status",
+   "fieldtype": "Select",
+   "label": "Approval Status",
+   "options": "Pending\nApproved",
+   "default": "Pending",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved On",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-10-30 00:00:00.000000",
+ "modified": "2026-12-28 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "KRA",
  "name": "Monthly KPI Entry",

@@ -48,3 +48,21 @@ function recalc(frm) {
 	frm.set_value("total_weightage", weight);
 	frm.refresh_field("items");
 }
+
+frappe.ui.form.on('Monthly KPI Entry', {
+        refresh: function (frm) {
+                if (frm.is_new() || frm.doc.approval_status === 'Approved') { return; }
+                var is_hr = (frappe.user_roles || []).indexOf('HR Manager') !== -1;
+                frappe.db.get_value('Employee', {user_id: frappe.session.user}, 'name').then(function (r) {
+                        var me = r.message;
+                        if (!is_hr && (!me || me !== frm.doc.reporting_manager)) { return; }
+                        frm.add_custom_button(__('Approve'), function () {
+                                frappe.call({
+                                        method: 'pupa_hr_app.kra.doctype.monthly_kpi_entry.monthly_kpi_entry.approve_entry',
+                                        args: {name: frm.doc.name},
+                                        callback: function () { frm.reload_doc(); }
+                                });
+                        }).addClass('btn-primary');
+                });
+        }
+});

@@ -16,8 +16,6 @@ class EmployeeRatingManager(Document):
 		check_reports_to(self.manager, self.employee)
 
 		d = getdate(self.rating_month)
-		if d.day != calendar.monthrange(d.year, d.month)[1]:
-			frappe.throw(_("Please select the last date of the rating month."))
 		self.rating_month_name, self.rating_year = MONTHS[d.month - 1], d.year
 
 		self.rating_value, self.score = rating_score(self.overall_rating)

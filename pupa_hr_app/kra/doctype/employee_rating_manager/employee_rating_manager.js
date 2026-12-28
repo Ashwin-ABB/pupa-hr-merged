@@ -41,13 +41,6 @@ frappe.ui.form.on("Employee Rating Manager", {
 
 	rating_month(frm) {
 		set_month(frm);
-		if (frm.doc.rating_month) {
-			const d = frappe.datetime.str_to_obj(frm.doc.rating_month);
-			const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
-			if (d.getDate() !== last) {
-				frappe.show_alert({ message: __("Please select the last date of the rating month."), indicator: "red" });
-			}
-		}
 	},
 
 	manager(frm) {

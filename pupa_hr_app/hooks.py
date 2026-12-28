@@ -74,3 +74,6 @@ scheduler_events = {
 		],
 	},
 }
+
+# Comp off: 30-day validity from the work date
+doc_events.setdefault("Compensatory Leave Request", {})["on_update_after_submit"] = "pupa_hr_app.comp_off_validity.set_validity"

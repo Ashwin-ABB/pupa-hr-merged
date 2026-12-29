@@ -1,7 +1,8 @@
+import json
+
 import frappe
 from frappe import _
 from frappe.utils import nowdate, now_datetime
-
 
 WORKER_DEPARTMENT = "Worker -%"
 KIOSK_ROLES = {"System Manager", "HR Manager", "HR User", "Worker Kiosk"}
@@ -17,22 +18,43 @@ def _check_role():
 		frappe.throw(_("You do not have access to the Worker Check-in screen."), frappe.PermissionError)
 
 
+def _location(latitude, longitude):
+	if latitude in (None, "") or longitude in (None, ""):
+		frappe.throw(_("Location is required. Allow location access in the browser and try again."))
+	return float(latitude), float(longitude)
+
+
+def _geojson(lat, lon):
+	"""Map pin for the Employee Checkin form, in the same format the Desk check-in uses."""
+	return json.dumps({
+		"type": "FeatureCollection",
+		"features": [{
+			"type": "Feature",
+			"properties": {},
+			"geometry": {"type": "Point", "coordinates": [lon, lat]},
+		}],
+	})
+
+
 def _today_logs(employee):
 	today = nowdate()
 	return frappe.get_all(
 		"Employee Checkin",
 		filters={"employee": employee, "time": ["between", [today + " 00:00:00", today + " 23:59:59"]]},
-		fields=["log_type", "time"],
+		fields=["log_type", "time", "latitude", "longitude"],
 		order_by="time desc",
 		limit_page_length=1,
 	)
 
 
-def _resolve(file_url, action):
+def _resolve(file_url, action, latitude, longitude):
 	"""Matches the selfie to one active Worker employee and checks the action is allowed."""
 	_check_role()
 	if action not in ("IN", "OUT"):
 		frappe.throw(_("Choose Check In or Check Out."))
+	lat, lon = _location(latitude, longitude)
+
+	from pupa_hr_app.face_checkin.verify import match_many
 
 	workers = frappe.get_all(
 		"Employee",
@@ -42,7 +64,6 @@ def _resolve(file_url, action):
 	if not workers:
 		frappe.throw(_("No active Worker employee has a photo in the Employee master."))
 
-	from pupa_hr_app.face_checkin.verify import match_many
 	scores, reason = match_many(file_url, [(w.name, w.image) for w in workers])
 	if scores is None:
 		frappe.throw(reason)
@@ -59,33 +80,40 @@ def _resolve(file_url, action):
 	logs = _today_logs(worker.name)
 	last_log = logs[0] if logs else None
 
-	checked_in_at = None
-	if action == "OUT":
-		if not last_log or last_log.log_type != "IN":
-			frappe.throw(_("No check-in done for {0} today.").format(worker.employee_name))
-		checked_in_at = str(last_log.time)
-	elif last_log and last_log.log_type == "IN":
-		frappe.throw(_("{0} is already checked in today.").format(worker.employee_name))
-
-	return {
+	result = {
 		"employee": worker.name,
 		"employee_name": worker.employee_name,
 		"department": worker.department,
 		"score": round(best_score, 3),
-		"checked_in_at": checked_in_at,
+		"latitude": lat,
+		"longitude": lon,
+		"checked_in_at": None,
+		"checkin_latitude": None,
+		"checkin_longitude": None,
 	}
+
+	if action == "OUT":
+		if not last_log or last_log.log_type != "IN":
+			frappe.throw(_("No check-in done for {0} today.").format(worker.employee_name))
+		result["checked_in_at"] = str(last_log.time)
+		result["checkin_latitude"] = last_log.latitude
+		result["checkin_longitude"] = last_log.longitude
+	elif last_log and last_log.log_type == "IN":
+		frappe.throw(_("{0} is already checked in today.").format(worker.employee_name))
+
+	return result
 
 
 @frappe.whitelist(methods=["POST"])
-def match_worker(file_url, action):
-	"""Step 1: identify the worker from the selfie. Nothing is saved."""
-	return _resolve(file_url, action)
+def match_worker(file_url, action, latitude=None, longitude=None):
+	"""Step 1: identify the worker from the selfie and return the location. Nothing is saved."""
+	return _resolve(file_url, action, latitude, longitude)
 
 
 @frappe.whitelist(methods=["POST"])
 def submit_worker(file_url, action, latitude=None, longitude=None):
-	"""Step 2: save the check-in or check-out. The match runs again on the server, so the client cannot pick the employee."""
-	worker = _resolve(file_url, action)
+	"""Step 2: save the check-in or check-out. The match and location are checked again on the server."""
+	worker = _resolve(file_url, action, latitude, longitude)
 
 	doc = frappe.new_doc("Employee Checkin")
 	doc.employee = worker["employee"]
@@ -95,8 +123,9 @@ def submit_worker(file_url, action, latitude=None, longitude=None):
 	doc.fc_photo = file_url
 	doc.fc_match_status = "Matched"
 	doc.fc_match_score = worker["score"]
-	doc.latitude = float(latitude) if latitude else None
-	doc.longitude = float(longitude) if longitude else None
+	doc.latitude = worker["latitude"]
+	doc.longitude = worker["longitude"]
+	doc.geolocation = _geojson(worker["latitude"], worker["longitude"])
 	doc.skip_auto_attendance = 1
 
 	frappe.flags.worker_kiosk = True
@@ -110,6 +139,11 @@ def submit_worker(file_url, action, latitude=None, longitude=None):
 		"log_type": action,
 		"time": str(doc.time),
 		"match_score": worker["score"],
+		"latitude": worker["latitude"],
+		"longitude": worker["longitude"],
+		"checked_in_at": worker["checked_in_at"],
+		"checkin_latitude": worker["checkin_latitude"],
+		"checkin_longitude": worker["checkin_longitude"],
 	}
 
 
@@ -135,7 +169,10 @@ def save_selfie(image_b64):
 	return f.file_url
 
 
-@frappe.whitelist()
+@frappe.whitelist(allow_guest=True)
 def get_csrf_token():
-	"""Returns the logged-in session's CSRF token. The Worker Check-in page calls this on load."""
-	return frappe.sessions.get_csrf_token()
+	"""Returns the logged-in session's CSRF token. Empty for guests, so the page can ask the user to log in."""
+	if frappe.session.user == "Guest":
+		return ""
+	from frappe.sessions import get_csrf_token as _token
+	return _token()

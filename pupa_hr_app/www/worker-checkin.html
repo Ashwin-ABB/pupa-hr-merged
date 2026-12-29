@@ -21,7 +21,8 @@ video,canvas{width:100%;border-radius:12px;background:#000}
 .msg{margin-top:12px;font-size:14px;color:var(--bad)}
 .name{font-size:20px;font-weight:700}
 .ok{color:var(--ok)}
-.sub{color:var(--muted);font-size:14px;margin-top:4px}
+.sub{color:var(--muted);font-size:14px;margin-top:6px}
+.loc a{color:var(--red);margin-left:6px}
 .row{display:flex;gap:10px;margin-top:14px}
 .row button{flex:1}
 [hidden]{display:none!important}
@@ -49,6 +50,8 @@ video,canvas{width:100%;border-radius:12px;background:#000}
     <div class="name" id="r-name"></div>
     <div class="sub" id="r-dept"></div>
     <div class="sub" id="r-checkin" hidden></div>
+    <div class="sub loc" id="r-checkin-loc" hidden><span class="loc-t"></span><a target="_blank" rel="noopener">View on map</a></div>
+    <div class="sub loc" id="r-loc" hidden><span class="loc-t"></span><a target="_blank" rel="noopener">View on map</a></div>
     <div class="row">
       <button class="ghost" id="retake">Retake</button>
       <button class="primary" id="submit">Submit</button>
@@ -57,6 +60,8 @@ video,canvas{width:100%;border-radius:12px;background:#000}
 
   <div class="card" id="done" hidden>
     <div class="name ok" id="d-msg"></div>
+    <div class="sub loc" id="d-checkin-loc" hidden><span class="loc-t"></span><a target="_blank" rel="noopener">View on map</a></div>
+    <div class="sub loc" id="d-loc" hidden><span class="loc-t"></span><a target="_blank" rel="noopener">View on map</a></div>
     <div class="row"><button class="primary" id="again">Next worker</button></div>
   </div>
 
@@ -65,9 +70,8 @@ video,canvas{width:100%;border-radius:12px;background:#000}
 
 <script>
 const API = "/api/method/pupa_hr_app.worker_checkin.";
-let action = null, stream = null, fileUrl = null;
+let action = null, stream = null, fileUrl = null, location_ = null, CSRF = "";
 const $ = (id) => document.getElementById(id);
-let CSRF = "";
 
 function show(id, on) { $(id).hidden = !on; }
 function showError(msg) { $("error").textContent = msg || ""; show("error", !!msg); }
@@ -76,6 +80,19 @@ function busy(on) { $("shoot").disabled = on; $("submit").disabled = on; }
 function friendly(j) {
   try { return JSON.parse(JSON.parse(j._server_messages)[0]).message; }
   catch (e) { return "Something went wrong. Please try again."; }
+}
+
+function showLoc(id, lat, lon, label) {
+  const box = $(id);
+  if (lat === null || lat === undefined || lon === null || lon === undefined) { show(id, false); return; }
+  const la = Number(lat).toFixed(5), lo = Number(lon).toFixed(5);
+  box.querySelector(".loc-t").textContent = label + ": " + la + ", " + lo;
+  box.querySelector("a").href = "https://www.google.com/maps?q=" + la + "," + lo;
+  show(id, true);
+}
+
+function hideLocations() {
+  ["r-loc", "r-checkin-loc", "d-loc", "d-checkin-loc"].forEach((id) => show(id, false));
 }
 
 async function call(method, body) {
@@ -104,10 +121,13 @@ async function upload(blob) {
 }
 
 function getLocation() {
-  return new Promise((res) => navigator.geolocation.getCurrentPosition(
-    (p) => res({lat: p.coords.latitude, lon: p.coords.longitude}),
-    () => res({lat: null, lon: null}),
-    {enableHighAccuracy: true, timeout: 8000}));
+  return new Promise((res) => {
+    if (!navigator.geolocation) return res({lat: null, lon: null});
+    navigator.geolocation.getCurrentPosition(
+      (p) => res({lat: p.coords.latitude, lon: p.coords.longitude}),
+      () => res({lat: null, lon: null}),
+      {enableHighAccuracy: true, timeout: 10000, maximumAge: 0});
+  });
 }
 
 function stopCamera() {
@@ -128,7 +148,8 @@ async function openCamera(a) {
 
 function reset() {
   stopCamera();
-  fileUrl = null; action = null;
+  fileUrl = null; action = null; location_ = null;
+  hideLocations();
   showError("");
   show("choose", true); show("camera", false); show("result", false); show("done", false);
 }
@@ -136,20 +157,29 @@ function reset() {
 async function shoot() {
   showError(""); busy(true);
   try {
+    location_ = await getLocation();
+    if (location_.lat === null) {
+      throw new Error("Location is required. Allow location access in the browser, then try again.");
+    }
     const v = $("video"), c = $("canvas");
     c.width = v.videoWidth; c.height = v.videoHeight;
     c.getContext("2d").drawImage(v, 0, 0);
     const blob = await new Promise((res) => c.toBlob(res, "image/jpeg", 0.9));
     fileUrl = await upload(blob);
-    const m = await call("match_worker", {file_url: fileUrl, action});
+    const m = await call("match_worker", {
+      file_url: fileUrl, action, latitude: location_.lat, longitude: location_.lon,
+    });
     stopCamera();
     $("r-name").textContent = m.employee_name;
     $("r-dept").textContent = m.department;
+    showLoc("r-loc", m.latitude, m.longitude, "Location");
     if (m.checked_in_at) {
       $("r-checkin").textContent = "Checked in at " + m.checked_in_at;
       show("r-checkin", true);
+      showLoc("r-checkin-loc", m.checkin_latitude, m.checkin_longitude, "Check-in location");
     } else {
       show("r-checkin", false);
+      show("r-checkin-loc", false);
     }
     $("submit").textContent = action === "IN" ? "Submit Check In" : "Submit Check Out";
     show("camera", false); show("result", true);
@@ -163,9 +193,14 @@ async function shoot() {
 async function submit() {
   showError(""); busy(true);
   try {
-    const loc = await getLocation();
-    const r = await call("submit_worker", {file_url: fileUrl, action, latitude: loc.lat, longitude: loc.lon});
-    $("d-msg").textContent = (r.log_type === "IN" ? "Checked in: " : "Checked out: ") + r.employee_name + " at " + r.time;
+    const r = await call("submit_worker", {
+      file_url: fileUrl, action, latitude: location_.lat, longitude: location_.lon,
+    });
+    let msg = (r.log_type === "IN" ? "Checked in: " : "Checked out: ") + r.employee_name + " at " + r.time;
+    if (r.checked_in_at) msg += " (checked in at " + r.checked_in_at + ")";
+    $("d-msg").textContent = msg;
+    showLoc("d-loc", r.latitude, r.longitude, "Location");
+    showLoc("d-checkin-loc", r.checkin_latitude, r.checkin_longitude, "Check-in location");
     show("result", false); show("done", true);
   } catch (e) {
     showError(e.message);
@@ -176,7 +211,7 @@ async function submit() {
 
 async function loadToken() {
   try {
-    const r = await fetch("/api/method/pupa_hr_app.worker_checkin.get_csrf_token", {credentials: "same-origin"});
+    const r = await fetch(API + "get_csrf_token", {credentials: "same-origin"});
     const j = await r.json();
     CSRF = j.message || "";
   } catch (e) {
@@ -185,13 +220,13 @@ async function loadToken() {
   if (!CSRF) showError("Please log in to use the Worker Check-in screen.");
 }
 
-loadToken();
 document.querySelectorAll("#choose button").forEach((b) => b.onclick = () => openCamera(b.dataset.action));
 $("back").onclick = reset;
 $("shoot").onclick = shoot;
 $("retake").onclick = () => openCamera(action);
 $("submit").onclick = submit;
 $("again").onclick = reset;
+loadToken();
 </script>
 </body>
 </html>

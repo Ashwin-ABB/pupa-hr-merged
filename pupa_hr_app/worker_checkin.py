@@ -133,3 +133,9 @@ def save_selfie(image_b64):
 
 	f = save_file("worker-selfie.jpg", content, None, None, folder="Home", is_private=1)
 	return f.file_url
+
+
+@frappe.whitelist()
+def get_csrf_token():
+	"""Returns the logged-in session's CSRF token. The Worker Check-in page calls this on load."""
+	return frappe.sessions.get_csrf_token()

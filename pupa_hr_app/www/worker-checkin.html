@@ -67,7 +67,7 @@ video,canvas{width:100%;border-radius:12px;background:#000}
 const API = "/api/method/pupa_hr_app.worker_checkin.";
 let action = null, stream = null, fileUrl = null;
 const $ = (id) => document.getElementById(id);
-const CSRF = "{{ csrf_token }}";
+let CSRF = "";
 
 function show(id, on) { $(id).hidden = !on; }
 function showError(msg) { $("error").textContent = msg || ""; show("error", !!msg); }
@@ -174,6 +174,18 @@ async function submit() {
   }
 }
 
+async function loadToken() {
+  try {
+    const r = await fetch("/api/method/pupa_hr_app.worker_checkin.get_csrf_token", {credentials: "same-origin"});
+    const j = await r.json();
+    CSRF = j.message || "";
+  } catch (e) {
+    CSRF = "";
+  }
+  if (!CSRF) showError("Please log in to use the Worker Check-in screen.");
+}
+
+loadToken();
 document.querySelectorAll("#choose button").forEach((b) => b.onclick = () => openCamera(b.dataset.action));
 $("back").onclick = reset;
 $("shoot").onclick = shoot;

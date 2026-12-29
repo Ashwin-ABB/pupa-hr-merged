@@ -1,6 +1,7 @@
 [pre_model_sync]
 
 [post_model_sync]
+pupa_hr_app.patches.v1_7.pupa_salary_slip_print_format
 pupa_hr_app.patches.v1_6.new_joiner_casual_leave_policy
 pupa_hr_app.patches.v1_5.kpi_manager_value
 pupa_hr_app.patches.v1_3.comp_off_30_days

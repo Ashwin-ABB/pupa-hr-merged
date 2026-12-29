@@ -1,0 +1,85 @@
+<style>
+.ps{font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#222;padding:14px}
+.hd{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #E31E24;padding-bottom:8px}
+.hd img{max-height:60px}
+.co{font-size:18px;font-weight:700}
+.addr{color:#555;font-size:11px}
+.title{font-size:15px;font-weight:700;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse}
+.info td{padding:3px 4px;vertical-align:top}
+.lbl{color:#666;width:24%}
+.netbox{border:1px solid #ddd;text-align:center;padding:8px;width:240px;float:right}
+.netbox .amt{font-size:20px;font-weight:700}
+.pay th,.pay td{border-bottom:1px solid #ddd;padding:5px 6px}
+.pay th{background:#f5f5f5;text-align:left}
+.r{text-align:right}
+.tot td{font-weight:700;border-top:2px solid #333}
+.words{background:#f5f5f5;padding:8px;margin-top:12px;font-weight:600}
+.foot{color:#888;text-align:center;font-size:10px;margin-top:16px}
+</style>
+
+{% set logo = frappe.db.get_value("Company", doc.company, "company_logo") or "/assets/pupa_hr_app/images/pupa-logo.png" %}
+{% set emp = frappe.get_doc("Employee", doc.employee) %}
+{% set cur = doc.currency %}
+
+<div class="ps">
+  <div class="hd">
+    <div>
+      <div class="co">{{ doc.company }}</div>
+      <div class="addr">{{ frappe.db.get_value("Company", doc.company, "address_html") or "" }}</div>
+    </div>
+    <img src="{{ logo }}" alt="Pupa">
+  </div>
+
+  <div class="title">Payslip for the month of {{ doc.end_date.strftime('%B %Y') }}</div>
+
+  <div class="netbox">
+    <div>Employee Net Pay</div>
+    <div class="amt">{{ frappe.format(doc.net_pay, {"fieldtype": "Currency", "options": cur}) }}</div>
+    <div>Paid Days : {{ doc.payment_days }} | LOP Days : {{ doc.leave_without_pay or 0 }}</div>
+  </div>
+
+  <div class="title">Employee Pay Summary</div>
+  <table class="info">
+    <tr><td class="lbl">Employee Name</td><td>{{ doc.employee_name }}, {{ doc.employee }}</td></tr>
+    <tr><td class="lbl">Designation</td><td>{{ doc.designation or "-" }}</td></tr>
+    <tr><td class="lbl">Department</td><td>{{ doc.department or "-" }}</td></tr>
+    <tr><td class="lbl">Date of Joining</td><td>{{ frappe.format(emp.date_of_joining, {"fieldtype": "Date"}) if emp.date_of_joining else "-" }}</td></tr>
+    <tr><td class="lbl">Pay Period</td><td>{{ doc.start_date.strftime('%d %b %Y') }} to {{ doc.end_date.strftime('%d %b %Y') }}</td></tr>
+    <tr><td class="lbl">Pay Date</td><td>{{ frappe.format(doc.posting_date, {"fieldtype": "Date"}) }}</td></tr>
+    <tr><td class="lbl">Provident Fund A/c</td><td>{{ emp.provident_fund_account or "-" }}</td></tr>
+    <tr><td class="lbl">UAN</td><td>{{ emp.get("uan") or "-" }}</td></tr>
+    <tr><td class="lbl">PAN</td><td>{{ emp.pan_number or "-" }}</td></tr>
+    <tr><td class="lbl">Bank Account No</td><td>{{ doc.bank_account_no or "-" }}</td></tr>
+    <tr><td class="lbl">Work Location</td><td>{{ doc.branch or doc.company }}</td></tr>
+  </table>
+
+  <table style="margin-top:14px">
+    <tr>
+      <td style="width:50%;vertical-align:top;padding-right:10px">
+        <table class="pay">
+          <tr><th>Earnings</th><th class="r">Amount</th></tr>
+          {% for e in doc.earnings if e.amount %}
+          <tr><td>{{ e.salary_component }}</td><td class="r">{{ frappe.format(e.amount, {"fieldtype": "Currency", "options": cur}) }}</td></tr>
+          {% endfor %}
+          <tr class="tot"><td>Gross Earnings</td><td class="r">{{ frappe.format(doc.gross_pay, {"fieldtype": "Currency", "options": cur}) }}</td></tr>
+        </table>
+      </td>
+      <td style="width:50%;vertical-align:top;padding-left:10px">
+        <table class="pay">
+          <tr><th>Deductions</th><th class="r">Amount</th></tr>
+          {% for d in doc.deductions if d.amount %}
+          <tr><td>{{ d.salary_component }}</td><td class="r">{{ frappe.format(d.amount, {"fieldtype": "Currency", "options": cur}) }}</td></tr>
+          {% endfor %}
+          <tr class="tot"><td>Total Deductions</td><td class="r">{{ frappe.format(doc.total_deduction, {"fieldtype": "Currency", "options": cur}) }}</td></tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+  <div class="words">
+    Total Net Payable {{ frappe.format(doc.net_pay, {"fieldtype": "Currency", "options": cur}) }}
+    ({{ frappe.utils.money_in_words(doc.net_pay, cur) }})
+  </div>
+  <div class="foot">Total Net Payable = Gross Earnings - Total Deductions. This is a system-generated document.</div>
+</div>

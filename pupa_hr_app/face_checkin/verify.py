@@ -85,6 +85,8 @@ def compare(photo_url, master_url):
 
 
 def validate_checkin_face(doc, method=None):
+	if frappe.flags.get("worker_kiosk"):
+		return  # matched and saved by the Worker Check-in screen
 	if doc.get("device_id"):  # biometric devices push check-ins without photos
 		return
 	if frappe.flags.in_patch or frappe.flags.in_install or frappe.flags.in_import:
@@ -145,3 +147,29 @@ def validate_checkin_face(doc, method=None):
 			frappe.log_error(title="Face check could not run", message=reason)
 			frappe.throw(_("Face check could not run: {0}").format(reason))
 		frappe.throw(_("Face does not match the employee record."))
+
+
+def match_many(photo_url, employees):
+	"""Scores one selfie against several employee master photos.
+	employees: list of (employee name, master photo url).
+	Returns (scores, reason): scores is a list of (name, score), best first, or None if the selfie cannot be used."""
+	import cv2
+
+	_detector, recogniser = _get_models()
+	a, why = _read_image(photo_url, _("Check-in photo"))
+	if a is None:
+		return None, why
+	ea = _embedding(a)
+	if ea is None:
+		return None, _("No face found in the check-in photo")
+	scores = []
+	for name, url in employees:
+		b, _why_b = _read_image(url, _("Employee master photo"))
+		if b is None:
+			continue
+		eb = _embedding(b)
+		if eb is None:
+			continue
+		scores.append((name, float(recogniser.match(ea, eb, cv2.FaceRecognizerSF_FR_COSINE))))
+	scores.sort(key=lambda s: s[1], reverse=True)
+	return scores, None

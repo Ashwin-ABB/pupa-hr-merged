@@ -4,7 +4,7 @@ from frappe.utils import nowdate, now_datetime
 
 
 WORKER_DEPARTMENT = "Worker -%"
-KIOSK_ROLES = {"System Manager", "HR Manager", "HR User"}
+KIOSK_ROLES = {"System Manager", "HR Manager", "HR User", "Worker Kiosk"}
 AMBIGUOUS_GAP = 0.02
 
 

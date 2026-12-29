@@ -89,20 +89,18 @@ async function call(method, body) {
   return j.message;
 }
 
+function toDataUrl(blob) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = () => rej(new Error("The selfie could not be read. Please retake it."));
+    r.readAsDataURL(blob);
+  });
+}
+
 async function upload(blob) {
-  const fd = new FormData();
-  fd.append("file", blob, "worker-selfie.jpg");
-  fd.append("is_private", 1);
-  fd.append("folder", "Home");
-  const r = await fetch("/api/method/upload_file", {method: "POST", headers: {"X-Frappe-CSRF-Token": CSRF}, body: fd});
-  const j = await r.json();
-  if (!r.ok) {
-    const j2 = await r.json().catch(() => ({}));
-    var detail = "unknown error";
-    try { detail = JSON.parse(JSON.parse(j2._server_messages)[0]).message || detail; } catch (e) {}
-    throw new Error("Could not save the selfie (" + r.status + "): " + detail);
-  }
-  return j.message.file_url;
+  const dataUrl = await toDataUrl(blob);
+  return await call("save_selfie", {image_b64: dataUrl});
 }
 
 function getLocation() {

@@ -111,3 +111,25 @@ def submit_worker(file_url, action, latitude=None, longitude=None):
 		"time": str(doc.time),
 		"match_score": worker["score"],
 	}
+
+
+@frappe.whitelist(methods=["POST"])
+def save_selfie(image_b64):
+	"""Saves the selfie on the server. Used instead of the generic upload endpoint, which rejects this page."""
+	import base64
+	from frappe.utils.file_manager import save_file
+
+	_check_role()
+	if "," in (image_b64 or ""):
+		image_b64 = image_b64.split(",", 1)[1]
+	try:
+		content = base64.b64decode(image_b64 or "")
+	except Exception:
+		frappe.throw(_("The selfie could not be read. Please retake it."))
+	if not content:
+		frappe.throw(_("The selfie is empty. Please retake it."))
+	if len(content) > 5_000_000:
+		frappe.throw(_("The selfie is too large. Please retake it."))
+
+	f = save_file("worker-selfie.jpg", content, None, None, folder="Home", is_private=1)
+	return f.file_url

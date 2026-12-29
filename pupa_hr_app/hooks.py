@@ -81,3 +81,9 @@ doc_events.setdefault("Compensatory Leave Request", {})["on_update_after_submit"
 
 # Salary Slip: fixed 26 working days every month
 doc_events.setdefault("Salary Slip", {})["validate"] = "pupa_hr_app.salary_slip_working_days.fix_working_days"
+
+# Makkal Kural: mail on registration and on closing
+doc_events.setdefault("MAKKAL KURAL Details", {}).update({
+    "after_insert": "pupa_hr_app.kra.makkal_kural_notify.on_registered",
+    "on_update": "pupa_hr_app.kra.makkal_kural_notify.on_status_change",
+})

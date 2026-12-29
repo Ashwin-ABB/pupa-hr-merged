@@ -2,7 +2,6 @@ import frappe
 from frappe import _
 from frappe.utils import nowdate, now_datetime
 
-from pupa_hr_app.face_checkin.verify import match_many
 
 WORKER_DEPARTMENT = "Worker -%"
 KIOSK_ROLES = {"System Manager", "HR Manager", "HR User"}
@@ -43,6 +42,7 @@ def _resolve(file_url, action):
 	if not workers:
 		frappe.throw(_("No active Worker employee has a photo in the Employee master."))
 
+	from pupa_hr_app.face_checkin.verify import match_many
 	scores, reason = match_many(file_url, [(w.name, w.image) for w in workers])
 	if scores is None:
 		frappe.throw(reason)

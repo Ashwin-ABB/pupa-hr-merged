@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Worker Check-in</title>
+<style>
+:root{--red:#E31E24;--ink:#1d2433;--muted:#667085;--bg:#f5f6f8;--ok:#12805c;--bad:#b42318}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:480px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:8px 0 16px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font:inherit;border:0;border-radius:12px;padding:16px;font-weight:600;cursor:pointer}
+.primary{background:var(--red);color:#fff}
+.dark{background:#344054;color:#fff}
+.ghost{background:#fff;color:var(--ink);border:1px solid #d0d5dd}
+button:disabled{opacity:.5;cursor:default}
+.card{background:#fff;border-radius:14px;padding:16px;margin-top:16px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+video,canvas{width:100%;border-radius:12px;background:#000}
+.msg{margin-top:12px;font-size:14px;color:var(--bad)}
+.name{font-size:20px;font-weight:700}
+.ok{color:var(--ok)}
+.sub{color:var(--muted);font-size:14px;margin-top:4px}
+.row{display:flex;gap:10px;margin-top:14px}
+.row button{flex:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Worker Check-in</h1>
+
+  <div class="btns" id="choose">
+    <button class="primary" data-action="IN">Check In</button>
+    <button class="dark" data-action="OUT">Check Out</button>
+  </div>
+
+  <div class="card" id="camera" hidden>
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="canvas" hidden></canvas>
+    <div class="row">
+      <button class="ghost" id="back">Back</button>
+      <button class="primary" id="shoot">Take Selfie</button>
+    </div>
+  </div>
+
+  <div class="card" id="result" hidden>
+    <div class="name" id="r-name"></div>
+    <div class="sub" id="r-dept"></div>
+    <div class="sub" id="r-checkin" hidden></div>
+    <div class="row">
+      <button class="ghost" id="retake">Retake</button>
+      <button class="primary" id="submit">Submit</button>
+    </div>
+  </div>
+
+  <div class="card" id="done" hidden>
+    <div class="name ok" id="d-msg"></div>
+    <div class="row"><button class="primary" id="again">Next worker</button></div>
+  </div>
+
+  <div class="msg" id="error" hidden></div>
+</div>
+
+<script>
+const API = "/api/method/pupa_hr_app.worker_checkin.";
+let action = null, stream = null, fileUrl = null;
+const $ = (id) => document.getElementById(id);
+const csrf = () => window.csrf_token || (window.frappe && frappe.csrf_token) || "";
+
+function show(id, on) { $(id).hidden = !on; }
+function showError(msg) { $("error").textContent = msg || ""; show("error", !!msg); }
+function busy(on) { $("shoot").disabled = on; $("submit").disabled = on; }
+
+function friendly(j) {
+  try { return JSON.parse(JSON.parse(j._server_messages)[0]).message; }
+  catch (e) { return "Something went wrong. Please try again."; }
+}
+
+async function call(method, body) {
+  const r = await fetch(API + method, {
+    method: "POST",
+    headers: {"Content-Type": "application/json", "X-Frappe-CSRF-Token": csrf()},
+    body: JSON.stringify(body),
+  });
+  const j = await r.json();
+  if (!r.ok || j.exc_type) throw new Error(friendly(j));
+  return j.message;
+}
+
+async function upload(blob) {
+  const fd = new FormData();
+  fd.append("file", blob, "worker-selfie.jpg");
+  fd.append("is_private", 1);
+  fd.append("folder", "Home");
+  const r = await fetch("/api/method/upload_file", {method: "POST", headers: {"X-Frappe-CSRF-Token": csrf()}, body: fd});
+  const j = await r.json();
+  if (!r.ok) throw new Error("Could not save the selfie. Please try again.");
+  return j.message.file_url;
+}
+
+function getLocation() {
+  return new Promise((res) => navigator.geolocation.getCurrentPosition(
+    (p) => res({lat: p.coords.latitude, lon: p.coords.longitude}),
+    () => res({lat: null, lon: null}),
+    {enableHighAccuracy: true, timeout: 8000}));
+}
+
+function stopCamera() {
+  if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
+}
+
+async function openCamera(a) {
+  action = a;
+  showError("");
+  show("choose", false); show("camera", true); show("result", false); show("done", false);
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: "user"}, audio: false});
+    $("video").srcObject = stream;
+  } catch (e) {
+    showError("Camera is not available. Allow camera access and try again.");
+  }
+}
+
+function reset() {
+  stopCamera();
+  fileUrl = null; action = null;
+  showError("");
+  show("choose", true); show("camera", false); show("result", false); show("done", false);
+}
+
+async function shoot() {
+  showError(""); busy(true);
+  try {
+    const v = $("video"), c = $("canvas");
+    c.width = v.videoWidth; c.height = v.videoHeight;
+    c.getContext("2d").drawImage(v, 0, 0);
+    const blob = await new Promise((res) => c.toBlob(res, "image/jpeg", 0.9));
+    fileUrl = await upload(blob);
+    const m = await call("match_worker", {file_url: fileUrl, action});
+    stopCamera();
+    $("r-name").textContent = m.employee_name;
+    $("r-dept").textContent = m.department;
+    if (m.checked_in_at) {
+      $("r-checkin").textContent = "Checked in at " + m.checked_in_at;
+      show("r-checkin", true);
+    } else {
+      show("r-checkin", false);
+    }
+    $("submit").textContent = action === "IN" ? "Submit Check In" : "Submit Check Out";
+    show("camera", false); show("result", true);
+  } catch (e) {
+    showError(e.message);
+  } finally {
+    busy(false);
+  }
+}
+
+async function submit() {
+  showError(""); busy(true);
+  try {
+    const loc = await getLocation();
+    const r = await call("submit_worker", {file_url: fileUrl, action, latitude: loc.lat, longitude: loc.lon});
+    $("d-msg").textContent = (r.log_type === "IN" ? "Checked in: " : "Checked out: ") + r.employee_name + " at " + r.time;
+    show("result", false); show("done", true);
+  } catch (e) {
+    showError(e.message);
+  } finally {
+    busy(false);
+  }
+}
+
+document.querySelectorAll("#choose button").forEach((b) => b.onclick = () => openCamera(b.dataset.action));
+$("back").onclick = reset;
+$("shoot").onclick = shoot;
+$("retake").onclick = () => openCamera(action);
+$("submit").onclick = submit;
+$("again").onclick = reset;
+</script>
+</body>
+</html>

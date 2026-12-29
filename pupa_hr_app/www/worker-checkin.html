@@ -67,7 +67,7 @@ video,canvas{width:100%;border-radius:12px;background:#000}
 const API = "/api/method/pupa_hr_app.worker_checkin.";
 let action = null, stream = null, fileUrl = null;
 const $ = (id) => document.getElementById(id);
-const csrf = () => window.csrf_token || (window.frappe && frappe.csrf_token) || "";
+const CSRF = "{{ csrf_token }}";
 
 function show(id, on) { $(id).hidden = !on; }
 function showError(msg) { $("error").textContent = msg || ""; show("error", !!msg); }
@@ -81,7 +81,7 @@ function friendly(j) {
 async function call(method, body) {
   const r = await fetch(API + method, {
     method: "POST",
-    headers: {"Content-Type": "application/json", "X-Frappe-CSRF-Token": csrf()},
+    headers: {"Content-Type": "application/json", "X-Frappe-CSRF-Token": CSRF},
     body: JSON.stringify(body),
   });
   const j = await r.json();
@@ -94,9 +94,12 @@ async function upload(blob) {
   fd.append("file", blob, "worker-selfie.jpg");
   fd.append("is_private", 1);
   fd.append("folder", "Home");
-  const r = await fetch("/api/method/upload_file", {method: "POST", headers: {"X-Frappe-CSRF-Token": csrf()}, body: fd});
+  const r = await fetch("/api/method/upload_file", {method: "POST", headers: {"X-Frappe-CSRF-Token": CSRF}, body: fd});
   const j = await r.json();
-  if (!r.ok) throw new Error("Could not save the selfie. Please try again.");
+  if (!r.ok) {
+    const j2 = await r.json().catch(() => ({}));
+    throw new Error("Could not save the selfie (" + r.status + "): " + (j2.exception || j2._error_message || "unknown error"));
+  }
   return j.message.file_url;
 }
 

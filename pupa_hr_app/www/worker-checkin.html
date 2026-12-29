@@ -98,7 +98,9 @@ async function upload(blob) {
   const j = await r.json();
   if (!r.ok) {
     const j2 = await r.json().catch(() => ({}));
-    throw new Error("Could not save the selfie (" + r.status + "): " + (j2.exception || j2._error_message || "unknown error"));
+    var detail = "unknown error";
+    try { detail = JSON.parse(JSON.parse(j2._server_messages)[0]).message || detail; } catch (e) {}
+    throw new Error("Could not save the selfie (" + r.status + "): " + detail);
   }
   return j.message.file_url;
 }

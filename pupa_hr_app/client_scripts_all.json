@@ -1,0 +1,555 @@
+[
+  {
+    "name": "ASM Traffic Light - Pupa Home Form",
+    "dt": "ASM Traffic Light",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('ASM Traffic Light', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "ASM Traffic Light - Pupa Home List",
+    "dt": "ASM Traffic Light",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['ASM Traffic Light'] = frappe.listview_settings['ASM Traffic Light'] || {};\n(function () {\n    var prev = frappe.listview_settings['ASM Traffic Light'].onload;\n    frappe.listview_settings['ASM Traffic Light'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Attendance Request - Auto Employee",
+    "dt": "Attendance Request",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Attendance Request', {\n    onload: function (frm) { auto_fill_emp(frm); },\n    refresh: function (frm) { auto_fill_emp(frm); }\n});\nfunction auto_fill_emp(frm) {\n    if (!frm.is_new() || frm.doc.employee) { return; }\n    frappe.db.get_value('Employee', {user_id: frappe.session.user},\n        ['name', 'employee_name', 'department']).then(function (r) {\n        var m = r.message;\n        if (!m || !m.name || frm.doc.employee) { return; }\n        frm.set_value('employee', m.name);\n        frm.set_value('employee_name', m.employee_name);\n        frm.set_value('department', m.department);\n    });\n}\n"
+  },
+  {
+    "name": "Attendance Request - Pupa Home Form",
+    "dt": "Attendance Request",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Attendance Request', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Attendance Request - Pupa Home List",
+    "dt": "Attendance Request",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Attendance Request'] = frappe.listview_settings['Attendance Request'] || {};\n(function () {\n    var prev = frappe.listview_settings['Attendance Request'].onload;\n    frappe.listview_settings['Attendance Request'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "BDE Traffic Light - Pupa Home Form",
+    "dt": "BDE Traffic Light",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('BDE Traffic Light', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "BDE Traffic Light - Pupa Home List",
+    "dt": "BDE Traffic Light",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['BDE Traffic Light'] = frappe.listview_settings['BDE Traffic Light'] || {};\n(function () {\n    var prev = frappe.listview_settings['BDE Traffic Light'].onload;\n    frappe.listview_settings['BDE Traffic Light'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Compensatory Leave Request - Pupa Home Form",
+    "dt": "Compensatory Leave Request",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Compensatory Leave Request', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Compensatory Leave Request - Pupa Home List",
+    "dt": "Compensatory Leave Request",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Compensatory Leave Request'] = frappe.listview_settings['Compensatory Leave Request'] || {};\n(function () {\n    var prev = frappe.listview_settings['Compensatory Leave Request'].onload;\n    frappe.listview_settings['Compensatory Leave Request'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Customer Service Request Form - Auto Employee",
+    "dt": "Customer Service Request Form",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Customer Service Request Form', {\n    onload: function (frm) { auto_fill_emp(frm); },\n    refresh: function (frm) { auto_fill_emp(frm); }\n});\nfunction auto_fill_emp(frm) {\n    if (!frm.is_new() || frm.doc['pupa_employee_name']) { return; }\n    frappe.db.get_value('Employee', {user_id: frappe.session.user}, ['name', 'employee_name']).then(function (r) {\n        var m = r.message;\n        if (!m || !m.name || frm.doc['pupa_employee_name']) { return; }\n        frm.set_value('pupa_employee_name', m.name);\n\n    });\n}\n"
+  },
+  {
+    "name": "Customer Service Request Form - Pupa Home Form",
+    "dt": "Customer Service Request Form",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Customer Service Request Form', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Customer Service Request Form - Pupa Home List",
+    "dt": "Customer Service Request Form",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Customer Service Request Form'] = frappe.listview_settings['Customer Service Request Form'] || {};\n(function () {\n    var prev = frappe.listview_settings['Customer Service Request Form'].onload;\n    frappe.listview_settings['Customer Service Request Form'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Employee - Manager Email Autofill",
+    "dt": "Employee",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Employee', {\n    reports_to_email: function (frm) { pupaFillManager(frm, 'reports_to_email', 'reports_to'); },\n    l1_manager_email: function (frm) { pupaFillManager(frm, 'l1_manager_email', 'custom_l1_manager'); }\n});\nfunction pupaFillManager(frm, emailField, targetField) {\n    var email = frm.doc[emailField];\n    if (!email || !targetField) { return; }\n    frappe.db.get_value('Employee', {user_id: email, status: 'Active'}, 'name').then(function (r) {\n        if (r.message && r.message.name) {\n            frm.set_value(targetField, r.message.name);\n        } else {\n            frappe.show_alert({message: __('No active employee has this login email'), indicator: 'orange'});\n        }\n    });\n}\n"
+  },
+  {
+    "name": "Employee - Pupa Home Form",
+    "dt": "Employee",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Employee', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Employee - Pupa Home List",
+    "dt": "Employee",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Employee'] = frappe.listview_settings['Employee'] || {};\n(function () {\n    var prev = frappe.listview_settings['Employee'].onload;\n    frappe.listview_settings['Employee'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Employee Checin Autofill",
+    "dt": "Employee Checkin",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Employee Checkin', {\r\n    onload: function(frm) {\r\n        // Auto-fill only when creating a new check-in\r\n        if (frm.is_new()) {\r\n            frappe.db.get_value('Employee', {'user_id': frappe.session.user}, ['name', 'employee_name'])\r\n                .then(r => {\r\n                    if (r.message) {\r\n                        frm.set_value('employee', r.message.name);\r\n                        frm.set_value('employee_name', r.message.employee_name);\r\n                    }\r\n                });\r\n        }\r\n    }\r\n});"
+  },
+  {
+    "name": "Employee Checkin - Pupa Home Form",
+    "dt": "Employee Checkin",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Employee Checkin', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Employee Checkin - Pupa Home List",
+    "dt": "Employee Checkin",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Employee Checkin'] = frappe.listview_settings['Employee Checkin'] || {};\n(function () {\n    var prev = frappe.listview_settings['Employee Checkin'].onload;\n    frappe.listview_settings['Employee Checkin'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Employee Rating 360 Degree - Auto Employee",
+    "dt": "Employee Rating 360 Degree",
+    "view": "Form",
+    "enabled": false,
+    "script": "frappe.ui.form.on('Employee Rating 360 Degree', {\n    onload: function (frm) { auto_fill_emp(frm); },\n    refresh: function (frm) { auto_fill_emp(frm); }\n});\nfunction auto_fill_emp(frm) {\n    if (!frm.is_new() || frm.doc.employee) { return; }\n    frappe.db.get_value('Employee', {user_id: frappe.session.user}, ['name', 'employee_name', 'branch']).then(function (r) {\n        var m = r.message;\n        if (!m || !m.name || frm.doc.employee) { return; }\n        frm.set_value('employee', m.name);\n        frm.set_value('employee_name', m.employee_name);\n        frm.set_value('branch', m.branch);\n    });\n}\n"
+  },
+  {
+    "name": "Employee Rating 360 Degree - Hide Meta",
+    "dt": "Employee Rating 360 Degree",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Employee Rating 360 Degree', {\n    refresh: function (frm) { add_hide_css(); },\n    onload_post_render: function (frm) { add_hide_css(); }\n});\nfunction add_hide_css() {\n    if ($('#hide-meta-css').length) { return; }\n    $('head').append(\n        '<style id=\"hide-meta-css\">' +\n        '[data-page-route=\"Employee Rating 360 Degree\"] .new-timeline,' +\n        '[data-page-route=\"Employee Rating 360 Degree\"] .modified-by,' +\n        '[data-page-route=\"Employee Rating 360 Degree\"] .created-by' +\n        ' { display: none !important; }' +\n        '</style>'\n    );\n}\n"
+  },
+  {
+    "name": "Employee Rating 360 Degree - Home Button",
+    "dt": "Employee Rating 360 Degree",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Employee Rating 360 Degree'] = {\n    onload: function (listview) {\n        var btn = listview.page.add_inner_button('Home', function () {\n            window.location.href = '/pupa-hr';\n        });\n        if (btn) { btn.removeClass('btn-default').addClass('btn-danger'); }\n    }\n};\nfrappe.ui.form.on('Employee Rating 360 Degree', {\n    refresh: function (frm) {\n        var btn = frm.add_custom_button('Home', function () {\n            window.location.href = '/pupa-hr';\n        });\n        if (btn) { btn.removeClass('btn-default').addClass('btn-danger'); }\n    }\n});\n"
+  },
+  {
+    "name": "Employee Rating Autofill",
+    "dt": "Employee Rating",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on(\"Employee Rating\", {\r\n\tonload(frm) {\r\n\t\tif (frm.is_new()) {\r\n\t\t\tfrappe.db.get_value(\"Employee\", { \"user_id\": frappe.session.user }, [\"name\", \"branch\"])\r\n\t\t\t\t.then((r) => {\r\n\t\t\t\t\tif (r.message) {\r\n\t\t\t\t\t\tfrm.set_value(\"name1\", r.message.name);\r\n\t\t\t\t\t\tfrm.set_value(\"branch\", r.message.branch);\r\n\t\t\t\t\t}\r\n\t\t\t\t});\r\n\t\t}\r\n\t},\r\n});"
+  },
+  {
+    "name": "Employee Rating Manager - Pupa Home Form",
+    "dt": "Employee Rating Manager",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Employee Rating Manager', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Employee Rating Manager - Pupa Home List",
+    "dt": "Employee Rating Manager",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Employee Rating Manager'] = frappe.listview_settings['Employee Rating Manager'] || {};\n(function () {\n    var prev = frappe.listview_settings['Employee Rating Manager'].onload;\n    frappe.listview_settings['Employee Rating Manager'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Expense Claim - Pupa Home Form",
+    "dt": "Expense Claim",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Expense Claim', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Expense Claim - Pupa Home List",
+    "dt": "Expense Claim",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Expense Claim'] = frappe.listview_settings['Expense Claim'] || {};\n(function () {\n    var prev = frappe.listview_settings['Expense Claim'].onload;\n    frappe.listview_settings['Expense Claim'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Face Checkin",
+    "dt": "Employee Checkin",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on(\"Employee Checkin\", {\r\n    onload(frm) {\r\n        // Pre-fill the logged-in user's own Employee record\r\n        if (frm.is_new() && !frm.doc.employee) {\r\n            frappe.db.get_value(\"Employee\", { user_id: frappe.session.user }, \"name\").then((r) => {\r\n                if (r.message && r.message.name) {\r\n                    frm.set_value(\"employee\", r.message.name);\r\n                }\r\n            });\r\n        }\r\n    },\r\n\r\n    refresh(frm) {\r\n        // Photo can only be set through the camera button (no gallery upload)\r\n        frm.set_df_property(\"checkin_photo\", \"read_only\", 1);\r\n        frm.set_df_property(\"latitude\", \"read_only\", 1);\r\n        frm.set_df_property(\"longitude\", \"read_only\", 1);\r\n    },\r\n\r\n    take_selfie(frm) {\r\n        open_selfie_dialog(frm);\r\n    },\r\n});\r\n\r\nfunction open_selfie_dialog(frm) {\r\n    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {\r\n        frappe.msgprint(__(\"The camera needs a secure (HTTPS) connection and a browser that supports it.\"));\r\n        return;\r\n    }\r\n    let stream = null;\r\n    const stop_camera = () => {\r\n        if (stream) {\r\n            stream.getTracks().forEach((t) => t.stop());\r\n            stream = null;\r\n        }\r\n    };\r\n    const d = new frappe.ui.Dialog({\r\n        title: __(\"Take Selfie\"),\r\n        fields: [{ fieldtype: \"HTML\", fieldname: \"cam\" }],\r\n        primary_action_label: __(\"Capture\"),\r\n        primary_action() {\r\n            const video = d.$wrapper.find(\"video\")[0];\r\n            if (!video || !video.videoWidth) {\r\n                return;\r\n            }\r\n            const canvas = document.createElement(\"canvas\");\r\n            canvas.width = video.videoWidth;\r\n            canvas.height = video.videoHeight;\r\n            canvas.getContext(\"2d\").drawImage(video, 0, 0);\r\n            const blob_promise = new Promise((res) => canvas.toBlob(res, \"image/jpeg\", 0.9));\r\n            Promise.all([blob_promise, get_position()])\r\n                .then(([blob, pos]) => upload_photo(blob, pos))\r\n                .catch(() => frappe.msgprint(__(\"Location access is required. Please allow location and try again.\")));\r\n        },\r\n    });\r\n    // ... upload_photo() and the rest of the file were cut off in the output\r\n}\r\n\r\nfunction get_position() {\r\n    return new Promise((resolve, reject) => {\r\n        if (!navigator.geolocation) {\r\n            reject();\r\n            return;\r\n        }\r\n        navigator.geolocation.getCurrentPosition(resolve, reject, {\r\n            enableHighAccuracy: true,\r\n            timeout: 15000,\r\n            maximumAge: 0,\r\n        });\r\n    });\r\n}\r\n"
+  },
+  {
+    "name": "Gallery Traffic Light - Pupa Home Form",
+    "dt": "Gallery Traffic Light",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Gallery Traffic Light', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Gallery Traffic Light - Pupa Home List",
+    "dt": "Gallery Traffic Light",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Gallery Traffic Light'] = frappe.listview_settings['Gallery Traffic Light'] || {};\n(function () {\n    var prev = frappe.listview_settings['Gallery Traffic Light'].onload;\n    frappe.listview_settings['Gallery Traffic Light'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "HO PTS Entry - Pupa Home Form",
+    "dt": "HO PTS Entry",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('HO PTS Entry', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "HO PTS Entry - Pupa Home List",
+    "dt": "HO PTS Entry",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['HO PTS Entry'] = frappe.listview_settings['HO PTS Entry'] || {};\n(function () {\n    var prev = frappe.listview_settings['HO PTS Entry'].onload;\n    frappe.listview_settings['HO PTS Entry'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "HO PTS Master - Pupa Excel List",
+    "dt": "HO PTS Master",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['HO PTS Master'] = frappe.listview_settings['HO PTS Master'] || {};\n(function () {\n    var prev = frappe.listview_settings['HO PTS Master'].onload;\n    frappe.listview_settings['HO PTS Master'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        lv.page.add_inner_button(__('Import Excel'), function () {\n            frappe.new_doc('Data Import', { reference_doctype: 'HO PTS Master', import_type: 'Insert New Records' });\n        });\n        lv.page.add_inner_button(__('Download Template'), function () {\n            window.open('/api/method/pupa_hr_app.home.excel_template?doctype=' + encodeURIComponent('HO PTS Master'));\n        });\n    };\n})();\n"
+  },
+  {
+    "name": "HO PTS Master - Pupa Home Form",
+    "dt": "HO PTS Master",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('HO PTS Master', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "HO PTS Master - Pupa Home List",
+    "dt": "HO PTS Master",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['HO PTS Master'] = frappe.listview_settings['HO PTS Master'] || {};\n(function () {\n    var prev = frappe.listview_settings['HO PTS Master'].onload;\n    frappe.listview_settings['HO PTS Master'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Holiday List - Pupa Home Form",
+    "dt": "Holiday List",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Holiday List', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Holiday List - Pupa Home List",
+    "dt": "Holiday List",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Holiday List'] = frappe.listview_settings['Holiday List'] || {};\n(function () {\n    var prev = frappe.listview_settings['Holiday List'].onload;\n    frappe.listview_settings['Holiday List'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Home Care Traffic Light - Pupa Home Form",
+    "dt": "Home Care Traffic Light",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Home Care Traffic Light', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Home Care Traffic Light - Pupa Home List",
+    "dt": "Home Care Traffic Light",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Home Care Traffic Light'] = frappe.listview_settings['Home Care Traffic Light'] || {};\n(function () {\n    var prev = frappe.listview_settings['Home Care Traffic Light'].onload;\n    frappe.listview_settings['Home Care Traffic Light'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "IT Or Internal Service Request - Auto Employee",
+    "dt": "IT Or Internal Service Request",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('IT Or Internal Service Request', {\n    onload: function (frm) { auto_fill_emp(frm); },\n    refresh: function (frm) { auto_fill_emp(frm); }\n});\nfunction auto_fill_emp(frm) {\n    if (!frm.is_new() || frm.doc['employee']) { return; }\n    frappe.db.get_value('Employee', {user_id: frappe.session.user}, ['name', 'employee_name']).then(function (r) {\n        var m = r.message;\n        if (!m || !m.name || frm.doc['employee']) { return; }\n        frm.set_value('employee', m.name);\n        frm.set_value('employee_name', m.employee_name);\n    });\n}\n"
+  },
+  {
+    "name": "IT Or Internal Service Request - Pupa Home Form",
+    "dt": "IT Or Internal Service Request",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('IT Or Internal Service Request', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "IT Or Internal Service Request - Pupa Home List",
+    "dt": "IT Or Internal Service Request",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['IT Or Internal Service Request'] = frappe.listview_settings['IT Or Internal Service Request'] || {};\n(function () {\n    var prev = frappe.listview_settings['IT Or Internal Service Request'].onload;\n    frappe.listview_settings['IT Or Internal Service Request'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Inshop Traffic Light - Pupa Home Form",
+    "dt": "Inshop Traffic Light",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Inshop Traffic Light', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Inshop Traffic Light - Pupa Home List",
+    "dt": "Inshop Traffic Light",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Inshop Traffic Light'] = frappe.listview_settings['Inshop Traffic Light'] || {};\n(function () {\n    var prev = frappe.listview_settings['Inshop Traffic Light'].onload;\n    frappe.listview_settings['Inshop Traffic Light'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Internal Feedback - Pupa Home Form",
+    "dt": "Internal Feedback",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Internal Feedback', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Internal Feedback - Pupa Home List",
+    "dt": "Internal Feedback",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Internal Feedback'] = frappe.listview_settings['Internal Feedback'] || {};\n(function () {\n    var prev = frappe.listview_settings['Internal Feedback'].onload;\n    frappe.listview_settings['Internal Feedback'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Job Applicant - Pupa Home Form",
+    "dt": "Job Applicant",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Job Applicant', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Job Applicant - Pupa Home List",
+    "dt": "Job Applicant",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Job Applicant'] = frappe.listview_settings['Job Applicant'] || {};\n(function () {\n    var prev = frappe.listview_settings['Job Applicant'].onload;\n    frappe.listview_settings['Job Applicant'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Job Offer - Pupa Home Form",
+    "dt": "Job Offer",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Job Offer', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Job Offer - Pupa Home List",
+    "dt": "Job Offer",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Job Offer'] = frappe.listview_settings['Job Offer'] || {};\n(function () {\n    var prev = frappe.listview_settings['Job Offer'].onload;\n    frappe.listview_settings['Job Offer'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Job Opening - Pupa Home Form",
+    "dt": "Job Opening",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Job Opening', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Job Opening - Pupa Home List",
+    "dt": "Job Opening",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Job Opening'] = frappe.listview_settings['Job Opening'] || {};\n(function () {\n    var prev = frappe.listview_settings['Job Opening'].onload;\n    frappe.listview_settings['Job Opening'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "KPI Master - Pupa Excel List",
+    "dt": "KPI Master",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['KPI Master'] = frappe.listview_settings['KPI Master'] || {};\n(function () {\n    var prev = frappe.listview_settings['KPI Master'].onload;\n    frappe.listview_settings['KPI Master'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        lv.page.add_inner_button(__('Import Excel'), function () {\n            frappe.new_doc('Data Import', { reference_doctype: 'KPI Master', import_type: 'Insert New Records' });\n        });\n        lv.page.add_inner_button(__('Download Template'), function () {\n            window.open('/api/method/pupa_hr_app.home.excel_template?doctype=' + encodeURIComponent('KPI Master'));\n        });\n    };\n})();\n"
+  },
+  {
+    "name": "KPI Master - Pupa Home Form",
+    "dt": "KPI Master",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('KPI Master', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "KPI Master - Pupa Home List",
+    "dt": "KPI Master",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['KPI Master'] = frappe.listview_settings['KPI Master'] || {};\n(function () {\n    var prev = frappe.listview_settings['KPI Master'].onload;\n    frappe.listview_settings['KPI Master'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Leave Application - Pupa Home Form",
+    "dt": "Leave Application",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Leave Application', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Leave Application - Pupa Home List",
+    "dt": "Leave Application",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Leave Application'] = frappe.listview_settings['Leave Application'] || {};\n(function () {\n    var prev = frappe.listview_settings['Leave Application'].onload;\n    frappe.listview_settings['Leave Application'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "MAKKAL KURAL Details - Hide Meta",
+    "dt": "MAKKAL KURAL Details",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('MAKKAL KURAL Details', {\n    refresh: function (frm) { add_hide_css(); },\n    onload_post_render: function (frm) { add_hide_css(); }\n});\nfunction add_hide_css() {\n    if ($('#hide-meta-css').length) { return; }\n    $('head').append(\n        '<style id=\"hide-meta-css\">' +\n        '[data-page-route=\"MAKKAL KURAL Details\"] .new-timeline,' +\n        '[data-page-route=\"MAKKAL KURAL Details\"] .modified-by,' +\n        '[data-page-route=\"MAKKAL KURAL Details\"] .created-by' +\n        ' { display: none !important; }' +\n        '</style>'\n    );\n}\n"
+  },
+  {
+    "name": "MAKKAL KURAL Details - Pupa Home Form",
+    "dt": "MAKKAL KURAL Details",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('MAKKAL KURAL Details', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "MAKKAL KURAL Details - Pupa Home List",
+    "dt": "MAKKAL KURAL Details",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['MAKKAL KURAL Details'] = frappe.listview_settings['MAKKAL KURAL Details'] || {};\n(function () {\n    var prev = frappe.listview_settings['MAKKAL KURAL Details'].onload;\n    frappe.listview_settings['MAKKAL KURAL Details'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Manager Rating Employee - Pupa Home Form",
+    "dt": "Manager Rating Employee",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Manager Rating Employee', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Manager Rating Employee - Pupa Home List",
+    "dt": "Manager Rating Employee",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Manager Rating Employee'] = frappe.listview_settings['Manager Rating Employee'] || {};\n(function () {\n    var prev = frappe.listview_settings['Manager Rating Employee'].onload;\n    frappe.listview_settings['Manager Rating Employee'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Manpower Referral Incentive Details - Auto Employee",
+    "dt": "Manpower Referral Incentive Details",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Manpower Referral Incentive Details', {\n    onload: function (frm) { auto_fill_emp(frm); },\n    refresh: function (frm) { auto_fill_emp(frm); }\n});\nfunction auto_fill_emp(frm) {\n    if (!frm.is_new() || frm.doc['employee']) { return; }\n    frappe.db.get_value('Employee', {user_id: frappe.session.user}, ['name', 'employee_name']).then(function (r) {\n        var m = r.message;\n        if (!m || !m.name || frm.doc['employee']) { return; }\n        frm.set_value('employee', m.name);\n        frm.set_value('employee_name', m.employee_name);\n    });\n}\n"
+  },
+  {
+    "name": "Manpower Referral Incentive Details - Pupa Home Form",
+    "dt": "Manpower Referral Incentive Details",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Manpower Referral Incentive Details', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Manpower Referral Incentive Details - Pupa Home List",
+    "dt": "Manpower Referral Incentive Details",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Manpower Referral Incentive Details'] = frappe.listview_settings['Manpower Referral Incentive Details'] || {};\n(function () {\n    var prev = frappe.listview_settings['Manpower Referral Incentive Details'].onload;\n    frappe.listview_settings['Manpower Referral Incentive Details'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Monthly KPI Entry - Pupa Home Form",
+    "dt": "Monthly KPI Entry",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Monthly KPI Entry', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Monthly KPI Entry - Pupa Home List",
+    "dt": "Monthly KPI Entry",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Monthly KPI Entry'] = frappe.listview_settings['Monthly KPI Entry'] || {};\n(function () {\n    var prev = frappe.listview_settings['Monthly KPI Entry'].onload;\n    frappe.listview_settings['Monthly KPI Entry'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Payroll Entry - Pupa Home Form",
+    "dt": "Payroll Entry",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Payroll Entry', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Payroll Entry - Pupa Home List",
+    "dt": "Payroll Entry",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Payroll Entry'] = frappe.listview_settings['Payroll Entry'] || {};\n(function () {\n    var prev = frappe.listview_settings['Payroll Entry'].onload;\n    frappe.listview_settings['Payroll Entry'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Rating Score Master - Pupa Home Form",
+    "dt": "Rating Score Master",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Rating Score Master', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Rating Score Master - Pupa Home List",
+    "dt": "Rating Score Master",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Rating Score Master'] = frappe.listview_settings['Rating Score Master'] || {};\n(function () {\n    var prev = frappe.listview_settings['Rating Score Master'].onload;\n    frappe.listview_settings['Rating Score Master'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Salary Slip - Pupa Home Form",
+    "dt": "Salary Slip",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Salary Slip', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Salary Slip - Pupa Home List",
+    "dt": "Salary Slip",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Salary Slip'] = frappe.listview_settings['Salary Slip'] || {};\n(function () {\n    var prev = frappe.listview_settings['Salary Slip'].onload;\n    frappe.listview_settings['Salary Slip'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Salary Structure - Pupa Home Form",
+    "dt": "Salary Structure",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Salary Structure', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Salary Structure - Pupa Home List",
+    "dt": "Salary Structure",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Salary Structure'] = frappe.listview_settings['Salary Structure'] || {};\n(function () {\n    var prev = frappe.listview_settings['Salary Structure'].onload;\n    frappe.listview_settings['Salary Structure'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Traffic Light Rules - Pupa Home Form",
+    "dt": "Traffic Light Rules",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Traffic Light Rules', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Traffic Light Rules - Pupa Home List",
+    "dt": "Traffic Light Rules",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Traffic Light Rules'] = frappe.listview_settings['Traffic Light Rules'] || {};\n(function () {\n    var prev = frappe.listview_settings['Traffic Light Rules'].onload;\n    frappe.listview_settings['Traffic Light Rules'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  },
+  {
+    "name": "Uniform and Identity Card Request - Auto Employee",
+    "dt": "Uniform and Identity Card Request",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Uniform and Identity Card Request', {\n    onload: function (frm) { auto_fill_emp(frm); },\n    refresh: function (frm) { auto_fill_emp(frm); }\n});\nfunction auto_fill_emp(frm) {\n    if (!frm.is_new() || frm.doc['employee']) { return; }\n    frappe.db.get_value('Employee', {user_id: frappe.session.user}, ['name', 'employee_name']).then(function (r) {\n        var m = r.message;\n        if (!m || !m.name || frm.doc['employee']) { return; }\n        frm.set_value('employee', m.name);\n        frm.set_value('employee_name', m.employee_name);\n    });\n}\n"
+  },
+  {
+    "name": "Uniform and Identity Card Request - Pupa Home Form",
+    "dt": "Uniform and Identity Card Request",
+    "view": "Form",
+    "enabled": true,
+    "script": "frappe.ui.form.on('Uniform and Identity Card Request', {\n    refresh: function (frm) {\n        if (frm.__pupa_home) { return; }\n        frm.__pupa_home = true;\n        var b = frm.add_custom_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    }\n});\n"
+  },
+  {
+    "name": "Uniform and Identity Card Request - Pupa Home List",
+    "dt": "Uniform and Identity Card Request",
+    "view": "List",
+    "enabled": true,
+    "script": "frappe.listview_settings['Uniform and Identity Card Request'] = frappe.listview_settings['Uniform and Identity Card Request'] || {};\n(function () {\n    var prev = frappe.listview_settings['Uniform and Identity Card Request'].onload;\n    frappe.listview_settings['Uniform and Identity Card Request'].onload = function (lv) {\n        if (prev) { prev(lv); }\n        var b = lv.page.add_inner_button(__('Home'), function () { window.location.href = '/pupa-hr'; });\n        if (b && b.attr) { b.attr('style', 'background:#E31E24 !important;border-color:#E31E24 !important;color:#fff !important;'); }\n    };\n})();\n"
+  }
+]

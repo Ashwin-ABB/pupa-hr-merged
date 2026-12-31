@@ -127,6 +127,7 @@ def submit_worker(file_url, action, latitude=None, longitude=None):
 	doc.longitude = worker["longitude"]
 	doc.geolocation = _geojson(worker["latitude"], worker["longitude"])
 	doc.skip_auto_attendance = 1
+	doc.custom_employee_image = frappe.db.get_value("Employee", worker["employee"], "image")
 
 	frappe.flags.worker_kiosk = True
 	try:

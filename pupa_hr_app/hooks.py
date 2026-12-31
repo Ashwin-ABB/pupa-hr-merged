@@ -87,3 +87,6 @@ doc_events.setdefault("MAKKAL KURAL Details", {}).update({
     "after_insert": "pupa_hr_app.kra.makkal_kural_notify.on_registered",
     "on_update": "pupa_hr_app.kra.makkal_kural_notify.on_status_change",
 })
+
+# Attendance Request: Permission needs From Time and To Time on one day
+doc_events.setdefault("Attendance Request", {})["validate"] = "pupa_hr_app.attendance_permission.validate"

@@ -157,6 +157,7 @@ def checkin_submit(latitude=None, longitude=None, file_url=None):
 	doc.latitude = float(latitude) if latitude else None
 	doc.longitude = float(longitude) if longitude else None
 	doc.skip_auto_attendance = 1
+	doc.custom_employee_image = frappe.db.get_value("Employee", emp.name, "image")
 
 	# Run the face match now, so Match Status and Match Score are always filled
 	validate_checkin_face(doc)

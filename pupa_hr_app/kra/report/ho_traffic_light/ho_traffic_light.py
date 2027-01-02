@@ -62,7 +62,7 @@ def execute(filters=None):
 		r.employee: r.total_score
 		for r in frappe.get_all(
 			"Monthly KPI Entry",
-			filters={"month": month, "year": year, "docstatus": ["<", 2]},
+			filters={"month": month, "year": year, "docstatus": ["<", 2], "approval_status": "Approved"},
 			fields=["employee", "total_score"],
 		)
 	}

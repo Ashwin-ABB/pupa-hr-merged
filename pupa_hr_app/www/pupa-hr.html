@@ -407,6 +407,11 @@ h1 { font-size:34px; letter-spacing:-.02em; margin:8px 0 6px; font-weight:700; }
                                 '<div class="await-card" onclick="showAwaiting()" style="cursor:pointer">' + statTile('Waiting for approval', dash(m.awaiting), 'Needs your action', 'red') + '</div>' +
 					statTile('Avg. workday', dash(m.avg_workday), 'This month', '') +
 					statTile('Leave balance', leave, 'Available now', 'green');
+					el.style.display = 'grid';
+					el.style.gridTemplateColumns = 'repeat(5, minmax(150px, 1fr))';
+					el.style.gap = '12px';
+					el.style.overflowX = 'auto';
+
 			})
 			.catch(function () { el.innerHTML = ''; });
 	}

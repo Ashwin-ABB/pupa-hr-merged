@@ -404,7 +404,7 @@ h1 { font-size:34px; letter-spacing:-.02em; margin:8px 0 6px; font-weight:700; }
 				el.innerHTML =
 					statTile('Days present', dash(m.days_present), 'This month', '') +
 					statTile('My unsubmitted requests', dash(m.pending), 'Not yet submitted', 'red') +
-                                statTile('Waiting for approval', dash(m.awaiting), 'Needs your action', 'red') +
+                                '<div class="await-card" onclick="showAwaiting()" style="cursor:pointer">' + statTile('Waiting for approval', dash(m.awaiting), 'Needs your action', 'red') + '</div>' +
 					statTile('Avg. workday', dash(m.avg_workday), 'This month', '') +
 					statTile('Leave balance', leave, 'Available now', 'green');
 			})
@@ -535,6 +535,20 @@ render(location.hash.slice(1) || 'home');
     document.body.appendChild(wrap);
   };
 })();
+</script>
+<div id="await-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);align-items:center;justify-content:center;z-index:50" onclick="if(event.target===this)this.style.display='none'"><div style="background:#fff;border-radius:12px;padding:20px;min-width:340px"><h3 style="margin-top:0">Waiting for your approval</h3><div id="await-box"></div></div></div>
+<script>
+function showAwaiting(){
+  fetch("/api/method/pupa_hr_app.home.awaiting_breakdown",{credentials:"same-origin"})
+  .then(function(r){return r.json();}).then(function(res){
+    var rows=res.message||[], box=document.getElementById("await-box");
+    box.innerHTML = rows.length ? rows.map(function(x){
+      return '<a href="'+x.url+'" style="display:flex;justify-content:space-between;padding:10px 0;'
+        +'border-bottom:1px solid #eee;color:#111;text-decoration:none"><span>'+x.label+'</span><b>'+x.count+'</b></a>';
+    }).join("") : "<p>Nothing is waiting for your approval.</p>";
+    document.getElementById("await-modal").style.display="flex";
+  });
+}
 </script>
 </body>
 </html>

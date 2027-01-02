@@ -216,3 +216,37 @@ def excel_template(doctype):
 	frappe.response["type"] = "download"
 	frappe.response["filename"] = doctype.replace(" ", "_") + "_template.xlsx"
 	frappe.response["filecontent"] = buf.getvalue()
+
+
+@frappe.whitelist()
+def awaiting_breakdown():
+	"""Same items as the Waiting for approval card, grouped by doctype, each with a list link."""
+	import json
+	from urllib.parse import urlencode
+	user = frappe.session.user
+	emp = frappe.db.get_value("Employee", {"user_id": user}, "name")
+	if not emp:
+		return []
+
+	def link(doctype, filters):
+		qs = urlencode({k: json.dumps(v) if isinstance(v, list) else v for k, v in filters.items()})
+		return "/app/" + doctype.lower().replace(" ", "-") + "?" + qs
+
+	out = []
+	f = {"leave_approver": user, "docstatus": 1, "status": "Open"}
+	n = frappe.db.count("Leave Application", f)
+	if n:
+		out.append({"label": "Leave Applications", "count": n, "url": link("Leave Application", f)})
+	f = {"expense_approver": user, "docstatus": 1, "status": "Submitted"}
+	n = frappe.db.count("Expense Claim", f)
+	if n:
+		out.append({"label": "Expense Claims", "count": n, "url": link("Expense Claim", f)})
+	reports = frappe.get_all("Employee", filters={"reports_to": emp}, pluck="name")
+	if reports:
+		f = {"employee": ["in", reports], "docstatus": 0}
+		n = frappe.db.count("Attendance Request", f)
+		if n:
+			out.append({"label": "Attendance Requests (team, not submitted)", "count": n,
+				"url": link("Attendance Request", f)})
+	return out
+

@@ -9,16 +9,16 @@ def _leave_type_is_comp_off(leave_type):
 
 
 def set_validity(doc, method=None):
-	"""On approval of a Compensatory Leave Request, limit the granted comp off to 30 days from the work date."""
+	"""On submit of a Compensatory Leave Request, limit the granted comp off to 30 days from the work date."""
 	if doc.docstatus != 1:
 		return
+	work_end = getdate(doc.work_end_date or doc.work_from_date)
 	alloc = frappe.db.get_value("Leave Allocation",
 		{"employee": doc.employee, "docstatus": 1, "leave_type": ["like", "%Comp%"],
-		 "from_date": ["<=", doc.work_from_date or doc.work_end_date]},
+		 "from_date": add_days(work_end, 1)},
 		["name", "leave_type"], as_dict=True, order_by="creation desc")
 	if alloc and _leave_type_is_comp_off(alloc.leave_type):
-		end = add_days(getdate(doc.work_end_date or doc.work_from_date), COMP_OFF_DAYS)
-		frappe.db.set_value("Leave Allocation", alloc.name, "to_date", end)
+		frappe.db.set_value("Leave Allocation", alloc.name, "to_date", add_days(work_end, COMP_OFF_DAYS))
 
 
 def apply_to_existing():

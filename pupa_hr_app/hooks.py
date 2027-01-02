@@ -68,6 +68,7 @@ doc_events.setdefault("Employee", {})["before_validate"] = "pupa_hr_app.employee
 
 # Attendance from check-ins, ignoring shift times (runs every 30 minutes)
 scheduler_events = {
+     "cron": {"0 1 1 * *": ["pupa_hr_app.casual_leave_monthly.credit_month"]},
      "daily": ["pupa_hr_app.leave_policy_assign.assign_new_joiners"],
 	"cron": {
 		"0 * * * *": ["pupa_hr_app.kra.doctype.ho_pts_entry.ho_pts_entry.freeze_overdue"],

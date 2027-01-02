@@ -82,7 +82,7 @@ scheduler_events = {
 }
 
 # Comp off: 30-day validity from the work date
-doc_events.setdefault("Compensatory Leave Request", {})["on_update_after_submit"] = "pupa_hr_app.comp_off_validity.set_validity"
+doc_events.setdefault("Compensatory Leave Request", {})["on_submit"] = "pupa_hr_app.comp_off_validity.set_validity"
 
 # Salary Slip: fixed 26 working days every month
 doc_events.setdefault("Salary Slip", {})["validate"] = "pupa_hr_app.salary_slip_working_days.fix_working_days"

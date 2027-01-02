@@ -10,7 +10,11 @@ required_apps = ["frappe", "hrms"]
 
 # Face check-in front end on the Employee Checkin form and list
 doctype_js = {"Employee Checkin": "public/js/employee_checkin.js"}
-doctype_list_js = {"Employee Checkin": "public/js/employee_checkin_list.js"}
+doctype_list_js = {
+    "Employee Checkin": "public/js/employee_checkin_list.js",
+    "KPI Master": "public/js/kpi_master_list.js",
+    "HO PTS Master": "public/js/ho_pts_master_list.js",
+}
 
 before_migrate = ["pupa_hr_app.install.setup_modules"]
 after_install = "pupa_hr_app.install.after_install"

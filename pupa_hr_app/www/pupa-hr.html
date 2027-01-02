@@ -403,7 +403,8 @@ h1 { font-size:34px; letter-spacing:-.02em; margin:8px 0 6px; font-weight:700; }
 				var leave = (m.leave_balance === null || m.leave_balance === undefined) ? '\u2014' : esc(m.leave_balance) + ' days';
 				el.innerHTML =
 					statTile('Days present', dash(m.days_present), 'This month', '') +
-					statTile('Pending requests', dash(m.pending), 'Awaiting approval', 'red') +
+					statTile('My unsubmitted requests', dash(m.pending), 'Not yet submitted', 'red') +
+                                statTile('Waiting for approval', dash(m.awaiting), 'Needs your action', 'red') +
 					statTile('Avg. workday', dash(m.avg_workday), 'This month', '') +
 					statTile('Leave balance', leave, 'Available now', 'green');
 			})

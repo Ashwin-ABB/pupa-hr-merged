@@ -62,6 +62,19 @@ def stats():
 			"attendance_date": ["between", [month_start, today]],
 		})
 
+	def awaiting():
+		"""Requests this employee must act on: submitted leave and expense claims
+		waiting on them as approver, plus unsubmitted attendance from their direct reports."""
+		u = frappe.db.get_value("Employee", emp, "user_id")
+		n = 0
+		if u:
+			n += frappe.db.count("Leave Application", {"leave_approver": u, "docstatus": 1, "status": "Open"})
+			n += frappe.db.count("Expense Claim", {"expense_approver": u, "docstatus": 1, "status": "Submitted"})
+		reports = frappe.get_all("Employee", filters={"reports_to": emp}, pluck="name")
+		if reports:
+			n += frappe.db.count("Attendance Request", {"employee": ["in", reports], "docstatus": 0})
+		return n
+
 	def pending():
 		return (frappe.db.count("Leave Application", {"employee": emp, "docstatus": 0})
 			+ frappe.db.count("Attendance Request", {"employee": emp, "docstatus": 0})
@@ -94,6 +107,7 @@ def stats():
 	return {
 		"days_present": _safe(days_present),
 		"pending": _safe(pending),
+		"awaiting": _safe(awaiting),
 		"avg_workday": _safe(avg_workday),
 		"leave_balance": _safe(leave_balance),
 	}
